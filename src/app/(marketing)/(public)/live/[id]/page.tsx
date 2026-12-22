@@ -69,15 +69,26 @@ export default function PublicLiveTournament({ params }: { params: Promise<{ id:
 
       {/* ── Header ── */}
       <div style={{ background: 'rgba(10,10,12,0.8)', borderBottom: '1px solid var(--card-border)', padding: '60px 24px 40px', textAlign: 'center', position: 'relative', zIndex: 2 }}>
-        <div style={{ marginBottom: '16px' }}>
+        <div style={{ marginBottom: '16px', display: 'flex', gap: '8px', justifyContent: 'center' }}>
           {tStatus === 'UPCOMING' && <StatusBadge status="info">Pre-Tournament Countdown</StatusBadge>}
           {tStatus === 'LIVE' && <StatusBadge status="error" pulse>LIVE BROADCAST</StatusBadge>}
           {tStatus === 'COMPLETED' && <StatusBadge status="success">Tournament Concluded</StatusBadge>}
         </div>
         <h1 style={{ fontSize: '3rem', fontWeight: 900, margin: '0 0 16px', color: 'var(--text-main)' }}>{tournament.name}</h1>
-        <p style={{ color: 'var(--text-muted)', margin: 0, fontSize: '1.1rem' }}>
-          {tournament.location || 'Global Server'} • {tournament.formatType || 'Standard'}
+        <p style={{ color: 'var(--text-muted)', margin: '0 0 8px 0', fontSize: '1.1rem' }}>
+          {tournament.location || 'Global Server'} • {tournament.formatType || 'Standard'} • {tournament.sportType || 'Tennis'}
         </p>
+        <p style={{ color: 'var(--accent)', margin: '0 0 24px 0', fontSize: '1.05rem', fontWeight: 600 }}>
+          {tournament.prizeMoney ? `Prize Pool: ${tournament.prizeMoney}` : 'No Prize Pool'}
+        </p>
+        <div style={{ display: 'flex', gap: '16px', justifyContent: 'center' }}>
+          <DynamicButton variant="secondary" onClick={() => router.push('/')}>
+            ← Back to Home
+          </DynamicButton>
+          <DynamicButton variant="secondary" onClick={() => router.push('/tournaments')}>
+            Tournament Directory
+          </DynamicButton>
+        </div>
       </div>
 
       <main style={{ flex: 1, position: 'relative', zIndex: 2, maxWidth: '1200px', margin: '0 auto', width: '100%', padding: '0 24px 60px' }}>

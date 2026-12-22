@@ -6,7 +6,7 @@ import { logger } from '@/lib/logger';
 export async function POST(request: Request, props: { params: Promise<{ id: string }> }) {
   try {
     const params = await props.params;
-    const authResult = await requireTournamentAccess(params.id, ['REFEREE']);
+    const authResult = await requireTournamentAccess(params.id, ['HOST', 'ADMIN', 'REFEREE']);
     if (authResult instanceof NextResponse) return authResult;
 
     const { category, versionId } = await request.json();

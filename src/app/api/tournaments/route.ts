@@ -58,6 +58,7 @@ export async function POST(request: Request) {
           endDate: endDate ? new Date(endDate) : null,
           registrationStart: registrationStart ? new Date(registrationStart) : null,
           registrationEnd: registrationEnd ? new Date(registrationEnd) : null,
+          registrationPhase: (registrationStart && new Date(registrationStart) > new Date()) ? 'PRE_REGISTRATION' : 'EARLY',
           location,
           matchDuration: parseInt(matchDuration) || null,
           registrationFee: parseInt(registrationFee) || null,

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "UC-01",
+    "name": "Register for Tournament",
+    "primaryActor": "PLAYER",
+    "mainFlow": "1. Player selects tournament. 2. Player chooses category. 3. Player pays registration fee. 4. System adds Player to Team/Roster and updates Ledger.",
+    "alternateFlow": "3a. Player pays via M-Pesa instead of Stripe.",
+    "exceptionFlow": "3b. Payment fails. Registration marked as PENDING_PAYMENT."
+  },
+  {
+    "id": "UC-02",
+    "name": "Live Match Scoring",
+    "primaryActor": "REFEREE",
+    "mainFlow": "1. Referee assigns self to match/court. 2. Referee inputs points. 3. System broadcasts score state updates to Broadcasters/Fans. 4. Match completes and winner advances.",
+    "alternateFlow": "2a. Referee loses connectivity. Scoring continues offline and syncs upon reconnection."
+  },
+  {
+    "id": "UC-03",
+    "name": "Generate Pools",
+    "primaryActor": "DIRECTOR",
+    "mainFlow": "1. Director closes registration. 2. Director clicks Generate Pools. 3. System assigns teams to pools based on seed. 4. Director publishes pools."
+  }
+]

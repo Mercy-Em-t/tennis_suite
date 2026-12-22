@@ -1,0 +1,50 @@
+[
+  {
+    "id": "SH-01",
+    "role": "PLAYER",
+    "description": "Participants in the tennis tournaments.",
+    "concerns": ["Fair match scheduling", "Accurate score keeping", "Easy registration & payment"]
+  },
+  {
+    "id": "SH-02",
+    "role": "DIRECTOR",
+    "description": "Tournament directors managing the lifecycle of events.",
+    "concerns": ["Pool and bracket generation", "Financial ledger accuracy", "Oversight of referees"]
+  },
+  {
+    "id": "SH-03",
+    "role": "REFEREE",
+    "description": "Officiates matches on the court, often using IoT/smartwatch.",
+    "concerns": ["Reliable offline/online score syncing", "Logging disputes and incidents"]
+  },
+  {
+    "id": "SH-04",
+    "role": "MARSHALL",
+    "description": "Assists with court logistics and ensuring matches start on time.",
+    "concerns": ["Court status monitoring", "Equipment availability"]
+  },
+  {
+    "id": "SH-05",
+    "role": "HOST / CLUB",
+    "description": "The entity hosting the tournament.",
+    "concerns": ["Branding", "Revenue share", "Attracting players"]
+  },
+  {
+    "id": "SH-06",
+    "role": "BROADCASTER",
+    "description": "Streams and broadcasts match data.",
+    "concerns": ["Real-time score updates", "Access to match statistics and player profiles"]
+  },
+  {
+    "id": "SH-07",
+    "role": "FAN",
+    "description": "Follows tournaments, submits predictions.",
+    "concerns": ["Viewing live scores", "Engaging with predictions"]
+  },
+  {
+    "id": "SH-08",
+    "role": "SPONSOR",
+    "description": "Provides funding in exchange for brand visibility.",
+    "concerns": ["Tracking ROI (impressions/click-throughs)"]
+  }
+]

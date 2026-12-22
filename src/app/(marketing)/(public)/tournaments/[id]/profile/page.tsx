@@ -15,10 +15,8 @@ export default async function PublicTournamentProfile({ params }: { params: Prom
 
   if (!tournament) return notFound();
 
-  const isRegistrationOpen = tournament.registrationPhase === 'EARLY' || tournament.registrationPhase === 'LATE';
-  const now = new Date();
-  const regStart = tournament.registrationStart ? new Date(tournament.registrationStart) : null;
-  const isUpcoming = regStart && regStart > now && tournament.registrationPhase === 'CLOSED';
+  const isRegistrationOpen = tournament.registrationPhase === 'OPEN' || tournament.registrationPhase === 'EARLY' || tournament.registrationPhase === 'LATE';
+  const isUpcoming = tournament.registrationPhase === 'PRE_REGISTRATION';
 
   return (
     <div className={styles.page}>
@@ -78,7 +76,7 @@ export default async function PublicTournamentProfile({ params }: { params: Prom
                     Registration Upcoming
                   </DynamicButton>
                   <p style={{ textAlign: 'center', margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-                    Opens on {regStart?.toLocaleDateString()}
+                    Check back soon
                   </p>
                 </>
               ) : (
@@ -86,7 +84,7 @@ export default async function PublicTournamentProfile({ params }: { params: Prom
                   <DynamicButton variant="secondary" style={{ width: '100%', height: '56px', fontSize: '1.1rem', opacity: 0.5, cursor: 'not-allowed' }}>
                     Registration Closed
                   </DynamicButton>
-                  <p style={{ textAlign: 'center', margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)' }}>Phase: {tournament.registrationPhase}</p>
+                  <p style={{ textAlign: 'center', margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)' }}>Onsite registrations only</p>
                 </>
               )}
             </div>

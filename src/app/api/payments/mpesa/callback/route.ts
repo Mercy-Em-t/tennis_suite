@@ -43,27 +43,44 @@ export async function POST(request: Request) {
     // If successful, create the Team
     if (isSuccess && transaction.status !== 'COMPLETED') {
       try {
-        const team = await prisma.team.create({
-          data: {
-            franchiseName: transaction.teamName,
-            tournamentId: transaction.tournamentId,
-            status: 'ACTIVE',
-            // Assign dummy user id or leave without users for guest checkout.
-            // A production app would link this to the user session if available.
+        const catData = JSON.parse(transaction.categories || '{}');
+        const categoriesList: string[] = catData.list || [];
+        
+        if (categoriesList.length === 0) {
+          // Fallback if no categories
+          await prisma.team.create({
+            data: {
+              franchiseName: transaction.teamName,
+              tournamentId: transaction.tournamentId,
+              status: 'ACTIVE',
+              categories: JSON.stringify(["Open"]),
+            }
+          });
+          console.log(`[MPESA CALLBACK] Created fallback team ${transaction.teamName}`);
+        } else {
+          // Create a team per category
+          for (const cat of categoriesList) {
+            await prisma.team.create({
+              data: {
+                franchiseName: transaction.teamName, // Ideally the frontend sets partner name here if it's doubles
+                tournamentId: transaction.tournamentId,
+                status: 'ACTIVE',
+                categories: JSON.stringify([cat]),
+              }
+            });
+            console.log(`[MPESA CALLBACK] Created team ${transaction.teamName} for category ${cat}`);
           }
-        });
-        console.log(`[MPESA CALLBACK] Created team ${transaction.teamName} for tournament ${transaction.tournamentId}`);
+        }
 
         // Try sending confirmation email
         try {
-          const catData = JSON.parse(transaction.categories || '{}');
           if (catData.email) {
             const tournament = await prisma.tournament.findUnique({ where: { id: transaction.tournamentId } });
             await sendTemplateEmail({
               to: catData.email,
               template: 'registration_success',
               variables: {
-                team_name: team.franchiseName,
+                team_name: transaction.teamName,
                 tournament_name: tournament?.name || 'Tournament',
                 cta_url: `https://sports.tmsavannah.com/tournaments/${tournament?.id}`,
                 cta_label: 'View Tournament'

@@ -4,7 +4,7 @@ import { requireAuth } from '@/lib/auth/require-auth';
 import { logger } from '@/lib/logger';
 
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
-  const authResult = await requireAuth(['HOST', 'ADMIN']);
+  const authResult = await requireAuth(['HOST', 'ADMIN', 'REFEREE']);
   if (authResult instanceof NextResponse) return authResult;
 
   try {

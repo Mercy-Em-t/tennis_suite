@@ -6,6 +6,7 @@ import { prisma } from '@/lib/prisma';
 
 // Client Components
 import { MarketingNavbar } from '@/components/marketing/MarketingNavbar';
+import { MarketingFooter } from '@/components/marketing/MarketingFooter';
 import { FadeInUp, FadeInScale, AnimatedCounter } from '@/components/marketing/AnimatedSections';
 
 // UI Components
@@ -39,6 +40,8 @@ const STEPS = [
     desc: 'Fans and players watch real-time telemetry, live leaderboards, and cinematic streams with sub-200ms latency.',
   },
 ];
+
+export const dynamic = 'force-dynamic';
 
 export default async function LandingPage() {
   const activeTournaments = await prisma.tournament.findMany({
@@ -108,8 +111,18 @@ export default async function LandingPage() {
             activeTournaments.map(t => (
               <GlassCard key={t.id} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                 <div>
-                  <StatusBadge status={t.registrationPhase === 'CLOSED' ? 'info' : 'success'}>
-                    {t.registrationPhase === 'CLOSED' ? 'Registration Closed' : 'Registration Open'}
+                  <StatusBadge 
+                    status={
+                      t.registrationPhase === 'PRE_REGISTRATION' ? 'warning' :
+                      t.registrationPhase === 'CLOSED' ? 'info' : 
+                      'success'
+                    }
+                  >
+                    {
+                      t.registrationPhase === 'PRE_REGISTRATION' ? 'Upcoming Registration' :
+                      t.registrationPhase === 'CLOSED' ? 'Registration Closed - Onsite Only' : 
+                      'Registration Open'
+                    }
                   </StatusBadge>
                 </div>
                 
@@ -124,14 +137,14 @@ export default async function LandingPage() {
                 </p>
                 
                 <div className={styles.tcCtaGroup} style={{ marginTop: 'auto', paddingTop: '16px', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-                  {t.registrationPhase !== 'CLOSED' && (
-                    <Link href={`/tournaments/${t.slug}/register`}>
+                  {t.registrationPhase !== 'CLOSED' && t.registrationPhase !== 'PRE_REGISTRATION' && (
+                    <Link href={`/tournaments/${t.slug || t.id}/register`}>
                       <DynamicButton variant="primary" style={{ flex: 1, height: '44px', fontSize: '0.9rem' }}>
                         Register for Tournament
                       </DynamicButton>
                     </Link>
                   )}
-                  <Link href={`/live/${t.slug}`}>
+                  <Link href={`/live/${t.slug || t.id}`}>
                     <DynamicButton variant="secondary" icon="📡" style={{ flex: 1, height: '44px', fontSize: '0.9rem' }}>
                       Watch Live Broadcast
                     </DynamicButton>
@@ -214,20 +227,7 @@ export default async function LandingPage() {
       </FadeInScale>
 
       {/* ── Footer ── */}
-      <footer className={styles.footer}>
-        <div className={styles.footerBrand}>
-          <span className={styles.brandDot} />
-          Tennis Suite
-          <span className={styles.footerTagline}>Professional Tournament Engine</span>
-        </div>
-        <div className={styles.footerLinks}>
-          <Link href="/about" className={styles.footerLink}>About Us</Link>
-          <Link href="/pricing" className={styles.footerLink}>Pricing</Link>
-          <Link href="/terms" className={styles.footerLink}>Terms of Service</Link>
-          <Link href="/privacy" className={styles.footerLink}>Privacy Policy</Link>
-          <Link href="/login" className={styles.footerLink}>Login</Link>
-        </div>
-      </footer>
+      <MarketingFooter />
 
     </div>
   );

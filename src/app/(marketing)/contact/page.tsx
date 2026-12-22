@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
+import { MarketingFooter } from '@/components/marketing/MarketingFooter';
 import styles from '../landing.module.css';
 
 export default function ContactPage() {
@@ -140,20 +141,7 @@ export default function ContactPage() {
       </main>
 
       {/* ── Footer ── */}
-      <footer className={styles.footer}>
-        <div className={styles.footerBrand}>
-          <span className={styles.brandDot} />
-          Tennis Suite
-          <span className={styles.footerTagline}>Professional Tournament Engine</span>
-        </div>
-        <div className={styles.footerLinks}>
-          <button className={styles.footerLink} onClick={() => router.push('/about')}>About Us</button>
-          <button className={styles.footerLink} onClick={() => router.push('/contact')}>Contact</button>
-          <button className={styles.footerLink} onClick={() => router.push('/login')}>Login</button>
-          <button className={styles.footerLink} onClick={() => router.push('/host-onboarding')}>Host</button>
-          <button className={styles.footerLink} onClick={() => router.push('/broadcast')}>Watch</button>
-        </div>
-      </footer>
+      <MarketingFooter />
     </div>
   );
 }

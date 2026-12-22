@@ -115,7 +115,7 @@ export default function RefereeTournamentCenter({ params }: { params: Promise<{ 
     );
   }
 
-  const [activeTab, setActiveTab] = useState<'MATCHES' | 'DISPATCHER' | 'POOLS'>('MATCHES');
+  const [activeTab, setActiveTab] = useState<'MATCHES' | 'DISPATCHER' | 'POOLS'>('POOLS');
   const [localPools, setLocalPools] = useState<any[]>([]);
 
   useEffect(() => {

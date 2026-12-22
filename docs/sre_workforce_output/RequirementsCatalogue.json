@@ -1,0 +1,44 @@
+[
+  {
+    "id": "FR-01",
+    "type": "Functional",
+    "description": "The system shall allow users to register for tournaments based on early/late registration phases.",
+    "traceability": "SH-01"
+  },
+  {
+    "id": "FR-02",
+    "type": "Functional",
+    "description": "The system shall calculate and process entry fees, tracking payments in a centralized ledger.",
+    "traceability": "SH-02"
+  },
+  {
+    "id": "FR-03",
+    "type": "Functional",
+    "description": "The system shall automatically generate match pools and knockout brackets based on registered teams and seedings.",
+    "traceability": "SH-02"
+  },
+  {
+    "id": "FR-04",
+    "type": "Functional",
+    "description": "Referees shall be able to update match scores in real-time, including offline updates that sync when reconnected.",
+    "traceability": "SH-03"
+  },
+  {
+    "id": "FR-05",
+    "type": "Functional",
+    "description": "The system shall allow Marshalls to monitor court status (Idle, Warmup, In Progress, Maintenance).",
+    "traceability": "SH-04"
+  },
+  {
+    "id": "NFR-01",
+    "type": "Non-Functional",
+    "description": "The match score synchronization API must process score updates within 500ms under normal load.",
+    "traceability": "SH-06"
+  },
+  {
+    "id": "NFR-02",
+    "type": "Non-Functional",
+    "description": "The system must support at least 1,000 concurrent fans viewing live scores.",
+    "traceability": "SH-07"
+  }
+]

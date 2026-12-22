@@ -5,7 +5,7 @@ import { requireAuth } from '@/lib/auth/require-auth';
 import { logger } from '@/lib/logger';
 
 export async function GET(request: Request) {
-  const authResult = await requireAuth(['REFEREE', 'ADMIN']);
+  const authResult = await requireAuth(['REFEREE', 'ADMIN', 'HOST']);
   if (authResult instanceof NextResponse) return authResult;
 
   try {
@@ -28,9 +28,31 @@ export async function GET(request: Request) {
     const tournamentIds = staffRecords.map(s => s.tournamentId);
 
     // Fetch the full tournaments, their courts, and matches on those courts
+    // Also include tournaments where the user is the Host
     const tournaments = await prisma.tournament.findMany({
-      where: { id: { in: tournamentIds } },
+      where: { 
+        AND: [
+          ...(tournamentId ? [{ id: tournamentId }] : []),
+          {
+            OR: [
+              { id: { in: tournamentIds } },
+              { hostId: user.id }
+            ]
+          }
+        ]
+      },
       include: {
+        teams: {
+          where: { status: 'ACTIVE' }
+        },
+        pools: {
+          include: {
+            poolTeams: {
+              include: { team: true },
+              orderBy: { seed: 'asc' }
+            }
+          }
+        },
         matches: {
           where: { courtId: null, status: { in: ['PENDING', 'SCHEDULED'] } },
           include: { teamA: true, teamB: true },

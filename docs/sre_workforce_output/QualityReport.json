@@ -1,0 +1,29 @@
+[
+  {
+    "requirementId": "FR-01",
+    "status": "PASS",
+    "checks": {
+      "SMART": true,
+      "EARS_Format": true,
+      "Ambiguity": 0
+    }
+  },
+  {
+    "requirementId": "NFR-01",
+    "status": "PASS",
+    "checks": {
+      "SMART": true,
+      "MeasurableMetric": "500ms latency",
+      "Ambiguity": 0
+    }
+  },
+  {
+    "requirementId": "NFR-02",
+    "status": "PASS",
+    "checks": {
+      "SMART": true,
+      "MeasurableMetric": "1000 concurrent fans",
+      "Ambiguity": 0
+    }
+  }
+]

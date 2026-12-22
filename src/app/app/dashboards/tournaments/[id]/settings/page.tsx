@@ -45,23 +45,35 @@ const selectStyle: React.CSSProperties = {
   appearance: 'none',
 };
 
-function Section({ title, color = '#58a6ff', children }: { title: string; color?: string; children: React.ReactNode }) {
+function Section({ title, color = '#58a6ff', isOpen, onToggle, children }: { title: string; color?: string; isOpen: boolean; onToggle: () => void; children: React.ReactNode }) {
   return (
-    <div style={{
-      background: '#161b22',
-      border: '1px solid rgba(255,255,255,0.07)',
-      borderLeft: `3px solid ${color}`,
-      borderRadius: '10px',
-      padding: '28px 28px',
-      marginBottom: '20px',
-    }}>
-      <h2 style={{
-        fontSize: '0.8rem', fontWeight: 700, textTransform: 'uppercase',
-        letterSpacing: '0.1em', color, margin: '0 0 20px',
-      }}>{title}</h2>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '18px' }}>
-        {children}
-      </div>
+    <div style={{ marginBottom: '8px' }}>
+      <button 
+        onClick={onToggle}
+        style={{
+          width: '100%',
+          background: '#161b22',
+          border: `1px solid ${isOpen ? color : 'rgba(255,255,255,0.08)'}`,
+          borderLeft: `4px solid ${color}`,
+          borderRadius: '8px',
+          padding: '16px 24px',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          cursor: 'pointer',
+          color: '#fff',
+        }}
+      >
+        <span style={{ fontSize: '0.9rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color }}>{title}</span>
+        <span>{isOpen ? '▲' : '▼'}</span>
+      </button>
+      {isOpen && (
+        <div style={{ padding: '24px', background: '#0d1117', border: '1px solid rgba(255,255,255,0.05)', borderTop: 'none', borderBottomLeftRadius: '8px', borderBottomRightRadius: '8px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '18px' }}>
+            {children}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -84,6 +96,8 @@ export default function TournamentSettings({ params }: { params: Promise<{ id: s
   const [uploadingFlyer, setUploadingFlyer] = useState(false);
   const [saveStatus, setSaveStatus] = useState<SaveStatus>('idle');
   const [errorMsg, setErrorMsg] = useState('');
+
+  const [activeSection, setActiveSection] = useState<string>('Basic Information');
 
   const [categories, setCategories] = useState<string[]>([]);
   const [showOtherCategory, setShowOtherCategory] = useState(false);
@@ -221,23 +235,7 @@ export default function TournamentSettings({ params }: { params: Promise<{ id: s
     }
   };
 
-  const handleUpdateTeamStatus = async (teamId: string, newStatus: string) => {
-    if (!confirm(`Are you sure you want to mark this team as ${newStatus}? This will award Walkovers for their pending pool matches and flag their knockout matches for intervention.`)) return;
-
-    try {
-      const res = await fetch(`/api/tournaments/${resolvedParams.id}/teams/${teamId}/status`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: newStatus }),
-      });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error);
-      await mutate();
-      alert(`Team successfully marked as ${newStatus}. Cascade applied.`);
-    } catch (err: any) {
-      alert(`Error updating team: ${err.message}`);
-    }
-  };
+  // Participant management logic removed and moved to DuringTournamentView
 
   const backPath = `/app/dashboards/tournaments/${resolvedParams.id}`;
 
@@ -303,7 +301,7 @@ export default function TournamentSettings({ params }: { params: Promise<{ id: s
       </div>
 
       {/* Sections */}
-      <Section title="Basic Information" color="#58a6ff">
+      <Section title="Basic Information" color="#58a6ff" isOpen={activeSection === 'Basic Information'} onToggle={() => setActiveSection('Basic Information')}>
         <Field label="Tournament Name *">
           <input style={inputStyle} value={form.name ?? ''} onChange={set('name')} placeholder="e.g. Summer Open 2026" required />
         </Field>
@@ -334,7 +332,7 @@ export default function TournamentSettings({ params }: { params: Promise<{ id: s
         </Field>
       </Section>
 
-      <Section title="Registration & Categories" color="#d29922">
+      <Section title="Registration & Categories" color="#d29922" isOpen={activeSection === 'Registration & Categories'} onToggle={() => setActiveSection('Registration & Categories')}>
         <div style={{ gridColumn: '1 / -1', marginBottom: '16px' }}>
           <label style={{ fontSize: '0.82rem', fontWeight: 600, color: '#8b949e', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '8px', display: 'block' }}>
             Categories *
@@ -420,7 +418,7 @@ export default function TournamentSettings({ params }: { params: Promise<{ id: s
         </Field>
       </Section>
 
-      <Section title="Format & Scoring Rules" color="#3fb950">
+      <Section title="Format & Scoring Rules" color="#3fb950" isOpen={activeSection === 'Format & Scoring Rules'} onToggle={() => setActiveSection('Format & Scoring Rules')}>
         <Field label="Format Type *">
           <select style={selectStyle} value={form.formatType ?? ''} onChange={set('formatType')} required>
             <option value="Round Robin">Round Robin</option>
@@ -479,57 +477,7 @@ export default function TournamentSettings({ params }: { params: Promise<{ id: s
         </div>
       </Section>
 
-      <Section title="Participant Management" color="#f85149">
-        <div style={{ gridColumn: '1 / -1' }}>
-          <p style={{ color: '#8b949e', marginBottom: '16px', fontSize: '0.9rem' }}>
-            Manage exceptions for active players. Marking a player as Withdrawn or Disqualified will automatically award Walkovers for their pending pool matches.
-          </p>
-          <div style={{ display: 'grid', gap: '12px' }}>
-            {t.teams?.map((team: any) => (
-              <div key={team.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#161b22', padding: '12px 16px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)' }}>
-                <div>
-                  <h4 style={{ margin: '0 0 4px', fontSize: '1rem', color: team.status !== 'ACTIVE' ? '#8b949e' : '#fff' }}>
-                    {team.franchiseName}
-                  </h4>
-                  <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                    <span style={{ fontSize: '0.8rem', color: '#8b949e' }}>Categories: {team.categories}</span>
-                    <span style={{ 
-                      fontSize: '0.75rem', fontWeight: 600, padding: '2px 8px', borderRadius: '12px',
-                      background: team.status === 'ACTIVE' ? '#23863622' : '#f8514922',
-                      color: team.status === 'ACTIVE' ? '#3fb950' : '#ff7b72'
-                    }}>
-                      {team.status}
-                    </span>
-                  </div>
-                </div>
-                
-                {team.status === 'ACTIVE' && (
-                  <div style={{ display: 'flex', gap: '8px' }}>
-                    <button 
-                      onClick={() => handleUpdateTeamStatus(team.id, 'WITHDRAWN')}
-                      style={{ background: '#3b1c1c', color: '#ff7b72', border: '1px solid #f85149', padding: '6px 12px', borderRadius: '4px', cursor: 'pointer', fontSize: '0.85rem' }}
-                    >
-                      Withdraw
-                    </button>
-                    <button 
-                      onClick={() => handleUpdateTeamStatus(team.id, 'DISQUALIFIED')}
-                      style={{ background: '#3b1c1c', color: '#ff7b72', border: '1px solid #f85149', padding: '6px 12px', borderRadius: '4px', cursor: 'pointer', fontSize: '0.85rem' }}
-                    >
-                      Disqualify
-                    </button>
-                  </div>
-                )}
-              </div>
-            ))}
-            
-            {(!t.teams || t.teams.length === 0) && (
-              <div style={{ color: '#8b949e', textAlign: 'center', padding: '24px' }}>No teams registered yet.</div>
-            )}
-          </div>
-        </div>
-      </Section>
-
-      <Section title="Branding" color="#bc8cff">
+      <Section title="Branding" color="#bc8cff" isOpen={activeSection === 'Branding'} onToggle={() => setActiveSection('Branding')}>
         <Field label="Tournament Flyer / Logo URL" hint="Upload flyer image or paste public URL">
           <div style={{ display: 'flex', gap: '8px' }}>
             <input style={inputStyle} value={form.logoUrl ?? ''} onChange={set('logoUrl')} placeholder="https://..." />
@@ -539,18 +487,34 @@ export default function TournamentSettings({ params }: { params: Promise<{ id: s
               display: 'flex', alignItems: 'center', minWidth: '80px', justifyContent: 'center'
             }}>
               {uploadingFlyer ? '...' : 'Upload'}
-              <input type="file" accept="image/*" style={{ display: 'none' }} disabled={uploadingFlyer} onChange={(e) => {
+              <input type="file" accept="image/*" style={{ display: 'none' }} disabled={uploadingFlyer} onChange={async (e) => {
                 if (e.target.files?.[0]) {
                   setUploadingFlyer(true);
-                  // Mock storage upload
-                  setTimeout(() => {
-                    setForm(p => ({ ...p, logoUrl: `https://mockstorage.sports.tmsavannah.com/flyers/${e.target.files![0].name}` }));
+                  const file = e.target.files[0];
+                  const formData = new FormData();
+                  formData.append('file', file);
+                  try {
+                    const res = await fetch('/api/upload', { method: 'POST', body: formData });
+                    const data = await res.json();
+                    if (data.success) {
+                      setForm(p => ({ ...p, logoUrl: data.url }));
+                    } else {
+                      alert('Upload failed: ' + data.error);
+                    }
+                  } catch (err) {
+                    alert('Upload error');
+                  } finally {
                     setUploadingFlyer(false);
-                  }, 1200);
+                  }
                 }
               }} />
             </label>
           </div>
+          {form.logoUrl && (
+            <div style={{ marginTop: '12px', background: '#000', padding: '16px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)', display: 'inline-block' }}>
+              <img src={form.logoUrl} alt="Preview" style={{ maxWidth: '200px', maxHeight: '200px', borderRadius: '4px', objectFit: 'contain' }} />
+            </div>
+          )}
         </Field>
         <Field label="Sponsor URL" hint="Link to primary sponsor page">
           <input style={inputStyle} value={form.sponsorUrl ?? ''} onChange={set('sponsorUrl')} placeholder="https://..." />

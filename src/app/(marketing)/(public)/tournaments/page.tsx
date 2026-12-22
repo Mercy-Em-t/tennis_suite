@@ -1,57 +1,37 @@
-'use client';
-
 import React from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { prisma } from '@/lib/prisma';
 import styles from '../../landing.module.css';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { DynamicButton } from '@/components/ui/DynamicButton';
 import { StatusBadge } from '@/components/ui/StatusBadge';
+import { MarketingNavbar } from '@/components/marketing/MarketingNavbar';
 
-export default function TournamentsDirectoryPage() {
-  const router = useRouter();
+export const dynamic = 'force-dynamic';
 
-  // Mock data for scaffolding
-  const tournaments = [
-    {
-      id: 'purely-doubles',
-      title: 'The Purely Doubles Elite Circuit',
-      status: 'upcoming',
-      description: 'Professional tournament management for doubles players. Live telemetry, cinematic broadcasts, and an AI-powered walled garden for every role.',
-      date: 'Aug 15 - Aug 20, 2026',
+export default async function TournamentsDirectoryPage() {
+  const tournaments = await prisma.tournament.findMany({
+    where: {
+      lifecyclePhase: { not: 'ARCHIVED' }
     },
-    {
-      id: 'summer-smash',
-      title: 'Summer Smash Open',
-      status: 'live',
-      description: 'Annual summer tournament featuring top-tier singles and doubles action across multiple age brackets.',
-      date: 'Jul 01 - Jul 10, 2026',
-    },
-    {
-      id: 'winter-classic',
-      title: 'Winter Classic Invitational',
-      status: 'completed',
-      description: 'Invitation-only event showcasing the best emerging talent in professional tennis.',
-      date: 'Dec 10 - Dec 15, 2025',
-    }
-  ];
+    orderBy: { createdAt: 'desc' }
+  });
 
   return (
     <div className={styles.page}>
       {/* ── Navbar ── */}
-      <nav className={styles.navbar}>
-        <div className={styles.brand} onClick={() => router.push('/')} style={{ cursor: 'pointer' }}>
-          <span className={styles.brandDot} />
-          Tennis <span className={styles.brandAccent}>Suite</span>
-        </div>
-        <div className={styles.navLinks}>
-          <button className={styles.navLink} onClick={() => router.push('/login')}>Login</button>
-        </div>
-      </nav>
+      <MarketingNavbar />
 
       {/* ── Directory Container ── */}
       <main style={{ flex: 1, padding: '120px 24px', position: 'relative', zIndex: 2, maxWidth: '1200px', margin: '0 auto', width: '100%' }}>
         <div className={styles.heroBg} />
         <div className={styles.heroGlow} />
+
+        <div style={{ marginBottom: '24px' }}>
+          <Link href="/" style={{ color: 'var(--text-muted)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '8px', fontWeight: 600 }}>
+            <span>←</span> Back to Home
+          </Link>
+        </div>
 
         <div style={{ marginBottom: '48px', textAlign: 'center' }}>
           <h1 style={{ fontSize: '3rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '16px' }}>Tournament Directory</h1>
@@ -61,46 +41,66 @@ export default function TournamentsDirectoryPage() {
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '24px' }}>
-          {tournaments.map(t => (
-            <GlassCard key={t.id} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-              <div>
-                <StatusBadge 
-                  status={t.status === 'live' ? 'error' : t.status === 'upcoming' ? 'success' : 'info'} 
-                  pulse={t.status === 'live'}
-                >
-                  {t.status === 'live' ? 'LIVE NOW' : t.status === 'upcoming' ? 'Registration Open' : 'Completed'}
-                </StatusBadge>
-              </div>
-              
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-main)' }}>
-                {t.title}
-              </h3>
-              
-              <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.5 }}>
-                {t.description}
-              </p>
+          {tournaments.length === 0 ? (
+            <p style={{ color: 'var(--text-muted)' }}>No tournaments found.</p>
+          ) : (
+            tournaments.map(t => (
+              <GlassCard key={t.id} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                <div>
+                  <StatusBadge 
+                    status={
+                      t.registrationPhase === 'PRE_REGISTRATION' ? 'warning' :
+                      t.registrationPhase === 'CLOSED' ? 'info' : 
+                      'success'
+                    }
+                    pulse={t.isActive}
+                  >
+                    {
+                      t.registrationPhase === 'PRE_REGISTRATION' ? 'Upcoming Registration' :
+                      t.registrationPhase === 'CLOSED' ? 'Registration Closed - Onsite Only' : 
+                      'Registration Open'
+                    }
+                  </StatusBadge>
+                </div>
+                
+                <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-main)' }}>
+                  {t.name}
+                </h3>
+                
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.5 }}>
+                  {t.location || 'Location TBD'} • {t.formatType || 'Open Format'}
+                  <br/>
+                  {t.prizeMoney ? `Prize Pool: ${t.prizeMoney}` : 'No Prize Pool'}
+                </p>
 
-              <div style={{ color: 'var(--text-muted)', fontSize: '0.85rem', fontWeight: 600 }}>
-                📅 {t.date}
-              </div>
-              
-              <div style={{ marginTop: 'auto', paddingTop: '16px', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-                {t.status === 'upcoming' && (
-                  <DynamicButton variant="primary" onClick={() => router.push(`/tournaments/${t.id}/register`)} style={{ flex: 1, height: '40px', fontSize: '0.85rem' }}>
-                    Register
-                  </DynamicButton>
-                )}
-                {t.status !== 'upcoming' && (
-                  <DynamicButton variant="primary" onClick={() => router.push(`/tournaments/${t.id}/profile`)} style={{ flex: 1, height: '40px', fontSize: '0.85rem' }}>
-                    View Brackets
-                  </DynamicButton>
-                )}
-                <DynamicButton variant="secondary" icon="📡" onClick={() => router.push(`/live/${t.id}`)} style={{ flex: 1, height: '40px', fontSize: '0.85rem' }}>
-                  {t.status === 'completed' ? 'Watch VOD' : 'Watch Live'}
-                </DynamicButton>
-              </div>
-            </GlassCard>
-          ))}
+                <div style={{ color: 'var(--text-muted)', fontSize: '0.85rem', fontWeight: 600 }}>
+                  📅 {new Date(t.createdAt).toLocaleDateString()}
+                </div>
+                
+                <div style={{ marginTop: 'auto', paddingTop: '16px', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+                  {t.registrationPhase !== 'CLOSED' && t.registrationPhase !== 'PRE_REGISTRATION' && (
+                    <Link href={`/tournaments/${t.slug || t.id}/register`} style={{ flex: 1, display: 'flex' }}>
+                      <DynamicButton variant="primary" style={{ width: '100%', height: '40px', fontSize: '0.85rem', justifyContent: 'center' }}>
+                        Register
+                      </DynamicButton>
+                    </Link>
+                  )}
+                  {t.registrationPhase === 'CLOSED' && (
+                    <Link href={`/tournaments/${t.slug || t.id}/profile`} style={{ flex: 1, display: 'flex' }}>
+                      <DynamicButton variant="primary" style={{ width: '100%', height: '40px', fontSize: '0.85rem', justifyContent: 'center' }}>
+                        View Brackets
+                      </DynamicButton>
+                    </Link>
+                  )}
+                  <Link href={`/live/${t.slug || t.id}`} style={{ flex: 1, display: 'flex' }}>
+                    <DynamicButton variant="secondary" icon="📡" style={{ width: '100%', height: '40px', fontSize: '0.85rem', justifyContent: 'center' }}>
+                      {t.lifecyclePhase === 'POST_TOURNAMENT' ? 'Watch VOD' : 'Watch Live'}
+                    </DynamicButton>
+                  </Link>
+                </div>
+              </GlassCard>
+            ))
+          )}
         </div>
       </main>
     </div>

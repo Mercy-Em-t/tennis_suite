@@ -19,8 +19,10 @@ export async function POST(request: Request) {
 
     if (tournamentId) {
       const tournament = await prisma.tournament.findUnique({ where: { id: tournamentId } });
-      if (tournament?.registrationEnd && new Date() > new Date(tournament.registrationEnd)) {
+      if (tournament?.registrationPhase === 'CLOSED' || (tournament?.registrationEnd && new Date() > new Date(tournament.registrationEnd))) {
         return NextResponse.json({ error: 'Registration is closed for this tournament.' }, { status: 403 });
+      } else if (tournament?.registrationPhase === 'PRE_REGISTRATION') {
+        return NextResponse.json({ error: 'Registration has not opened yet.' }, { status: 403 });
       }
     }
 

@@ -76,7 +76,9 @@ export default function RefereePoolsView({ tournamentId, tournament, mutate, loc
   }, [tournament, selectedCategory, visiblePools]);
 
   const currentStatus = visiblePools.length > 0 ? visiblePools[0].status : 'REFEREE_DRAFT';
-  const isReadOnly = currentStatus !== 'REFEREE_DRAFT';
+  const isAwaitingApproval = currentStatus === 'AWAITING_APPROVAL';
+  const isActive = ['ACTIVE', 'COMMITTED'].includes(currentStatus);
+  const isDraft = currentStatus === 'REFEREE_DRAFT';
 
   // Gatekeeping
   if (tournament.registrationPhase === 'EARLY') {
@@ -87,6 +89,26 @@ export default function RefereePoolsView({ tournamentId, tournament, mutate, loc
       </div>
     );
   }
+
+  const handleGenerateMatches = async () => {
+    if (tournamentId === 'sandbox-1') {
+      alert('Sandbox mode: Matches would be generated here based on the pools.');
+      return;
+    }
+    setGenerating(true);
+    const res = await fetch(`/api/tournaments/${tournamentId}/pools/generate-matches`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ category: selectedCategory, versionId: selectedVersion })
+    });
+    const d = await res.json();
+    if (!d.success) alert(`Error: ${d.error}`);
+    else {
+      alert('Matches generated successfully! They are now in the Match Queue.');
+      mutate();
+    }
+    setGenerating(false);
+  };
 
   const handleGenerate = async (category: string) => {
     if (tournamentId === 'sandbox-1') {
@@ -126,7 +148,7 @@ export default function RefereePoolsView({ tournamentId, tournament, mutate, loc
   };
 
   const handleManualSeedChange = async (poolTeamId: string, poolId: string, newSeed: number) => {
-    if (isReadOnly) return;
+    if (!isDraft) return;
     if (tournamentId === 'sandbox-1') return; // no-op for sandbox
 
     const newPools = [...localPools];
@@ -153,14 +175,20 @@ export default function RefereePoolsView({ tournamentId, tournament, mutate, loc
   };
 
   const handleDragStart = (event: any) => {
-    if (isReadOnly) return;
+    if (isAwaitingApproval) return;
+    
+    if (isActive) {
+      const isUnassigned = unassignedTeams.find((t: any) => t.id === event.active.id);
+      if (!isUnassigned) return;
+    }
+
     setActiveId(event.active.id);
   };
 
   const handleDragOver = (event: any) => {};
 
   const handleDragEnd = async (event: any) => {
-    if (isReadOnly) return;
+    if (isAwaitingApproval) return;
     setActiveId(null);
     if (tournamentId === 'sandbox-1') return; // no-op for sandbox
     
@@ -191,6 +219,10 @@ export default function RefereePoolsView({ tournamentId, tournament, mutate, loc
     }
 
     if (!sourceContainer || !targetContainer) return;
+
+    if (isActive && sourceContainer !== 'unassigned') {
+      return; // In active pools, only unassigned teams can be moved
+    }
 
     const newPools = [...localPools];
 
@@ -293,10 +325,19 @@ export default function RefereePoolsView({ tournamentId, tournament, mutate, loc
             </div>
           )}
           
-          {currentStatus === 'ACTIVE' && (
-            <div style={{ padding: '8px 16px', background: 'rgba(63,185,80,0.1)', color: '#3fb950', border: '1px solid rgba(63,185,80,0.4)', borderRadius: '6px', fontWeight: 600 }}>
-              Host Approved (Active)
-            </div>
+          {['ACTIVE', 'COMMITTED'].includes(currentStatus) && (
+            <>
+              <div style={{ padding: '8px 16px', background: 'rgba(63,185,80,0.1)', color: '#3fb950', border: '1px solid rgba(63,185,80,0.4)', borderRadius: '6px', fontWeight: 600 }}>
+                Host Approved ({currentStatus})
+              </div>
+              <Button 
+                onClick={handleGenerateMatches} 
+                variant="primary"
+                disabled={generating}
+              >
+                {generating ? 'Generating...' : 'Generate Matches'}
+              </Button>
+            </>
           )}
         </div>
       </header>
@@ -346,9 +387,9 @@ export default function RefereePoolsView({ tournamentId, tournament, mutate, loc
         </Card>
       ) : (
         <DndContext collisionDetection={closestCorners} onDragStart={handleDragStart} onDragOver={handleDragOver} onDragEnd={handleDragEnd}>
-          <div style={{ display: 'flex', gap: '24px', overflowX: 'auto', paddingBottom: '24px', opacity: isReadOnly ? 0.7 : 1 }}>
+          <div style={{ display: 'flex', gap: '24px', overflowX: 'auto', paddingBottom: '24px', opacity: isAwaitingApproval ? 0.7 : 1 }}>
             
-            {!isReadOnly && (
+            {!isAwaitingApproval && (
               <UnassignedContainer unassignedIds={unassignedTeams.map((t: any) => t.id)} unassignedTeams={unassignedTeams} />
             )}
 

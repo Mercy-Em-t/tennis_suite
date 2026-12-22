@@ -25,6 +25,24 @@ export default function DuringTournamentView({ tournament, stats, updateTourname
   const liveMatches = tournament.matches?.filter((m: any) => m.status === 'IN_PROGRESS' || m.status === 'PENDING' || m.status === 'SCHEDULED') || [];
   const completionPercentage = stats?.completionPercentage || 0;
 
+  const handleUpdateTeamStatus = async (teamId: string, newStatus: string) => {
+    if (!window.confirm(`Are you sure you want to mark this team as ${newStatus}? This will award Walkovers for their pending pool matches and flag their knockout matches for intervention.`)) return;
+
+    try {
+      const res = await fetch(`/api/tournaments/${tournament.id}/teams/${teamId}/status`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: newStatus }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error);
+      await mutate();
+      alert(`Team successfully marked as ${newStatus}. Cascade applied.`);
+    } catch (err: any) {
+      alert(`Error updating team: ${err.message}`);
+    }
+  };
+
   const S = {
     grid: { display: 'grid', gridTemplateColumns: '1fr 300px', gap: '32px' } as React.CSSProperties,
     card: { background: '#161b22', border: '1px solid rgba(255,255,255,0.08)', padding: '24px', marginBottom: '24px' } as React.CSSProperties,
@@ -146,6 +164,54 @@ export default function DuringTournamentView({ tournament, stats, updateTourname
             <div>• Global State: <span style={{ color: tournament.globalState === 'SUSPENDED' ? '#ef4444' : '#3fb950', fontWeight: 'bold' }}>{tournament.globalState}</span></div>
             <div>• Court Count: <span style={{ color: '#fff' }}>{tournament.courts?.length || 0}</span></div>
             <div>• Registered Teams: <span style={{ color: '#fff' }}>{tournament.teams?.length || 0}</span></div>
+          </div>
+        </Card>
+
+        <Card style={S.card}>
+          <h3 style={S.h3}>Player Management</h3>
+          <p style={{ color: '#8b949e', marginBottom: '16px', fontSize: '0.9rem' }}>
+            Manage exceptions for active players. Marking a player as Withdrawn or Disqualified will automatically award Walkovers for their pending pool matches.
+          </p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxHeight: '400px', overflowY: 'auto' }}>
+            {tournament.teams?.map((team: any) => (
+              <div key={team.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#0d1117', padding: '12px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)' }}>
+                <div>
+                  <h4 style={{ margin: '0 0 4px', fontSize: '0.95rem', color: team.status !== 'ACTIVE' ? '#8b949e' : '#fff' }}>
+                    {team.franchiseName}
+                  </h4>
+                  <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                    <span style={{ 
+                      fontSize: '0.7rem', fontWeight: 600, padding: '2px 6px', borderRadius: '12px',
+                      background: team.status === 'ACTIVE' ? '#23863622' : '#f8514922',
+                      color: team.status === 'ACTIVE' ? '#3fb950' : '#ff7b72'
+                    }}>
+                      {team.status}
+                    </span>
+                  </div>
+                </div>
+                
+                {team.status === 'ACTIVE' && (
+                  <div style={{ display: 'flex', gap: '4px' }}>
+                    <button 
+                      onClick={() => handleUpdateTeamStatus(team.id, 'WITHDRAWN')}
+                      style={{ background: '#3b1c1c', color: '#ff7b72', border: '1px solid #f85149', padding: '4px 8px', borderRadius: '4px', cursor: 'pointer', fontSize: '0.75rem' }}
+                    >
+                      Withdraw
+                    </button>
+                    <button 
+                      onClick={() => handleUpdateTeamStatus(team.id, 'DISQUALIFIED')}
+                      style={{ background: '#3b1c1c', color: '#ff7b72', border: '1px solid #f85149', padding: '4px 8px', borderRadius: '4px', cursor: 'pointer', fontSize: '0.75rem' }}
+                    >
+                      Disqualify
+                    </button>
+                  </div>
+                )}
+              </div>
+            ))}
+            
+            {(!tournament.teams || tournament.teams.length === 0) && (
+              <div style={{ color: '#8b949e', textAlign: 'center', padding: '24px' }}>No teams registered yet.</div>
+            )}
           </div>
         </Card>
       </div>

@@ -119,8 +119,19 @@ export default function TournamentRegistrationPage({ params }: { params: Promise
         
         <div style={{ maxWidth: '800px', width: '100%' }}>
           <div style={{ marginBottom: '32px' }}>
-            <StatusBadge status={tournament?.registrationEnd && new Date() > new Date(tournament.registrationEnd) ? "error" : "success"} pulse={false}>
-              {tournament?.registrationEnd && new Date() > new Date(tournament.registrationEnd) ? "Registration Closed" : "Registration Open"}
+            <StatusBadge 
+              status={
+                tournament?.registrationPhase === 'PRE_REGISTRATION' ? 'warning' :
+                tournament?.registrationPhase === 'CLOSED' ? 'info' : 
+                'success'
+              } 
+              pulse={false}
+            >
+              {
+                tournament?.registrationPhase === 'PRE_REGISTRATION' ? 'Upcoming Registration' :
+                tournament?.registrationPhase === 'CLOSED' ? 'Registration Closed - Onsite Only' : 
+                'Registration Open'
+              }
             </StatusBadge>
             <h1 style={{ fontSize: '2.5rem', fontWeight: 800, color: 'var(--text-main)', marginTop: '16px', marginBottom: '8px' }}>
               Register for {tournament.name}
@@ -130,14 +141,20 @@ export default function TournamentRegistrationPage({ params }: { params: Promise
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 300px', gap: '32px' }}>
+          <div className={styles.registerGrid}>
             {/* Form Column */}
             <GlassCard>
-              {tournament?.registrationEnd && new Date() > new Date(tournament.registrationEnd) ? (
+              {tournament?.registrationPhase === 'CLOSED' ? (
                 <div style={{ textAlign: 'center', padding: '60px 0' }}>
                   <div style={{ fontSize: '3rem', marginBottom: '16px' }}>🔒</div>
                   <h2 style={{ fontSize: '1.5rem', color: 'var(--text-main)', marginBottom: '8px' }}>Registration Closed</h2>
-                  <p style={{ color: 'var(--text-muted)' }}>The deadline to register for this tournament has passed.</p>
+                  <p style={{ color: 'var(--text-muted)' }}>Online registration for this tournament is closed. Please check onsite for late registrations.</p>
+                </div>
+              ) : tournament?.registrationPhase === 'PRE_REGISTRATION' ? (
+                <div style={{ textAlign: 'center', padding: '60px 0' }}>
+                  <div style={{ fontSize: '3rem', marginBottom: '16px' }}>⏳</div>
+                  <h2 style={{ fontSize: '1.5rem', color: 'var(--text-main)', marginBottom: '8px' }}>Upcoming Registration</h2>
+                  <p style={{ color: 'var(--text-muted)' }}>Registration has not opened yet. Check back soon!</p>
                 </div>
               ) : success ? (
                 <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ textAlign: 'center', padding: '40px 0' }}>
@@ -156,7 +173,7 @@ export default function TournamentRegistrationPage({ params }: { params: Promise
                     Player Details
                   </h3>
                   
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+                  <div className={styles.formGrid2}>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                       <label style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 600 }}>Full Name</label>
                       <input type="text" required value={form.name} onChange={e => setForm({...form, name: e.target.value})} className={styles.inputField} />
@@ -178,7 +195,7 @@ export default function TournamentRegistrationPage({ params }: { params: Promise
                     Team & Category
                   </h3>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+                  <div className={styles.formGrid2}>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                       <label style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 600 }}>Categories {tournament.allowMultiCategory ? '(Max 3)' : '(Choose 1)'}</label>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', background: 'rgba(255,255,255,0.02)', padding: '12px', borderRadius: '8px', border: '1px solid var(--card-border)' }}>

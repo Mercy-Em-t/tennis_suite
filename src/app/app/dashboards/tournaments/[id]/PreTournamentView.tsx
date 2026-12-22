@@ -5,6 +5,7 @@ import Papa from 'papaparse';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
+import styles from './preTournament.module.css';
 
 interface Props {
   tournament: any;
@@ -48,6 +49,15 @@ export default function PreTournamentView({ tournament, stats, updateTournament,
   const [csvPreviewData, setCsvPreviewData] = useState<any[]>([]);
   const [isPreviewMode, setIsPreviewMode] = useState(false);
   const [importPaymentStatus, setImportPaymentStatus] = useState<'REGISTERED' | 'PENDING_PAYMENT'>('REGISTERED');
+
+  React.useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth <= 900) setViewMode('grid');
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   // Deriving current progress based on flags
   const highestStageUnlocked = 
@@ -173,8 +183,6 @@ export default function PreTournamentView({ tournament, stats, updateTournament,
   };
 
   const S = {
-    container: { display: 'grid', gridTemplateColumns: '250px 1fr', gap: '48px', alignItems: 'start' } as React.CSSProperties,
-    sidebar: { display: 'flex', flexDirection: 'column', gap: '8px' } as React.CSSProperties,
     navItem: (stage: number, unlocked: boolean) => ({
       padding: '12px 16px',
       borderRadius: '8px',
@@ -517,6 +525,12 @@ export default function PreTournamentView({ tournament, stats, updateTournament,
                   updateTournament({ registrationPhase: 'CLOSED' });
                 }
               }}>Close Registration</Button>}
+              
+              {(phase === 'LATE' || phase === 'CLOSED') && (
+                <Button variant="primary" onClick={() => setActiveStage(3)}>
+                  Proceed to Pool Manager →
+                </Button>
+              )}
             </div>
           </div>
         </Card>
@@ -689,39 +703,51 @@ export default function PreTournamentView({ tournament, stats, updateTournament,
   );
 
   return (
-    <div style={S.container}>
-      <div style={S.sidebar}>
+    <div className={styles.container}>
+      <div className={styles.sidebar}>
         <button 
           style={S.navItem(1, true)} 
+          className={activeStage === 1 ? styles.accordionHeaderActive : styles.accordionHeader}
           onClick={() => setActiveStage(1)}
         >
           <span>1. Launch</span>
           {tournament.isActive && <Badge variant="success">Done</Badge>}
         </button>
+        {activeStage === 1 && <div className={styles.drawerContent}>{renderStage1()}</div>}
+
         <button 
           style={S.navItem(2, tournament.isActive)} 
+          className={activeStage === 2 ? styles.accordionHeaderActive : styles.accordionHeader}
           onClick={() => tournament.isActive && setActiveStage(2)}
         >
           <span>2. Registration</span>
           {tournament.registrationPhase === 'CLOSED' && <Badge variant="success">Done</Badge>}
         </button>
+        {activeStage === 2 && <div className={styles.drawerContent}>{renderStage2()}</div>}
+
         <button 
-          style={S.navItem(3, tournament.registrationPhase === 'CLOSED' || tournament.registrationPhase === 'LATE')} 
-          onClick={() => (tournament.registrationPhase === 'CLOSED' || tournament.registrationPhase === 'LATE') && setActiveStage(3)}
+          style={S.navItem(3, tournament.registrationPhase === 'LATE' || tournament.registrationPhase === 'CLOSED')} 
+          className={activeStage === 3 ? styles.accordionHeaderActive : styles.accordionHeader}
+          onClick={() => (tournament.registrationPhase === 'LATE' || tournament.registrationPhase === 'CLOSED') && setActiveStage(3)}
+          title={(tournament.registrationPhase !== 'LATE' && tournament.registrationPhase !== 'CLOSED') ? "You must close Early Registration to access Pool Manager" : ""}
         >
           <span>3. Pool Manager</span>
           {tournament.pools?.length > 0 && <Badge variant="success">Done</Badge>}
         </button>
+        {activeStage === 3 && <div className={styles.drawerContent}>{renderStage3()}</div>}
+
         <button 
           style={S.navItem(4, tournament.pools?.length > 0)} 
+          className={activeStage === 4 ? styles.accordionHeaderActive : styles.accordionHeader}
           onClick={() => tournament.pools?.length > 0 && setActiveStage(4)}
         >
           <span>4. Match Generation & Scheduling</span>
-          {tournament.isActive && <Badge variant="success">Done</Badge>}
+          {(tournament.matches?.length > 0 && tournament.pools?.length > 0) && <Badge variant="success">Done</Badge>}
         </button>
+        {activeStage === 4 && <div className={styles.drawerContent}>{renderStage4()}</div>}
       </div>
 
-      <div>
+      <div className={styles.desktopOnlyContent}>
         {activeStage === 1 && renderStage1()}
         {activeStage === 2 && renderStage2()}
         {activeStage === 3 && renderStage3()}

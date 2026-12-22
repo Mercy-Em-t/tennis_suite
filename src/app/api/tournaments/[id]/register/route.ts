@@ -21,7 +21,7 @@ export async function POST(
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
-    const { franchiseName } = await request.json();
+    const { franchiseName, categories } = await request.json();
     const { id: tournamentId } = await params;
 
     if (!tournamentId || !franchiseName) {
@@ -40,29 +40,42 @@ export async function POST(
     let isLateRegistration = false;
 
     if (tournament.registrationPhase === 'CLOSED') {
-      const msSinceUpdate = Date.now() - tournament.updatedAt.getTime();
-      const GRACE_PERIOD_MS = 15 * 60 * 1000; // 15 minutes
-      if (msSinceUpdate > GRACE_PERIOD_MS) {
-        return NextResponse.json({ error: 'Registration is permanently closed. Whistle blew over 15 minutes ago.' }, { status: 403 });
-      }
-      // "Ball in the air" accepted, but marked as late
-      isLateRegistration = true;
+      return NextResponse.json({ error: 'Registration is closed for this tournament.' }, { status: 403 });
+    } else if (tournament.registrationPhase === 'PRE_REGISTRATION') {
+      return NextResponse.json({ error: 'Registration has not opened yet.' }, { status: 403 });
     } else if (tournament.registrationPhase === 'LATE') {
       isLateRegistration = true;
     }
+
+    const categoryList: string[] = categories || [];
 
     // Wrap in a transaction to ensure atomic Ledger writing + Team creation
     // Using Serializable isolation level to guarantee absolute consistency for financial ledgers
     await prisma.$transaction(async (tx) => {
       // 1. Finalize Team
-      await tx.team.create({
-        data: {
-          franchiseName,
-          tournamentId,
-          isLateRegistration,
-          players: { connect: { id: payload.sub } }
+      if (categoryList.length === 0) {
+        await tx.team.create({
+          data: {
+            franchiseName,
+            tournamentId,
+            categories: JSON.stringify(["Open"]),
+            isLateRegistration,
+            players: { connect: { id: payload.sub } }
+          }
+        });
+      } else {
+        for (const cat of categoryList) {
+          await tx.team.create({
+            data: {
+              franchiseName,
+              tournamentId,
+              categories: JSON.stringify([cat]),
+              isLateRegistration,
+              players: { connect: { id: payload.sub } }
+            }
+          });
         }
-      });
+      }
 
       // 2. Automate Ledgers (Simulating $150 entry fee, $7.50 platform cut)
       const ENTRY_FEE = 150;
