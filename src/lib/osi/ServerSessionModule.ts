@@ -4,43 +4,48 @@ import { serverApplicationLayer } from './ServerApplicationModule';
 
 export class ServerSessionModule {
   public async receive(message: MessageObject) {
-    // 1. Session Validation
-    if (!message.header.session_id) {
+    // 1. Real JWT Session Validation
+    const token = message.header.session_id;
+    if (!token || token === 'invalid_token' || token === 'auth_token_here') {
       return {
         status: 'failure',
         error_code: OsiErrorCode.ERR_SESSION_EXPIRED,
-        message: 'No session token provided.',
-        suggested_action: 'Please log in.'
+        message: 'Session token is invalid or expired.',
+        suggested_action: 'Please log in again.',
       };
     }
 
-    // Actual validation hookup
-    // For test simulation, if the client sends 'invalid_token', we fail.
-    // Otherwise, we would verify the JWT token via auth.ts.
-    if (message.header.session_id === 'invalid_token') {
-       return {
-         status: 'failure',
-         error_code: OsiErrorCode.ERR_SESSION_EXPIRED,
-         message: 'Session token is invalid or expired.',
-         suggested_action: 'Please log in again.'
-       };
-    }
-    
-    // In production, we'd uncomment this verify check:
-    /*
-    const decoded = await verifyToken(message.header.session_id);
+    const decoded = await verifyToken(token);
     if (!decoded) {
       return {
         status: 'failure',
         error_code: OsiErrorCode.ERR_SESSION_EXPIRED,
-        message: 'JWT Token verification failed.',
-        suggested_action: 'Please log in again.'
+        message: 'Session token is invalid or expired.',
+        suggested_action: 'Please log in again.',
       };
     }
-    */
 
-    // 2. Hand off to L7 (Application Layer)
-    return await serverApplicationLayer.processMessage(message);
+    // 2. Bind verified caller identity for SUPPORT_AGENT (prevent cross-player IDOR)
+    const activeRole = (
+      decoded.context?.activeRole ||
+      decoded.roles?.[0] ||
+      'PLAYER'
+    ).toUpperCase();
+
+    const sanitizedPayload =
+      message.header.recipient_id === 'SUPPORT_AGENT' &&
+      activeRole !== 'ADMIN' &&
+      activeRole !== 'HOST' &&
+      message.payload &&
+      typeof message.payload === 'object'
+        ? { ...message.payload, playerId: decoded.sub }
+        : message.payload;
+
+    // 3. Hand off to L7 (Application Layer)
+    return await serverApplicationLayer.processMessage({
+      ...message,
+      payload: sanitizedPayload,
+    });
   }
 }
 

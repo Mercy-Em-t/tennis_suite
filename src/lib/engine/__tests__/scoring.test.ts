@@ -21,7 +21,7 @@ describe('Tennis Scoring FSM Verification', () => {
     state = advanceScore(state, 'B').newState; // A:40, B:40
     
     // Now someone can get AD
-    let adState = advanceScore(state, 'A').newState;
+    const adState = advanceScore(state, 'A').newState;
     expect(adState.pointsA).toBe('AD');
     expect(adState.pointsB).toBe('40');
   });
@@ -52,7 +52,7 @@ describe('Tennis Scoring FSM Verification', () => {
     superState.servingPlayer = 'A';
     
     // A wins to make it 6-6 in the final set
-    let format = { ...DEFAULT_MATCH_FORMAT, superTiebreakLastSet: true };
+    const format = { ...DEFAULT_MATCH_FORMAT, superTiebreakLastSet: true };
     superState = advanceScore(superState, 'A', format).newState;
     
     expect(superState.isTiebreaker).toBe(true);

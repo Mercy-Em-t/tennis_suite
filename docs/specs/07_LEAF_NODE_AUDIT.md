@@ -72,48 +72,49 @@
 | 8 | `src/lib/cache/tournament.ts` | 26 | MODULE | [x] KEEP | Imported by `src/app/(marketing)/(public)/tournaments/[id]/profile/page.tsx:10` (active `unstable_cache` helper). |
 | 9 | `src/lib/context/TournamentContext.tsx` | 21 | COMPONENT | [x] KEEP | Active React context (13 refs). |
 | 10 | `src/lib/email.ts` | 19 | MODULE | [x] KEEP | Stub only imported by `stubs/notification_service.stub.ts`; evaluate consolidation with `src/lib/mail/dispatch.ts` in Batch 3C. |
-| 10 | `src/lib/engine/__tests__/algorithms.integration.test.ts` | 129 | TEST | [ ] Pending |  |
-| 11 | `src/lib/engine/__tests__/fabric.test.ts` | 17 | TEST | [ ] Pending |  |
-| 12 | `src/lib/engine/__tests__/lfg_drafter.test.ts` | 44 | TEST | [ ] Pending |  |
-| 13 | `src/lib/engine/__tests__/loop1_telemetry.test.ts` | 80 | TEST | [ ] Pending |  |
-| 14 | `src/lib/engine/__tests__/loop2_treasury.test.ts` | 121 | TEST | [ ] Pending |  |
-| 15 | `src/lib/engine/__tests__/loop3_archival.test.ts` | 87 | TEST | [ ] Pending |  |
-| 16 | `src/lib/engine/__tests__/outlier_detection.test.ts` | 50 | TEST | [ ] Pending |  |
-| 17 | `src/lib/engine/__tests__/scoring.property.test.ts` | 75 | TEST | [ ] Pending |  |
-| 18 | `src/lib/engine/__tests__/scoring.test.ts` | 98 | TEST | [ ] Pending |  |
-| 19 | `src/lib/engine/analytics.ts` | 49 | MODULE | [ ] Pending |  |
-| 20 | `src/lib/engine/bracket.ts` | 22 | MODULE | [ ] Pending |  |
-| 21 | `src/lib/engine/cinematic_ai.ts` | 33 | MODULE | [ ] Pending |  |
-| 22 | `src/lib/engine/dispute_resolution.ts` | 46 | MODULE | [ ] Pending |  |
-| 23 | `src/lib/engine/fabric.ts` | 18 | MODULE | [ ] Pending |  |
-| 24 | `src/lib/engine/finance.ts` | 36 | MODULE | [ ] Pending |  |
-| 25 | `src/lib/engine/legacy.ts` | 34 | MODULE | [ ] Pending |  |
-| 26 | `src/lib/engine/lfg_drafter.ts` | 51 | MODULE | [ ] Pending |  |
-| 27 | `src/lib/engine/match-buffer.ts` | 50 | MODULE | [ ] Pending |  |
-| 28 | `src/lib/engine/outlier_detection.ts` | 38 | MODULE | [ ] Pending |  |
-| 29 | `src/lib/engine/pool.ts` | 36 | MODULE | [ ] Pending |  |
-| 30 | `src/lib/engine/progression.ts` | 31 | MODULE | [ ] Pending |  |
-| 31 | `src/lib/engine/registration.ts` | 30 | MODULE | [ ] Pending |  |
-| 32 | `src/lib/engine/scheduler.ts` | 35 | MODULE | [ ] Pending |  |
-| 33 | `src/lib/engine/scoring.ts` | 154 | MODULE | [ ] Pending |  |
-| 34 | `src/lib/engine/social_syndication.ts` | 39 | MODULE | [ ] Pending |  |
-| 35 | `src/lib/engine/staff_scheduler.ts` | 24 | MODULE | [ ] Pending |  |
+| 11 | `src/lib/engine/__tests__/algorithms.integration.test.ts` | 129 | TEST | [x] KEEP | Verified integration test (Phase 1 fixed). |
+| 12 | `src/lib/engine/__tests__/fabric.test.ts` | 17 | TEST | [x] KEEP | Verified unit test for `fabric.ts`. |
+| 13 | `src/lib/engine/__tests__/lfg_drafter.test.ts` | 44 | TEST | [x] KEEP | Verified unit test for `lfg_drafter.ts`. |
+| 14 | `src/lib/engine/__tests__/loop1_telemetry.test.ts` | 80 | TEST | [x] KEEP | Passing; duplicated under `src/tests/loops/` (consolidate in Domain 10). |
+| 15 | `src/lib/engine/__tests__/loop2_treasury.test.ts` | 121 | TEST | [x] KEEP | Passing; duplicated under `src/tests/loops/` (consolidate in Domain 10). |
+| 16 | `src/lib/engine/__tests__/loop3_archival.test.ts` | 87 | TEST | [x] KEEP | Passing; duplicated under `src/tests/loops/` (consolidate in Domain 10). |
+| 17 | `src/lib/engine/__tests__/outlier_detection.test.ts` | 50 | TEST | [x] KEEP | Verified unit test for `outlier_detection.ts`. |
+| 18 | `src/lib/engine/__tests__/scoring.property.test.ts` | 75 | TEST | [x] KEEP | Property-based FSM fuzzing test (standard + super tiebreak). |
+| 19 | `src/lib/engine/__tests__/scoring.test.ts` | 98 | TEST | [x] REFACTOR | Done (Batch 3B): fixed 2 `prefer-const` warnings. |
+| 20 | `src/lib/engine/analytics.ts` | 49 | MODULE | [x] KEEP | Unwired Pillar module (0 refs) — wire into API routes or prune later. |
+| 21 | `src/lib/engine/bracket.ts` | 22 | MODULE | [x] KEEP | Unwired Pillar module (0 refs) — wire into API routes or prune later. |
+| 22 | `src/lib/engine/cinematic_ai.ts` | 33 | MODULE | [x] KEEP | Unwired Pillar module (0 refs) — wire into API routes or prune later. |
+| 23 | `src/lib/engine/dispute_resolution.ts` | 46 | MODULE | [x] KEEP | Unwired Pillar module (0 refs) — wire into API routes or prune later. |
+| 24 | `src/lib/engine/fabric.ts` | 18 | MODULE | [x] KEEP | Tested pure algorithm, not yet wired to API routes. |
+| 25 | `src/lib/engine/finance.ts` | 36 | MODULE | [x] KEEP | Unwired Pillar module (0 refs) — wire into API routes or prune later. |
+| 26 | `src/lib/engine/legacy.ts` | 34 | MODULE | [x] KEEP | Unwired Pillar module (0 refs) — wire into API routes or prune later. |
+| 27 | `src/lib/engine/lfg_drafter.ts` | 51 | MODULE | [x] KEEP | Tested pure algorithm, not yet wired to API routes. |
+| 28 | `src/lib/engine/match-buffer.ts` | 47 | MODULE | [x] REFACTOR | Done (Batch 3B): replaced manual `JSON.parse` with `safeParseScoreState`. |
+| 29 | `src/lib/engine/outlier_detection.ts` | 38 | MODULE | [x] KEEP | Tested pure algorithm, not yet wired to API routes. |
+| 30 | `src/lib/engine/pool.ts` | 36 | MODULE | [x] KEEP | Unwired Pillar module (0 refs) — wire into API routes or prune later. |
+| 31 | `src/lib/engine/progression.ts` | 31 | MODULE | [x] KEEP | Unwired Pillar module (0 refs) — wire into API routes or prune later. |
+| 32 | `src/lib/engine/registration.ts` | 30 | MODULE | [x] KEEP | Unwired Pillar module (0 refs) — wire into API routes or prune later. |
+| 33 | `src/lib/engine/scheduler.ts` | 35 | MODULE | [x] KEEP | Unwired Pillar module (0 refs) — wire into API routes or prune later. |
+| 34 | `src/lib/engine/scoring.ts` | 154 | MODULE | [x] KEEP | Core tennis scoring FSM (14 refs, property-tested). |
+| 35 | `src/lib/engine/social_syndication.ts` | 39 | MODULE | [x] KEEP | Unwired Pillar module (0 refs) — wire into API routes or prune later. |
+| 36 | `src/lib/engine/staff_scheduler.ts` | 24 | MODULE | [x] KEEP | Unwired Pillar module (0 refs) — wire into API routes or prune later. |
 | 36 | `src/lib/eventEmitter.ts` | 9 | MODULE | [x] KEEP | Clean HMR-safe EventEmitter singleton (5 refs). |
 | 37 | `src/lib/external/fcm.ts` | 15 | MODULE | [x] KEEP | Mock FCM scaffold imported by `api/director/broadcast` & `killswitch`; keep until real FCM credentials wired. |
 | 38 | `src/lib/external/twilio.ts` | 14 | MODULE | [x] KEEP | Mock Twilio scaffold imported by `api/director/killswitch`; keep until real Twilio credentials wired. |
 | 39 | `src/lib/i18n/dict.json` | 26 | JSON | [x] DELETE | Done (Batch 3A): zero references across codebase; removed with empty `i18n/` dir. |
 | 40 | `src/lib/logger.ts` | 48 | MODULE | [x] KEEP | Clean structured JSON logger with Sentry forwarding. |
 | 41 | `src/lib/mail/dispatch.ts` | 115 | MODULE | [ ] Pending |  |
-| 42 | `src/lib/monitor/ClientHeartbeatMock.ts` | 20 | MODULE | [ ] Pending |  |
-| 43 | `src/lib/monitor/EmergencyInterventionService.ts` | 33 | MODULE | [ ] Pending |  |
-| 44 | `src/lib/monitor/SystemHealthService.ts` | 80 | MODULE | [ ] Pending |  |
+| 42 | `src/lib/monitor/ClientHeartbeatMock.ts` | 20 | MODULE | [x] DELETE | Done (Batch 3B): dead mock generator (0 refs). |
+| 43 | `src/lib/monitor/EmergencyInterventionService.ts` | 31 | MODULE | [x] REFACTOR | Done (Batch 3B): removed unused `systemHealth` import; in-memory prototype noted. |
+| 44 | `src/lib/monitor/SystemHealthService.ts` | 80 | MODULE | [x] KEEP | Active in-memory store; constructor injects 3 mock seed records — replace with real telemetry later. |
 | 45 | `src/lib/mpesa.ts` | 75 | MODULE | [x] KEEP | Legacy direct Daraja client still imported by `api/checkout/process/route.ts`; evaluate consolidation with M-Pesa Gateway in Domain 5 (`src/app/api/`). |
-| 46 | `src/lib/osi/ApplicationModule.ts` | 62 | MODULE | [ ] Pending |  |
-| 47 | `src/lib/osi/ServerApplicationModule.ts` | 87 | MODULE | [ ] Pending |  |
-| 48 | `src/lib/osi/ServerSessionModule.ts` | 43 | MODULE | [ ] Pending |  |
-| 49 | `src/lib/osi/SessionModule.ts` | 45 | MODULE | [ ] Pending |  |
-| 50 | `src/lib/osi/TransportModule.ts` | 50 | MODULE | [ ] Pending |  |
-| 51 | `src/lib/osi/types.ts` | 46 | MODULE | [ ] Pending |  |
+| 46 | `src/lib/osi/__tests__/serverSession.test.ts` | 69 | TEST | [x] KEEP | Added in Batch 3B: verifies real JWT checks & player IDOR binding. |
+| 47 | `src/lib/osi/ApplicationModule.ts` | 62 | MODULE | [x] KEEP | Active client L7 wrapper (used by `AgentChat.tsx`). |
+| 48 | `src/lib/osi/ServerApplicationModule.ts` | 87 | MODULE | [x] KEEP | Active server L7 handler for `SUPPORT_AGENT`. |
+| 49 | `src/lib/osi/ServerSessionModule.ts` | 48 | MODULE | [x] REFACTOR | Done (Batch 3B): enforced real JWT `verifyToken()` + player `playerId` IDOR binding + tests. |
+| 50 | `src/lib/osi/SessionModule.ts` | 45 | MODULE | [x] KEEP | Active client L5 layer. |
+| 51 | `src/lib/osi/TransportModule.ts` | 50 | MODULE | [x] KEEP | Active client L4 HTTP transport to `/api/osi/message`. |
+| 52 | `src/lib/osi/types.ts` | 46 | MODULE | [x] KEEP | Shared OSI envelope & error code types (7 refs). |
 | 52 | `src/lib/permissions.ts` | 47 | MODULE | [x] DELETE | Done (Batch 3A): zero references across codebase. |
 | 53 | `src/lib/player/__tests__/hubHelpers.test.ts` | 101 | TEST | [ ] Pending |  |
 | 54 | `src/lib/player/hubHelpers.ts` | 142 | MODULE | [ ] Pending |  |
@@ -123,10 +124,10 @@
 | 58 | `src/lib/prisma/tenantAwarePrisma.ts` | 106 | MODULE | [x] KEEP | Verified `scopeTenantArgs` helper (Phase 1 hardened). |
 | 59 | `src/lib/rate-limit.ts` | 85 | MODULE | [x] REFACTOR | Done (Batch 3A): deduped Upstash client via `./redis`, exported `MemoryLimiter`, added lazy pruning (`size > 1000`). |
 | 60 | `src/lib/redis.ts` | 10 | MODULE | [x] KEEP | Single shared Upstash Redis client (3+ refs incl. `rate-limit.ts`). |
-| 61 | `src/lib/resilience/EdgeClientModule.ts` | 35 | MODULE | [ ] Pending |  |
-| 62 | `src/lib/resilience/OfflineSyncManager.ts` | 139 | MODULE | [ ] Pending |  |
-| 63 | `src/lib/resilience/StateRehydrationModule.ts` | 95 | MODULE | [ ] Pending |  |
-| 64 | `src/lib/resilience/SyncReconciliationModule.ts` | 72 | MODULE | [ ] Pending |  |
+| 61 | `src/lib/resilience/EdgeClientModule.ts` | 35 | MODULE | [x] DELETE | Done (Batch 3B): only imported by deleted `SyncReconciliationModule.ts`. |
+| 62 | `src/lib/resilience/OfflineSyncManager.ts` | 144 | MODULE | [x] REFACTOR | Done (Batch 3B): fixed `prefer-const` warning + added bound `online` listener cleanup. |
+| 63 | `src/lib/resilience/StateRehydrationModule.ts` | 95 | MODULE | [x] DELETE | Done (Batch 3B): dead mock event-sourcing class (0 refs). |
+| 64 | `src/lib/resilience/SyncReconciliationModule.ts` | 72 | MODULE | [x] DELETE | Done (Batch 3B): dead outbox class (0 refs). |
 | 65 | `src/lib/sandbox/__tests__/gate.test.ts` | 28 | TEST | [ ] Pending |  |
 | 66 | `src/lib/sandbox/gate.ts` | 10 | MODULE | [ ] Pending |  |
 | 67 | `src/lib/schemas/__tests__/schemas.test.ts` | 95 | TEST | [ ] Pending |  |

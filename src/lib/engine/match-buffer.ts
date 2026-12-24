@@ -1,6 +1,7 @@
 import { redis, isRedisConfigured } from '@/lib/redis';
 import { prisma } from '@/lib/prisma';
 import { TennisScoreState } from '@/lib/engine/scoring';
+import { safeParseScoreState } from '@/lib/schemas';
 
 const DIRTY_MATCHES_SET = 'system:dirty_matches';
 
@@ -16,11 +17,7 @@ export async function getLiveScoreState(matchId: string): Promise<TennisScoreSta
   // Fallback to DB
   const match = await prisma.match.findUnique({ where: { id: matchId } });
   if (match?.scoreState) {
-    try {
-      return typeof match.scoreState === 'string' ? JSON.parse(match.scoreState) : match.scoreState;
-    } catch (e) {
-      return null;
-    }
+    return safeParseScoreState(match.scoreState);
   }
   return null;
 }

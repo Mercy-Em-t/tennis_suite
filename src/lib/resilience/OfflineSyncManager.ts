@@ -18,6 +18,7 @@ class OfflineSyncManagerClass {
   private isSyncing = false;
   private conflictHandler: ConflictResolutionHandler | null = null;
   private currentSequence = 0;
+  private onlineHandler = () => this.syncNow();
 
   constructor() {
     if (typeof window !== 'undefined') {
@@ -37,13 +38,17 @@ class OfflineSyncManagerClass {
     if (this.syncInterval) clearInterval(this.syncInterval);
     
     this.syncInterval = setInterval(() => this.syncNow(), intervalMs);
-    window.addEventListener('online', () => this.syncNow());
+    window.removeEventListener('online', this.onlineHandler);
+    window.addEventListener('online', this.onlineHandler);
   }
 
   public stopSyncLoop() {
     if (this.syncInterval) {
       clearInterval(this.syncInterval);
       this.syncInterval = null;
+    }
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('online', this.onlineHandler);
     }
   }
 
@@ -93,7 +98,7 @@ class OfflineSyncManagerClass {
       return acc;
     }, {} as Record<string, SyncAction[]>);
 
-    let itemsToRemove: string[] = [];
+    const itemsToRemove: string[] = [];
 
     for (const [matchId, events] of Object.entries(byMatch)) {
       try {

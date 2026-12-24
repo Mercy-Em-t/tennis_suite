@@ -1,5 +1,3 @@
-import { systemHealth } from './SystemHealthService';
-
 export class EmergencyInterventionService {
   private auditLog: string[] = [];
 
