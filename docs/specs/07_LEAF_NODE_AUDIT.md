@@ -62,15 +62,16 @@
 
 | # | File | Lines | Kind | Status | Notes |
 |---:|---|---:|---|---|---|
-| 1 | `src/lib/auth.ts` | 36 | MODULE | [ ] Pending |  |
-| 2 | `src/lib/auth/__tests__/rbac.test.ts` | 81 | TEST | [x] KEEP | Added in Domain 2: unit tests covering role normalization, strict RBAC matrix, and fallback routing. |
-| 3 | `src/lib/auth/__tests__/require-auth.test.ts` | 57 | TEST | [ ] Pending |  |
-| 4 | `src/lib/auth/password.ts` | 19 | MODULE | [ ] Pending |  |
-| 5 | `src/lib/auth/rbac.ts` | 48 | MODULE | [x] KEEP | Added in Domain 2: canonical dashboard RBAC allowlist & fallback path helper. |
-| 6 | `src/lib/auth/require-auth.ts` | 103 | MODULE | [ ] Pending |  |
-| 7 | `src/lib/cache/tournament.ts` | 26 | MODULE | [ ] Pending |  |
-| 8 | `src/lib/context/TournamentContext.tsx` | 21 | COMPONENT | [ ] Pending |  |
-| 9 | `src/lib/email.ts` | 19 | MODULE | [ ] Pending |  |
+| 1 | `src/lib/__tests__/coreUtils.test.ts` | 46 | TEST | [x] KEEP | Added in Batch 3A: tests for `slugify`, `MemoryLimiter`, and `getIpIdentifier`. |
+| 2 | `src/lib/auth.ts` | 36 | MODULE | [x] KEEP | Clean JWT helper with fail-fast `JWT_SECRET` in production. |
+| 3 | `src/lib/auth/__tests__/rbac.test.ts` | 81 | TEST | [x] KEEP | Added in Domain 2: unit tests covering role normalization, strict RBAC matrix, and fallback routing. |
+| 4 | `src/lib/auth/__tests__/require-auth.test.ts` | 57 | TEST | [x] KEEP | Verifies role gating & cross-host IDOR protection. |
+| 5 | `src/lib/auth/password.ts` | 19 | MODULE | [x] KEEP | Clean bcryptjs wrapper (`SALT_ROUNDS = 12`). |
+| 6 | `src/lib/auth/rbac.ts` | 48 | MODULE | [x] KEEP | Added in Domain 2: canonical dashboard RBAC allowlist & fallback path helper. |
+| 7 | `src/lib/auth/require-auth.ts` | 103 | MODULE | [x] KEEP | Fail-closed auth guard + `HOST` ownership check on `tournamentId`. |
+| 8 | `src/lib/cache/tournament.ts` | 26 | MODULE | [x] KEEP | Imported by `src/app/(marketing)/(public)/tournaments/[id]/profile/page.tsx:10` (active `unstable_cache` helper). |
+| 9 | `src/lib/context/TournamentContext.tsx` | 21 | COMPONENT | [x] KEEP | Active React context (13 refs). |
+| 10 | `src/lib/email.ts` | 19 | MODULE | [x] KEEP | Stub only imported by `stubs/notification_service.stub.ts`; evaluate consolidation with `src/lib/mail/dispatch.ts` in Batch 3C. |
 | 10 | `src/lib/engine/__tests__/algorithms.integration.test.ts` | 129 | TEST | [ ] Pending |  |
 | 11 | `src/lib/engine/__tests__/fabric.test.ts` | 17 | TEST | [ ] Pending |  |
 | 12 | `src/lib/engine/__tests__/lfg_drafter.test.ts` | 44 | TEST | [ ] Pending |  |
@@ -97,31 +98,31 @@
 | 33 | `src/lib/engine/scoring.ts` | 154 | MODULE | [ ] Pending |  |
 | 34 | `src/lib/engine/social_syndication.ts` | 39 | MODULE | [ ] Pending |  |
 | 35 | `src/lib/engine/staff_scheduler.ts` | 24 | MODULE | [ ] Pending |  |
-| 36 | `src/lib/eventEmitter.ts` | 9 | MODULE | [ ] Pending |  |
-| 37 | `src/lib/external/fcm.ts` | 15 | MODULE | [ ] Pending |  |
-| 38 | `src/lib/external/twilio.ts` | 14 | MODULE | [ ] Pending |  |
-| 39 | `src/lib/i18n/dict.json` | 26 | JSON | [ ] Pending |  |
-| 40 | `src/lib/logger.ts` | 48 | MODULE | [ ] Pending |  |
+| 36 | `src/lib/eventEmitter.ts` | 9 | MODULE | [x] KEEP | Clean HMR-safe EventEmitter singleton (5 refs). |
+| 37 | `src/lib/external/fcm.ts` | 15 | MODULE | [x] KEEP | Mock FCM scaffold imported by `api/director/broadcast` & `killswitch`; keep until real FCM credentials wired. |
+| 38 | `src/lib/external/twilio.ts` | 14 | MODULE | [x] KEEP | Mock Twilio scaffold imported by `api/director/killswitch`; keep until real Twilio credentials wired. |
+| 39 | `src/lib/i18n/dict.json` | 26 | JSON | [x] DELETE | Done (Batch 3A): zero references across codebase; removed with empty `i18n/` dir. |
+| 40 | `src/lib/logger.ts` | 48 | MODULE | [x] KEEP | Clean structured JSON logger with Sentry forwarding. |
 | 41 | `src/lib/mail/dispatch.ts` | 115 | MODULE | [ ] Pending |  |
 | 42 | `src/lib/monitor/ClientHeartbeatMock.ts` | 20 | MODULE | [ ] Pending |  |
 | 43 | `src/lib/monitor/EmergencyInterventionService.ts` | 33 | MODULE | [ ] Pending |  |
 | 44 | `src/lib/monitor/SystemHealthService.ts` | 80 | MODULE | [ ] Pending |  |
-| 45 | `src/lib/mpesa.ts` | 75 | MODULE | [ ] Pending |  |
+| 45 | `src/lib/mpesa.ts` | 75 | MODULE | [x] KEEP | Legacy direct Daraja client still imported by `api/checkout/process/route.ts`; evaluate consolidation with M-Pesa Gateway in Domain 5 (`src/app/api/`). |
 | 46 | `src/lib/osi/ApplicationModule.ts` | 62 | MODULE | [ ] Pending |  |
 | 47 | `src/lib/osi/ServerApplicationModule.ts` | 87 | MODULE | [ ] Pending |  |
 | 48 | `src/lib/osi/ServerSessionModule.ts` | 43 | MODULE | [ ] Pending |  |
 | 49 | `src/lib/osi/SessionModule.ts` | 45 | MODULE | [ ] Pending |  |
 | 50 | `src/lib/osi/TransportModule.ts` | 50 | MODULE | [ ] Pending |  |
 | 51 | `src/lib/osi/types.ts` | 46 | MODULE | [ ] Pending |  |
-| 52 | `src/lib/permissions.ts` | 47 | MODULE | [ ] Pending |  |
+| 52 | `src/lib/permissions.ts` | 47 | MODULE | [x] DELETE | Done (Batch 3A): zero references across codebase. |
 | 53 | `src/lib/player/__tests__/hubHelpers.test.ts` | 101 | TEST | [ ] Pending |  |
 | 54 | `src/lib/player/hubHelpers.ts` | 142 | MODULE | [ ] Pending |  |
-| 55 | `src/lib/prisma.ts` | 24 | MODULE | [ ] Pending |  |
-| 56 | `src/lib/prisma/__tests__/db-integration.test.ts` | 146 | TEST | [ ] Pending |  |
-| 57 | `src/lib/prisma/__tests__/tenantAwarePrisma.test.ts` | 37 | TEST | [ ] Pending |  |
-| 58 | `src/lib/prisma/tenantAwarePrisma.ts` | 106 | MODULE | [ ] Pending |  |
-| 59 | `src/lib/rate-limit.ts` | 89 | MODULE | [ ] Pending |  |
-| 60 | `src/lib/redis.ts` | 10 | MODULE | [ ] Pending |  |
+| 55 | `src/lib/prisma.ts` | 24 | MODULE | [x] KEEP | Clean HMR-safe Prisma singleton with `match.update` emitter extension. |
+| 56 | `src/lib/prisma/__tests__/db-integration.test.ts` | 146 | TEST | [x] KEEP | Live Docker Postgres integration suite (4 tests passing). |
+| 57 | `src/lib/prisma/__tests__/tenantAwarePrisma.test.ts` | 37 | TEST | [x] KEEP | Verifies tenant scoping across models. |
+| 58 | `src/lib/prisma/tenantAwarePrisma.ts` | 106 | MODULE | [x] KEEP | Verified `scopeTenantArgs` helper (Phase 1 hardened). |
+| 59 | `src/lib/rate-limit.ts` | 85 | MODULE | [x] REFACTOR | Done (Batch 3A): deduped Upstash client via `./redis`, exported `MemoryLimiter`, added lazy pruning (`size > 1000`). |
+| 60 | `src/lib/redis.ts` | 10 | MODULE | [x] KEEP | Single shared Upstash Redis client (3+ refs incl. `rate-limit.ts`). |
 | 61 | `src/lib/resilience/EdgeClientModule.ts` | 35 | MODULE | [ ] Pending |  |
 | 62 | `src/lib/resilience/OfflineSyncManager.ts` | 139 | MODULE | [ ] Pending |  |
 | 63 | `src/lib/resilience/StateRehydrationModule.ts` | 95 | MODULE | [ ] Pending |  |
@@ -132,13 +133,13 @@
 | 68 | `src/lib/schemas/index.ts` | 194 | MODULE | [ ] Pending |  |
 | 69 | `src/lib/services/hostService.ts` | 39 | MODULE | [ ] Pending |  |
 | 70 | `src/lib/services/managerService.ts` | 52 | MODULE | [ ] Pending |  |
-| 71 | `src/lib/slug.ts` | 35 | MODULE | [ ] Pending |  |
+| 71 | `src/lib/slug.ts` | 35 | MODULE | [x] KEEP | Clean `slugify` + `generateUniqueSlug` (tested in `coreUtils.test.ts`). |
 | 72 | `src/lib/storage/upload.ts` | 61 | MODULE | [ ] Pending |  |
 | 73 | `src/lib/stubs/calendar_service.stub.ts` | 124 | MODULE | [ ] Pending |  |
 | 74 | `src/lib/stubs/index.ts` | 56 | MODULE | [ ] Pending |  |
 | 75 | `src/lib/stubs/notification_service.stub.ts` | 175 | MODULE | [ ] Pending |  |
 | 76 | `src/lib/stubs/payment_processor.stub.ts` | 118 | MODULE | [ ] Pending |  |
-| 77 | `src/lib/telemetry.ts` | 78 | MODULE | [ ] Pending |  |
+| 77 | `src/lib/telemetry.ts` | 79 | MODULE | [x] REFACTOR | Done (Batch 3A): added `cleanupInterval?.unref?.()` so background timer never hangs Node/Vitest; in-memory Map noted for serverless. |
 | 78 | `src/lib/tournaments/__tests__/factoryValidation.test.ts` | 68 | TEST | [ ] Pending |  |
 | 79 | `src/lib/tournaments/__tests__/playerStats.test.ts` | 70 | TEST | [ ] Pending |  |
 | 80 | `src/lib/tournaments/__tests__/poolsWorkspace.test.ts` | 113 | TEST | [ ] Pending |  |

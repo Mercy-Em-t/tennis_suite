@@ -50,6 +50,7 @@ class TelemetryStore extends EventEmitter {
         this.emit('update', this.getAll());
       }
     }, 1000); // Check every second
+    this.cleanupInterval?.unref?.();
   }
 
   public recordPing(courtId: string, courtName: string, clientTimestamp: number) {

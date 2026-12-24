@@ -1,26 +1,14 @@
 import { Ratelimit } from '@upstash/ratelimit';
-import { Redis } from '@upstash/redis';
+import { redis, isRedisConfigured } from './redis';
 
-/**
- * Shared Redis client for all rate limiters.
- * Requires UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN in the environment.
- */
-const redisUrl = process.env.UPSTASH_REDIS_REST_URL || '';
-const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN || '';
-const isRedisConfigured = redisUrl.startsWith('https');
-
-const redis = isRedisConfigured
-  ? new Redis({ url: redisUrl, token: redisToken })
-  : (null as unknown as Redis); // We won't use it if not configured
-
-class MemoryLimiter {
+export class MemoryLimiter {
   private store: Map<string, { count: number; resetAt: number }> = new Map();
   private maxRequests: number;
   private windowMs: number;
 
   constructor(maxRequests: number, windowStr: string) {
     this.maxRequests = maxRequests;
-    const value = parseInt(windowStr.split(' ')[0]);
+    const value = parseInt(windowStr.split(' ')[0], 10);
     const unit = windowStr.split(' ')[1];
     let ms = value * 1000;
     if (unit === 'm') ms *= 60;
@@ -30,6 +18,14 @@ class MemoryLimiter {
 
   async limit(identifier: string) {
     const now = Date.now();
+    if (this.store.size > 1000) {
+      for (const [key, entry] of this.store.entries()) {
+        if (now > entry.resetAt) {
+          this.store.delete(key);
+        }
+      }
+    }
+
     let record = this.store.get(identifier);
 
     if (!record || now > record.resetAt) {
