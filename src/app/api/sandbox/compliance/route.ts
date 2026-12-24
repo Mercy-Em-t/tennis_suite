@@ -1,7 +1,10 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { sandboxDisabledResponse } from '@/lib/sandbox/gate';
 
 export async function POST(request: Request) {
+  const blocked = sandboxDisabledResponse();
+  if (blocked) return blocked;
   try {
     const { injectErrors } = await request.json().catch(() => ({ injectErrors: false }));
 

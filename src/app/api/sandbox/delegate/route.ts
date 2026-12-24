@@ -1,7 +1,10 @@
 import { prisma } from '@/lib/prisma';
 import { NextResponse } from 'next/server';
+import { sandboxDisabledResponse } from '@/lib/sandbox/gate';
 
 export async function GET() {
+  const blocked = sandboxDisabledResponse();
+  if (blocked) return blocked;
   try {
     // 1. Create a tournament
     const tournament = await prisma.tournament.create({

@@ -1,7 +1,10 @@
 import { prisma } from '@/lib/prisma';
 import { NextResponse } from 'next/server';
+import { sandboxDisabledResponse } from '@/lib/sandbox/gate';
 
 export async function GET(request: Request) {
+  const blocked = sandboxDisabledResponse();
+  if (blocked) return blocked;
   try {
     const { searchParams } = new URL(request.url);
     const matchId = searchParams.get('matchId');

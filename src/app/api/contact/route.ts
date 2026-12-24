@@ -1,29 +1,54 @@
 import { NextResponse } from 'next/server';
-import nodemailer from 'nodemailer';
+import { sendRawEmail } from '@/lib/mail/dispatch';
+import { apiLimiter, getIpIdentifier } from '@/lib/rate-limit';
+import { ContactSubmissionSchema, escapeHtml } from '@/lib/schemas';
 
 export async function POST(request: Request) {
   try {
-    const data = await request.json();
-    
-    // Connect to the SMTP server at tms-mail.tmsavannah.com
-    const transporter = nodemailer.createTransport({
-      host: 'tms-mail.tmsavannah.com',
-      port: 587, // standard SMTP port, could also be 465 or 25
-      secure: false, // true for 465, false for other ports
-      // auth: { user: '...', pass: '...' } // Omitted if unauthenticated
+    const ip = getIpIdentifier(request);
+    const { success: allowed } = await apiLimiter.limit(`contact:${ip}`);
+    if (!allowed) {
+      return NextResponse.json(
+        { error: 'Too many contact requests. Please try again shortly.' },
+        { status: 429 }
+      );
+    }
+
+    const rawBody = await request.json();
+    const parsed = ContactSubmissionSchema.safeParse(rawBody);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: 'Invalid contact submission.', issues: parsed.error.flatten() },
+        { status: 400 }
+      );
+    }
+
+    const { name, email, message } = parsed.data;
+    const inboxEmail = process.env.CONTACT_INBOX_EMAIL || 'support@tmsavannah.com';
+
+    const safeName = escapeHtml(name);
+    const safeEmail = escapeHtml(email);
+    const safeMessage = escapeHtml(message).replace(/\n/g, '<br />');
+
+    const result = await sendRawEmail({
+      to: inboxEmail,
+      replyTo: email,
+      subject: `New Contact from ${name}`,
+      html: `<p><strong>Name:</strong> ${safeName}</p><p><strong>Email:</strong> ${safeEmail}</p><p><strong>Message:</strong></p><p>${safeMessage}</p>`,
+      messageType: 'transactional',
     });
 
-    await transporter.sendMail({
-      from: '"Tennis Suite Contact" <no-reply@tennissuite.dev>',
-      to: 'memurugat@gmail.com', // Updated to use the requested email
-      subject: `New Contact from ${data.name}`,
-      text: `Name: ${data.name}\nEmail: ${data.email}\n\nMessage:\n${data.message}`,
-      html: `<p><strong>Name:</strong> ${data.name}</p><p><strong>Email:</strong> ${data.email}</p><p><strong>Message:</strong></p><p>${data.message}</p>`
+    if (!result?.success) {
+      return NextResponse.json(
+        { error: 'Failed to deliver message. Please try again later.' },
+        { status: 502 }
+      );
+    }
+
+    return NextResponse.json({
+      success: true,
+      message: 'Message received. We will be in touch shortly.',
     });
-    
-    console.log('[Contact Us Submission]', data);
-    
-    return NextResponse.json({ success: true, message: 'Message received. We will be in touch shortly.' });
   } catch (error) {
     console.error('Contact form error:', error);
     return NextResponse.json({ error: 'Failed to submit form' }, { status: 500 });

@@ -202,3 +202,31 @@ export const MpesaCallbackPayloadSchema = z.object({
 });
 
 export type MpesaCallbackPayload = z.infer<typeof MpesaCallbackPayloadSchema>;
+
+export const ContactSubmissionSchema = z.object({
+  name: z.string().trim().min(1, 'Name is required').max(120),
+  email: z.string().trim().email('Valid email is required'),
+  message: z.string().trim().min(1, 'Message is required').max(5000),
+});
+
+export type ContactSubmission = z.infer<typeof ContactSubmissionSchema>;
+
+export const MpesaStkPushInputSchema = z.object({
+  phoneNumber: z.string().trim().min(9, 'Valid phone number is required').max(20),
+  amount: z.coerce.number().positive('Amount must be greater than zero'),
+  tournamentId: z.string().min(1, 'Tournament ID is required'),
+  name: z.string().trim().min(1, 'Name is required').max(120),
+  categories: z.array(z.string().min(1)).optional().default([]),
+  email: z.string().trim().email().optional(),
+});
+
+export type MpesaStkPushInput = z.infer<typeof MpesaStkPushInputSchema>;
+
+export function escapeHtml(input: string): string {
+  return input
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}

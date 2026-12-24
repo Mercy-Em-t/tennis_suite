@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { verifyToken } from '@/lib/auth';
+import { isSandboxEnabled } from '@/lib/sandbox/gate';
 
 // Helper to record audit logs via the edge-compatible API route
 async function logUnauthorizedAccess(req: NextRequest, role: string, sub: string) {
@@ -50,6 +51,11 @@ export async function middleware(req: NextRequest) {
   const url = req.nextUrl.clone();
   const pathname = req.nextUrl.pathname || '/';
   url.pathname = pathname;
+
+  // Gate sandbox pages in production unless ENABLE_SANDBOX=true
+  if ((pathname === '/app/sandbox' || pathname.startsWith('/app/sandbox/')) && !isSandboxEnabled()) {
+    return new NextResponse('Not Found', { status: 404 });
+  }
 
   // Gate 2 Policy: Enforce /referee
   if (pathname.startsWith('/dashboards/referee')) {
