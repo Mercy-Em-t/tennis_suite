@@ -1,0 +1,198 @@
+import { z } from 'zod';
+
+// ---------------------------------------------------------------------------
+// Canonical Status, Role & Phase Enums (aligned with Spec 01 & 01B Decision D2)
+// ---------------------------------------------------------------------------
+
+export const UserRoleSchema = z.enum([
+  'PLAYER',
+  'HOST',
+  'REFEREE',
+  'MARSHALL',
+  'BROADCASTER',
+  'DIRECTOR',
+  'ADMIN',
+  'DELEGATE',
+  'MONITOR',
+  'MANAGER',
+  'UMPIRE',
+  'NETWORK',
+]);
+
+export const TournamentLifecyclePhaseSchema = z.enum([
+  'PRE_TOURNAMENT',
+  'DURING_TOURNAMENT',
+  'POST_TOURNAMENT',
+  'ARCHIVED',
+]);
+
+export const RegistrationPhaseSchema = z.enum([
+  'PRE_REGISTRATION',
+  'CLOSED',
+  'EARLY',
+  'LATE',
+]);
+
+export const TournamentStageSchema = z.enum([
+  'POOL',
+  'KNOCKOUTS',
+  'SEMI',
+  'FINAL',
+]);
+
+export const TournamentGlobalStateSchema = z.enum(['NORMAL', 'SUSPENDED']);
+
+export const TeamStatusSchema = z.enum(['ACTIVE', 'WITHDRAWN', 'DISQUALIFIED']);
+
+export const PaymentStatusSchema = z.enum(['PENDING_PAYMENT', 'REGISTERED']);
+
+export const PoolStatusSchema = z.enum(['ACTIVE', 'LOCKED']);
+
+export const MatchStatusSchema = z.enum([
+  'PENDING',
+  'SCHEDULED',
+  'IN_PROGRESS',
+  'DISPUTED',
+  'COMPLETED',
+  'REQUIRES_INTERVENTION',
+]);
+
+export const CourtStatusSchema = z.enum([
+  'IDLE',
+  'WARMUP',
+  'IN_PROGRESS',
+  'MAINTENANCE',
+]);
+
+export const StaffRoleSchema = z.enum(['REFEREE', 'MARSHALL', 'ADMIN']);
+
+export const StaffStatusSchema = z.enum(['PENDING', 'APPROVED', 'REJECTED']);
+
+export const TransactionStatusSchema = z.enum(['PENDING', 'COMPLETED', 'FAILED']);
+
+export const IncidentTypeSchema = z.enum([
+  'MEDICAL',
+  'CODE_VIOLATION',
+  'DISPUTE',
+]);
+
+export const CurrencySchema = z.enum(['KES', 'USD']);
+
+// ---------------------------------------------------------------------------
+// Embedded JSON-in-String Payload Schemas & Safe Parsers
+// ---------------------------------------------------------------------------
+
+export const TennisPointSchema = z.enum(['0', '15', '30', '40', 'AD']);
+
+export const ScoreStateSchema = z.object({
+  pointsA: TennisPointSchema.default('0'),
+  pointsB: TennisPointSchema.default('0'),
+  gamesA: z.number().int().min(0).default(0),
+  gamesB: z.number().int().min(0).default(0),
+  setsA: z.number().int().min(0).default(0),
+  setsB: z.number().int().min(0).default(0),
+  isTiebreaker: z.boolean().default(false),
+  tiebreakerPointsA: z.number().int().min(0).default(0),
+  tiebreakerPointsB: z.number().int().min(0).default(0),
+  servingPlayer: z.enum(['A', 'B']).optional(),
+  tiebreakFirstServer: z.enum(['A', 'B']).optional(),
+});
+
+export type ScoreStateDTO = z.infer<typeof ScoreStateSchema>;
+
+export const TeamCategoriesSchema = z.array(z.string().min(1));
+
+export const TransactionCategoriesObjectSchema = z.object({
+  list: z.array(z.string().min(1)).default([]),
+  email: z.string().email().optional(),
+});
+
+export const TransactionCategoriesSchema = z.union([
+  TransactionCategoriesObjectSchema,
+  z.array(z.string().min(1)).transform((list) => ({ list, email: undefined })),
+]);
+
+export const PoolTeamStatsSchema = z
+  .object({
+    wins: z.number().int().min(0).default(0),
+    losses: z.number().int().min(0).default(0),
+    setsWon: z.number().int().min(0).optional(),
+    setsLost: z.number().int().min(0).optional(),
+    gamesWon: z.number().int().min(0).optional(),
+    gamesLost: z.number().int().min(0).optional(),
+  })
+  .passthrough();
+
+export const UserBadgesSchema = z.array(z.string());
+
+export const UserAvailabilitySchema = z.record(z.string(), z.array(z.string()));
+
+function safeJsonParse(raw: string | null | undefined): unknown {
+  if (!raw || typeof raw !== 'string') return undefined;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return undefined;
+  }
+}
+
+export function safeParseScoreState(
+  raw: string | null | undefined
+): ScoreStateDTO | null {
+  const parsed = safeJsonParse(raw);
+  if (parsed === undefined) return null;
+  const result = ScoreStateSchema.safeParse(parsed);
+  return result.success ? result.data : null;
+}
+
+export function safeParseCategories(raw: string | null | undefined): string[] {
+  const parsed = safeJsonParse(raw);
+  const result = TeamCategoriesSchema.safeParse(parsed);
+  return result.success ? result.data : [];
+}
+
+export function safeParseTransactionCategories(
+  raw: string | null | undefined
+): { list: string[]; email?: string } {
+  const parsed = safeJsonParse(raw);
+  if (parsed === undefined) return { list: [] };
+  const result = TransactionCategoriesSchema.safeParse(parsed);
+  return result.success ? result.data : { list: [] };
+}
+
+export function safeParsePoolTeamStats(raw: string | null | undefined) {
+  const parsed = safeJsonParse(raw);
+  if (parsed === undefined) return { wins: 0, losses: 0 };
+  const result = PoolTeamStatsSchema.safeParse(parsed);
+  return result.success ? result.data : { wins: 0, losses: 0 };
+}
+
+export function safeParseBadges(raw: string | null | undefined): string[] {
+  const parsed = safeJsonParse(raw);
+  const result = UserBadgesSchema.safeParse(parsed);
+  return result.success ? result.data : [];
+}
+
+export function safeParseAvailability(
+  raw: string | null | undefined
+): Record<string, string[]> {
+  const parsed = safeJsonParse(raw);
+  const result = UserAvailabilitySchema.safeParse(parsed);
+  return result.success ? result.data : {};
+}
+
+// ---------------------------------------------------------------------------
+// API Request / Webhook Schemas
+// ---------------------------------------------------------------------------
+
+export const MpesaCallbackPayloadSchema = z.object({
+  gateway_transaction_id: z.string().min(1),
+  status: z.string().min(1),
+  amount: z.number().optional(),
+  mpesa_receipt: z.string().nullable().optional(),
+  raw_result_code: z.union([z.string(), z.number()]).optional(),
+  raw_result_desc: z.string().optional(),
+  source_reference: z.string().min(1),
+});
+
+export type MpesaCallbackPayload = z.infer<typeof MpesaCallbackPayloadSchema>;

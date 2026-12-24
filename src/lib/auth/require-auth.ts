@@ -79,9 +79,22 @@ export async function requireTournamentAccess(
   
   const user = baseAuth as AuthPayload;
   
-  // 2. Global Role Fast-Path
-  if (user.role === 'HOST' || user.role === 'ADMIN') {
+  // 2. Global Role Fast-Path (ADMIN bypasses ownership check; HOST must own this tournament)
+  if (user.role === 'ADMIN') {
     return { ...user };
+  }
+
+  if (user.role === 'HOST') {
+    const ownedTournament = await prisma.tournament.findFirst({
+      where: {
+        id: tournamentId,
+        hostId: user.id,
+      },
+      select: { id: true },
+    });
+    if (ownedTournament) {
+      return { ...user };
+    }
   }
 
   // 3. Tournament Staff Check

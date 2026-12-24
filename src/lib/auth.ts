@@ -1,8 +1,14 @@
 import { SignJWT, jwtVerify } from 'jose';
 
-const secret = new TextEncoder().encode(
-  process.env.JWT_SECRET || 'fallback-super-secret-key-for-development'
-);
+function getJwtSecret(): Uint8Array {
+  const rawSecret = process.env.JWT_SECRET;
+  if (!rawSecret && process.env.NODE_ENV === 'production') {
+    throw new Error('JWT_SECRET environment variable must be configured in production');
+  }
+  return new TextEncoder().encode(
+    rawSecret || 'fallback-super-secret-key-for-development'
+  );
+}
 
 export interface TennisSuiteToken {
   sub: string;
@@ -21,12 +27,12 @@ export async function signToken(payload: TennisSuiteToken) {
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt()
     .setExpirationTime('24h')
-    .sign(secret);
+    .sign(getJwtSecret());
 }
 
 export async function verifyToken(token: string): Promise<TennisSuiteToken | null> {
   try {
-    const { payload } = await jwtVerify(token, secret);
+    const { payload } = await jwtVerify(token, getJwtSecret());
     return payload as unknown as TennisSuiteToken;
   } catch (_error) {
     return null;

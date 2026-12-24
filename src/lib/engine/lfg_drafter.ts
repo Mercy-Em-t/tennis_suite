@@ -17,18 +17,23 @@ export async function generateBlindDraw(tournamentId: string) {
   // Advanced Algorithm: Sort by skill level, then pair top seed with bottom seed
   const sorted = [...freeAgents].sort((a, b) => b.skillLevel - a.skillLevel);
 
-  function isWithinThreshold(playerA: { skillLevel: number; createdAt: Date }, playerB: { skillLevel: number; createdAt: Date }): boolean {
+  function isWithinThreshold(
+    playerA: { skillLevel: number; createdAt?: Date | null },
+    playerB: { skillLevel: number; createdAt?: Date | null }
+  ): boolean {
     const diff = Math.abs(playerA.skillLevel - playerB.skillLevel);
-    
-    // Find who has been waiting longer
-    const oldestWait = new Date(Math.min(playerA.createdAt.getTime(), playerB.createdAt.getTime()));
-    const waitMinutes = (Date.now() - oldestWait.getTime()) / 60000;
-    
+
+    // Find who has been waiting longer (treat missing createdAt as joined now -> 0 wait)
+    const nowMs = Date.now();
+    const waitAMs = playerA.createdAt instanceof Date ? playerA.createdAt.getTime() : nowMs;
+    const waitBMs = playerB.createdAt instanceof Date ? playerB.createdAt.getTime() : nowMs;
+    const waitMinutes = Math.max(0, (nowMs - Math.min(waitAMs, waitBMs)) / 60000);
+
     // Base threshold is 10%. Expand by 2% every 5 minutes in queue.
-    const expandedThreshold = 0.10 + Math.floor(waitMinutes / 5) * 0.02;
+    const expandedThreshold = 0.1 + Math.floor(waitMinutes / 5) * 0.02;
     // Cap at 30% to prevent extreme mismatches
-    const finalThresholdPct = Math.min(expandedThreshold, 0.30);
-    
+    const finalThresholdPct = Math.min(expandedThreshold, 0.3);
+
     const threshold = playerA.skillLevel * finalThresholdPct;
     return diff <= threshold;
   }
@@ -56,5 +61,5 @@ export async function generateBlindDraw(tournamentId: string) {
     });
   }
 
-  return { success: true, pairings };
+  return { success: true, pairings, unmatched };
 }

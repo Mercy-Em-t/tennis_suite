@@ -50,6 +50,29 @@ describe('/api/tournaments route validation', () => {
     expect(data.error).toBe('Location is required');
   });
 
+  it('rejects missing contactEmail with 400', async () => {
+    (auth.requireAuth as any).mockResolvedValue({ id: 'host_1', role: 'HOST' });
+
+    const invalidBody = {
+      name: 'Summer Open',
+      startDate: '2026-07-15',
+      endDate: '2026-07-20',
+      location: 'Ace Club',
+      formatType: 'Round-Robin',
+      categories: "Men's Singles",
+      numCourts: '2',
+      surfaceType: 'Hard',
+      contactPhone: '1234567890'
+    };
+
+    const req = createRequest(invalidBody);
+    const res = await createTournament(req);
+    const data = await res.json();
+
+    expect(res.status).toBe(400);
+    expect(data.error).toBe('Contact email is required');
+  });
+
   it('rejects chronological date range violation (endDate before startDate)', async () => {
     (auth.requireAuth as any).mockResolvedValue({ id: 'host_1', role: 'HOST' });
 
@@ -62,7 +85,8 @@ describe('/api/tournaments route validation', () => {
       categories: "Men's Singles",
       numCourts: '2',
       surfaceType: 'Hard',
-      contactPhone: '1234567890'
+      contactPhone: '1234567890',
+      contactEmail: 'host@aceclub.com'
     };
 
     const req = createRequest(invalidBody);
@@ -97,7 +121,8 @@ describe('/api/tournaments route validation', () => {
       categories: "Men's Singles",
       numCourts: '2',
       surfaceType: 'Hard',
-      contactPhone: '1234567890'
+      contactPhone: '1234567890',
+      contactEmail: 'host@aceclub.com'
     };
 
     const req = createRequest(validBody);

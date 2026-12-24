@@ -14,7 +14,7 @@ model User {
   email           String  @unique
   phone           String?
   category        String?
-  passwordHash    String  @default("") // bcrypt hash; empty string = legacy dev-seed row
+  passwordHash    String? // bcrypt hash; null = OAuth / passwordless account
   role            String  @default("PLAYER") // HOST, REFEREE, MARSHALL, BROADCASTER, PLAYER, DIRECTOR
   hasSignedWaiver Boolean @default(false)
   isMinor         Boolean @default(false)

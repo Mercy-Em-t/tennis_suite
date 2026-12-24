@@ -8,6 +8,7 @@ import * as auth from '@/lib/auth';
 // Mock Prisma
 vi.mock('@/lib/prisma', () => ({
   prisma: {
+    tournament: { findUnique: vi.fn() },
     match: { findMany: vi.fn(), findUnique: vi.fn(), update: vi.fn() },
     team: { findMany: vi.fn(), findUnique: vi.fn(), create: vi.fn() },
     court: { findUnique: vi.fn(), update: vi.fn() },
@@ -118,6 +119,11 @@ describe('Algorithm Processing Engine Integration Tests', () => {
   describe('3. Ledger Distribution: Atomicity & Rollback', () => {
     it('executes completely as a single atomic transaction and rolls back on failure', async () => {
       (auth.verifyToken as any).mockResolvedValue({ sub: 'user_123' });
+      vi.mocked(prisma.tournament.findUnique).mockResolvedValue({
+        registrationPhase: 'EARLY',
+        updatedAt: new Date(),
+        name: 'Test Open',
+      } as any);
       
       let teamCreated = false;
       let rainmakerCreated = false;
