@@ -1,4 +1,4 @@
-# Tennis Suite — Leaf-Node Audit Inventory
+﻿# Tennis Suite — Leaf-Node Audit Inventory
 
 > Regenerated on 2026-12-24 on branch `audit/leaf-nodes`.
 > Covers **every bottom leaf file** in `prisma/`, `src/`, and `scripts/` plus completed Domain 0 root cleanup.
@@ -339,271 +339,271 @@
 
 | # | File | Lines | Kind | Status | Notes |
 |---:|---|---:|---|---|---|
-| 1 | `src/components/ai/AgentChat.tsx` | 108 | COMPONENT | [ ] Pending |  |
-| 2 | `src/components/broadcast/broadcaster.module.css` | 308 | STYLE | [ ] Pending |  |
-| 3 | `src/components/broadcast/BroadcasterOverlay.tsx` | 175 | COMPONENT | [ ] Pending |  |
-| 4 | `src/components/broadcast/BroadcastHoldGraphic.tsx` | 40 | COMPONENT | [ ] Pending |  |
-| 5 | `src/components/delegate/MatchOverrideTool.tsx` | 114 | COMPONENT | [ ] Pending |  |
-| 6 | `src/components/director/BracketReseeder.tsx` | 113 | COMPONENT | [ ] Pending |  |
-| 7 | `src/components/director/BroadcastQualityAlert.tsx` | 90 | COMPONENT | [ ] Pending |  |
-| 8 | `src/components/director/CommandTile.module.css` | 68 | STYLE | [ ] Pending |  |
-| 9 | `src/components/director/CommandTile.tsx` | 43 | COMPONENT | [ ] Pending |  |
-| 10 | `src/components/director/DirectorHeader.tsx` | 136 | COMPONENT | [ ] Pending |  |
-| 11 | `src/components/director/DirectorSidebar.tsx` | 41 | COMPONENT | [ ] Pending |  |
-| 12 | `src/components/director/DisputeQueue.tsx` | 141 | COMPONENT | [ ] Pending |  |
-| 13 | `src/components/director/DisqualificationPanel.tsx` | 92 | COMPONENT | [ ] Pending |  |
-| 14 | `src/components/director/EmergencyBroadcast.tsx` | 93 | COMPONENT | [ ] Pending |  |
-| 15 | `src/components/director/FinancialLedger.tsx` | 117 | COMPONENT | [ ] Pending |  |
-| 16 | `src/components/director/KillSwitch.module.css` | 185 | STYLE | [ ] Pending |  |
-| 17 | `src/components/director/KillSwitch.tsx` | 176 | COMPONENT | [ ] Pending |  |
-| 18 | `src/components/director/MassRefundTrigger.tsx` | 78 | COMPONENT | [ ] Pending |  |
-| 19 | `src/components/director/OverrideConfirmationModal.module.css` | 138 | STYLE | [ ] Pending |  |
-| 20 | `src/components/director/OverrideConfirmationModal.tsx` | 72 | COMPONENT | [ ] Pending |  |
-| 21 | `src/components/director/SponsorVisibilityTracker.tsx` | 97 | COMPONENT | [ ] Pending |  |
-| 22 | `src/components/director/StaffRapidSwap.tsx` | 96 | COMPONENT | [ ] Pending |  |
-| 23 | `src/components/director/SystemHealthDashboard.tsx` | 55 | COMPONENT | [ ] Pending |  |
-| 24 | `src/components/director/TournamentArchive.tsx` | 88 | COMPONENT | [ ] Pending |  |
-| 25 | `src/components/host/CrisisMap.tsx` | 48 | COMPONENT | [ ] Pending |  |
-| 26 | `src/components/lifecycle/LifecycleVisualizer.tsx` | 60 | COMPONENT | [ ] Pending |  |
-| 27 | `src/components/manager/ManagerDashboardClient.tsx` | 198 | COMPONENT | [ ] Pending |  |
-| 28 | `src/components/marketing/AnimatedSections.tsx` | 54 | COMPONENT | [ ] Pending |  |
-| 29 | `src/components/marketing/MarketingFooter.tsx` | 21 | COMPONENT | [ ] Pending |  |
-| 30 | `src/components/marketing/MarketingNavbar.tsx` | 48 | COMPONENT | [ ] Pending |  |
-| 31 | `src/components/player/hub/DiscoverTournamentsSection.tsx` | 205 | COMPONENT | [ ] Pending |  |
-| 32 | `src/components/player/hub/GamificationCard.tsx` | 148 | COMPONENT | [ ] Pending |  |
-| 33 | `src/components/player/hub/MyTournamentsSection.tsx` | 263 | COMPONENT | [ ] Pending |  |
-| 34 | `src/components/player/hub/PlayerHubHeader.tsx` | 178 | COMPONENT | [ ] Pending |  |
-| 35 | `src/components/player/hub/QuickJoinModal.tsx` | 186 | COMPONENT | [ ] Pending |  |
-| 36 | `src/components/player/hub/UmpireClaimCard.tsx` | 99 | COMPONENT | [ ] Pending |  |
-| 37 | `src/components/player/tournament/MatchDetailModal.tsx` | 255 | COMPONENT | [ ] Pending |  |
-| 38 | `src/components/player/tournament/MatchHubTimeline.tsx` | 274 | COMPONENT | [ ] Pending |  |
-| 39 | `src/components/player/tournament/PlayerLiveTournamentView.tsx` | 209 | COMPONENT | [ ] Pending |  |
-| 40 | `src/components/player/tournament/PlayerPerformanceSidebar.tsx` | 242 | COMPONENT | [ ] Pending |  |
-| 41 | `src/components/player/tournament/PlayerPreTournamentView.tsx` | 363 | COMPONENT | [ ] Pending |  |
-| 42 | `src/components/player/tournament/sandboxMocks.ts` | 94 | MODULE | [ ] Pending |  |
-| 43 | `src/components/PwaRegistry.tsx` | 24 | COMPONENT | [ ] Pending |  |
-| 44 | `src/components/referee/arena/LiveScoringArena.tsx` | 126 | COMPONENT | [ ] Pending |  |
-| 45 | `src/components/referee/arena/MatchStateViews.tsx` | 86 | COMPONENT | [ ] Pending |  |
-| 46 | `src/components/referee/arena/NetworkStatusPill.tsx` | 38 | COMPONENT | [ ] Pending |  |
-| 47 | `src/components/referee/arena/RefereeControlPanelModal.tsx` | 331 | COMPONENT | [ ] Pending |  |
-| 48 | `src/components/tennis/DrawViewer.tsx` | 403 | COMPONENT | [ ] Pending |  |
-| 49 | `src/components/tennis/factory/CustomCategoryModal.tsx` | 60 | COMPONENT | [ ] Pending |  |
-| 50 | `src/components/tennis/factory/FactorySteps.tsx` | 331 | COMPONENT | [ ] Pending |  |
-| 51 | `src/components/tennis/factory/FactorySuccessView.tsx` | 64 | COMPONENT | [ ] Pending |  |
-| 52 | `src/components/tennis/PlayerPassport.module.css` | 223 | STYLE | [ ] Pending |  |
-| 53 | `src/components/tennis/PlayerPassport.tsx` | 209 | COMPONENT | [ ] Pending |  |
-| 54 | `src/components/tennis/TournamentFactory.module.css` | 253 | STYLE | [ ] Pending |  |
-| 55 | `src/components/tennis/TournamentFactory.tsx` | 248 | COMPONENT | [ ] Pending |  |
-| 56 | `src/components/tournaments/pools/PoolsEmptyState.tsx` | 69 | COMPONENT | [ ] Pending |  |
-| 57 | `src/components/tournaments/pools/PoolsFilterBar.tsx` | 92 | COMPONENT | [ ] Pending |  |
-| 58 | `src/components/tournaments/pools/PoolsKnockoutDraftSection.tsx` | 36 | COMPONENT | [ ] Pending |  |
-| 59 | `src/components/tournaments/pools/PoolsWorkspaceHeader.tsx` | 98 | COMPONENT | [ ] Pending |  |
-| 60 | `src/components/tournaments/pre-tournament/LaunchStageCard.tsx` | 146 | COMPONENT | [ ] Pending |  |
-| 61 | `src/components/tournaments/pre-tournament/PoolsAndScheduleStages.tsx` | 112 | COMPONENT | [ ] Pending |  |
-| 62 | `src/components/tournaments/pre-tournament/RegistrationStageCard.tsx` | 245 | COMPONENT | [ ] Pending |  |
-| 63 | `src/components/tournaments/pre-tournament/RosterBucket.tsx` | 225 | COMPONENT | [ ] Pending |  |
-| 64 | `src/components/tournaments/pre-tournament/RosterBulkImport.tsx` | 303 | COMPONENT | [ ] Pending |  |
-| 65 | `src/components/tournaments/pre-tournament/types.ts` | 75 | MODULE | [ ] Pending |  |
-| 66 | `src/components/tournaments/settings/BasicInfoSection.tsx` | 97 | COMPONENT | [ ] Pending |  |
-| 67 | `src/components/tournaments/settings/BrandingSection.tsx` | 109 | COMPONENT | [ ] Pending |  |
-| 68 | `src/components/tournaments/settings/FormatScoringSection.tsx` | 146 | COMPONENT | [ ] Pending |  |
-| 69 | `src/components/tournaments/settings/RegistrationCategoriesSection.tsx` | 207 | COMPONENT | [ ] Pending |  |
-| 70 | `src/components/tournaments/settings/SettingsPrimitives.tsx` | 112 | COMPONENT | [ ] Pending |  |
-| 71 | `src/components/ui/Badge.module.css` | 58 | STYLE | [ ] Pending |  |
-| 72 | `src/components/ui/Badge.tsx` | 14 | COMPONENT | [ ] Pending |  |
-| 73 | `src/components/ui/Button.module.css` | 78 | STYLE | [ ] Pending |  |
-| 74 | `src/components/ui/Button.tsx` | 26 | COMPONENT | [ ] Pending |  |
-| 75 | `src/components/ui/Card.module.css` | 21 | STYLE | [ ] Pending |  |
-| 76 | `src/components/ui/Card.tsx` | 23 | COMPONENT | [ ] Pending |  |
-| 77 | `src/components/ui/DeleteAccountModal.tsx` | 97 | COMPONENT | [ ] Pending |  |
-| 78 | `src/components/ui/DynamicButton.module.css` | 67 | STYLE | [ ] Pending |  |
-| 79 | `src/components/ui/DynamicButton.tsx` | 29 | COMPONENT | [ ] Pending |  |
-| 80 | `src/components/ui/ForbiddenAlert.tsx` | 50 | COMPONENT | [ ] Pending |  |
-| 81 | `src/components/ui/GlassCard.module.css` | 33 | STYLE | [ ] Pending |  |
-| 82 | `src/components/ui/GlassCard.tsx` | 18 | COMPONENT | [ ] Pending |  |
-| 83 | `src/components/ui/GlobalSuspensionOverlay.tsx` | 76 | COMPONENT | [ ] Pending |  |
-| 84 | `src/components/ui/LogoutButton.tsx` | 16 | COMPONENT | [ ] Pending |  |
-| 85 | `src/components/ui/Sidebar.tsx` | 244 | COMPONENT | [ ] Pending |  |
-| 86 | `src/components/ui/StatusBadge.module.css` | 50 | STYLE | [ ] Pending |  |
-| 87 | `src/components/ui/StatusBadge.tsx` | 23 | COMPONENT | [ ] Pending |  |
-| 88 | `src/components/watch/WatchFrame.tsx` | 20 | COMPONENT | [ ] Pending |  |
-| 89 | `src/components/watch/WatchScoringPad.tsx` | 176 | COMPONENT | [ ] Pending |  |
+| 1 | `src/components/ai/AgentChat.tsx` | 108 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 2 | `src/components/broadcast/broadcaster.module.css` | 308 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 3 | `src/components/broadcast/BroadcasterOverlay.tsx` | 175 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 4 | `src/components/broadcast/BroadcastHoldGraphic.tsx` | 40 | COMPONENT | [x] DELETE | Done (Domains 6-10): 0 refs. |
+| 5 | `src/components/delegate/MatchOverrideTool.tsx` | 114 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 6 | `src/components/director/BracketReseeder.tsx` | 113 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 7 | `src/components/director/BroadcastQualityAlert.tsx` | 90 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 8 | `src/components/director/CommandTile.module.css` | 68 | STYLE | [x] DELETE | Done (Domains 6-10): only used by deleted CommandTile. |
+| 9 | `src/components/director/CommandTile.tsx` | 43 | COMPONENT | [x] DELETE | Done (Domains 6-10): 0 refs (with its .module.css). |
+| 10 | `src/components/director/DirectorHeader.tsx` | 136 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 11 | `src/components/director/DirectorSidebar.tsx` | 41 | COMPONENT | [x] DELETE | Done (Domains 6-10): 0 refs. |
+| 12 | `src/components/director/DisputeQueue.tsx` | 141 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 13 | `src/components/director/DisqualificationPanel.tsx` | 92 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 14 | `src/components/director/EmergencyBroadcast.tsx` | 93 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 15 | `src/components/director/FinancialLedger.tsx` | 117 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 16 | `src/components/director/KillSwitch.module.css` | 185 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 17 | `src/components/director/KillSwitch.tsx` | 176 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 18 | `src/components/director/MassRefundTrigger.tsx` | 78 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 19 | `src/components/director/OverrideConfirmationModal.module.css` | 138 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 20 | `src/components/director/OverrideConfirmationModal.tsx` | 72 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 21 | `src/components/director/SponsorVisibilityTracker.tsx` | 97 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 22 | `src/components/director/StaffRapidSwap.tsx` | 96 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 23 | `src/components/director/SystemHealthDashboard.tsx` | 55 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 24 | `src/components/director/TournamentArchive.tsx` | 88 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 25 | `src/components/host/CrisisMap.tsx` | 48 | COMPONENT | [x] DELETE | Done (Domains 6-10): 0 refs. |
+| 26 | `src/components/lifecycle/LifecycleVisualizer.tsx` | 60 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 27 | `src/components/manager/ManagerDashboardClient.tsx` | 198 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 28 | `src/components/marketing/AnimatedSections.tsx` | 54 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 29 | `src/components/marketing/MarketingFooter.tsx` | 21 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 30 | `src/components/marketing/MarketingNavbar.tsx` | 48 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 31 | `src/components/player/hub/DiscoverTournamentsSection.tsx` | 205 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 32 | `src/components/player/hub/GamificationCard.tsx` | 148 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 33 | `src/components/player/hub/MyTournamentsSection.tsx` | 263 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 34 | `src/components/player/hub/PlayerHubHeader.tsx` | 178 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 35 | `src/components/player/hub/QuickJoinModal.tsx` | 186 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 36 | `src/components/player/hub/UmpireClaimCard.tsx` | 99 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 37 | `src/components/player/tournament/MatchDetailModal.tsx` | 255 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 38 | `src/components/player/tournament/MatchHubTimeline.tsx` | 274 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 39 | `src/components/player/tournament/PlayerLiveTournamentView.tsx` | 209 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 40 | `src/components/player/tournament/PlayerPerformanceSidebar.tsx` | 242 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 41 | `src/components/player/tournament/PlayerPreTournamentView.tsx` | 363 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 42 | `src/components/player/tournament/sandboxMocks.ts` | 94 | MODULE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 43 | `src/components/PwaRegistry.tsx` | 24 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 44 | `src/components/referee/arena/LiveScoringArena.tsx` | 126 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 45 | `src/components/referee/arena/MatchStateViews.tsx` | 86 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 46 | `src/components/referee/arena/NetworkStatusPill.tsx` | 38 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 47 | `src/components/referee/arena/RefereeControlPanelModal.tsx` | 331 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 48 | `src/components/tennis/DrawViewer.tsx` | 403 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 49 | `src/components/tennis/factory/CustomCategoryModal.tsx` | 60 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 50 | `src/components/tennis/factory/FactorySteps.tsx` | 331 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 51 | `src/components/tennis/factory/FactorySuccessView.tsx` | 64 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 52 | `src/components/tennis/PlayerPassport.module.css` | 223 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 53 | `src/components/tennis/PlayerPassport.tsx` | 209 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 54 | `src/components/tennis/TournamentFactory.module.css` | 253 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 55 | `src/components/tennis/TournamentFactory.tsx` | 248 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 56 | `src/components/tournaments/pools/PoolsEmptyState.tsx` | 69 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 57 | `src/components/tournaments/pools/PoolsFilterBar.tsx` | 92 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 58 | `src/components/tournaments/pools/PoolsKnockoutDraftSection.tsx` | 36 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 59 | `src/components/tournaments/pools/PoolsWorkspaceHeader.tsx` | 98 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 60 | `src/components/tournaments/pre-tournament/LaunchStageCard.tsx` | 146 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 61 | `src/components/tournaments/pre-tournament/PoolsAndScheduleStages.tsx` | 112 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 62 | `src/components/tournaments/pre-tournament/RegistrationStageCard.tsx` | 245 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 63 | `src/components/tournaments/pre-tournament/RosterBucket.tsx` | 225 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 64 | `src/components/tournaments/pre-tournament/RosterBulkImport.tsx` | 303 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 65 | `src/components/tournaments/pre-tournament/types.ts` | 75 | MODULE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 66 | `src/components/tournaments/settings/BasicInfoSection.tsx` | 97 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 67 | `src/components/tournaments/settings/BrandingSection.tsx` | 109 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 68 | `src/components/tournaments/settings/FormatScoringSection.tsx` | 146 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 69 | `src/components/tournaments/settings/RegistrationCategoriesSection.tsx` | 207 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 70 | `src/components/tournaments/settings/SettingsPrimitives.tsx` | 112 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 71 | `src/components/ui/Badge.module.css` | 58 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 72 | `src/components/ui/Badge.tsx` | 14 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 73 | `src/components/ui/Button.module.css` | 78 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 74 | `src/components/ui/Button.tsx` | 26 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 75 | `src/components/ui/Card.module.css` | 21 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 76 | `src/components/ui/Card.tsx` | 23 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 77 | `src/components/ui/DeleteAccountModal.tsx` | 97 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 78 | `src/components/ui/DynamicButton.module.css` | 67 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 79 | `src/components/ui/DynamicButton.tsx` | 29 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 80 | `src/components/ui/ForbiddenAlert.tsx` | 50 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 81 | `src/components/ui/GlassCard.module.css` | 33 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 82 | `src/components/ui/GlassCard.tsx` | 18 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 83 | `src/components/ui/GlobalSuspensionOverlay.tsx` | 76 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 84 | `src/components/ui/LogoutButton.tsx` | 16 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 85 | `src/components/ui/Sidebar.tsx` | 244 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 86 | `src/components/ui/StatusBadge.module.css` | 50 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 87 | `src/components/ui/StatusBadge.tsx` | 23 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 88 | `src/components/watch/WatchFrame.tsx` | 20 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 89 | `src/components/watch/WatchScoringPad.tsx` | 176 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 
 ## `src/app/(marketing)/` (23 files)
 
 | # | File | Lines | Kind | Status | Notes |
 |---:|---|---:|---|---|---|
-| 1 | `src/app/(marketing)/(public)/checkout/page.tsx` | 193 | PAGE | [ ] Pending |  |
-| 2 | `src/app/(marketing)/(public)/features/page.tsx` | 56 | PAGE | [ ] Pending |  |
-| 3 | `src/app/(marketing)/(public)/host-onboarding/page.tsx` | 169 | PAGE | [ ] Pending |  |
-| 4 | `src/app/(marketing)/(public)/leaderboards/page.tsx` | 95 | PAGE | [ ] Pending |  |
-| 5 | `src/app/(marketing)/(public)/live/[id]/page.tsx` | 271 | PAGE | [ ] Pending |  |
-| 6 | `src/app/(marketing)/(public)/login/login.module.css` | 119 | STYLE | [ ] Pending |  |
-| 7 | `src/app/(marketing)/(public)/login/page.tsx` | 137 | PAGE | [ ] Pending |  |
-| 8 | `src/app/(marketing)/(public)/page.backup.tsx` | 67 | COMPONENT | [ ] Pending |  |
-| 9 | `src/app/(marketing)/(public)/page.module.css` | 123 | STYLE | [ ] Pending |  |
-| 10 | `src/app/(marketing)/(public)/pricing/page.tsx` | 65 | PAGE | [ ] Pending |  |
-| 11 | `src/app/(marketing)/(public)/privacy/page.tsx` | 37 | PAGE | [ ] Pending |  |
-| 12 | `src/app/(marketing)/(public)/register/page.tsx` | 224 | PAGE | [ ] Pending |  |
-| 13 | `src/app/(marketing)/(public)/terms/page.tsx` | 37 | PAGE | [ ] Pending |  |
-| 14 | `src/app/(marketing)/(public)/tournaments/[id]/apply/page.tsx` | 73 | PAGE | [ ] Pending |  |
-| 15 | `src/app/(marketing)/(public)/tournaments/[id]/profile/page.tsx` | 149 | PAGE | [ ] Pending |  |
-| 16 | `src/app/(marketing)/(public)/tournaments/[id]/register/page.tsx` | 266 | PAGE | [ ] Pending |  |
-| 17 | `src/app/(marketing)/(public)/tournaments/[id]/staff/apply/page.tsx` | 162 | PAGE | [ ] Pending |  |
-| 18 | `src/app/(marketing)/(public)/tournaments/page.tsx` | 100 | PAGE | [ ] Pending |  |
-| 19 | `src/app/(marketing)/about/page.tsx` | 70 | PAGE | [ ] Pending |  |
-| 20 | `src/app/(marketing)/contact/page.tsx` | 131 | PAGE | [ ] Pending |  |
-| 21 | `src/app/(marketing)/gateway.module.css` | 686 | STYLE | [ ] Pending |  |
-| 22 | `src/app/(marketing)/landing.module.css` | 787 | STYLE | [ ] Pending |  |
-| 23 | `src/app/(marketing)/page.tsx` | 213 | PAGE | [ ] Pending |  |
+| 1 | `src/app/(marketing)/(public)/checkout/page.tsx` | 193 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 2 | `src/app/(marketing)/(public)/features/page.tsx` | 56 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 3 | `src/app/(marketing)/(public)/host-onboarding/page.tsx` | 169 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 4 | `src/app/(marketing)/(public)/leaderboards/page.tsx` | 95 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 5 | `src/app/(marketing)/(public)/live/[id]/page.tsx` | 271 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 6 | `src/app/(marketing)/(public)/login/login.module.css` | 119 | STYLE | [x] DELETE | Done (Domains 6-10): unimported stylesheet. |
+| 7 | `src/app/(marketing)/(public)/login/page.tsx` | 137 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 8 | `src/app/(marketing)/(public)/page.backup.tsx` | 67 | COMPONENT | [x] DELETE | Done (Domains 6-10): backup copy of home page, 0 refs. |
+| 9 | `src/app/(marketing)/(public)/page.module.css` | 123 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 10 | `src/app/(marketing)/(public)/pricing/page.tsx` | 65 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 11 | `src/app/(marketing)/(public)/privacy/page.tsx` | 37 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 12 | `src/app/(marketing)/(public)/register/page.tsx` | 224 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 13 | `src/app/(marketing)/(public)/terms/page.tsx` | 37 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 14 | `src/app/(marketing)/(public)/tournaments/[id]/apply/page.tsx` | 73 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 15 | `src/app/(marketing)/(public)/tournaments/[id]/profile/page.tsx` | 149 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 16 | `src/app/(marketing)/(public)/tournaments/[id]/register/page.tsx` | 266 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 17 | `src/app/(marketing)/(public)/tournaments/[id]/staff/apply/page.tsx` | 162 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 18 | `src/app/(marketing)/(public)/tournaments/page.tsx` | 100 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 19 | `src/app/(marketing)/about/page.tsx` | 70 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 20 | `src/app/(marketing)/contact/page.tsx` | 131 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 21 | `src/app/(marketing)/gateway.module.css` | 686 | STYLE | [x] DELETE | Done (Domains 6-10): unimported stylesheet. |
+| 22 | `src/app/(marketing)/landing.module.css` | 787 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 23 | `src/app/(marketing)/page.tsx` | 213 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 
 ## `src/app/app/` (110 files)
 
 | # | File | Lines | Kind | Status | Notes |
 |---:|---|---:|---|---|---|
-| 1 | `src/app/app/dashboards/broadcast/broadcast.module.css` | 105 | STYLE | [ ] Pending |  |
-| 2 | `src/app/app/dashboards/broadcast/page.tsx` | 9 | PAGE | [ ] Pending |  |
-| 3 | `src/app/app/dashboards/broadcaster/output/page.tsx` | 161 | PAGE | [ ] Pending |  |
-| 4 | `src/app/app/dashboards/broadcaster/output/v2/page.tsx` | 210 | PAGE | [ ] Pending |  |
-| 5 | `src/app/app/dashboards/broadcaster/page.tsx` | 166 | PAGE | [ ] Pending |  |
-| 6 | `src/app/app/dashboards/broadcaster/useBroadcasterState.ts` | 160 | MODULE | [ ] Pending |  |
-| 7 | `src/app/app/dashboards/delegate/[tournamentId]/page.tsx` | 111 | PAGE | [ ] Pending |  |
-| 8 | `src/app/app/dashboards/delegate/audit/page.module.css` | 105 | STYLE | [ ] Pending |  |
-| 9 | `src/app/app/dashboards/delegate/audit/page.tsx` | 77 | PAGE | [ ] Pending |  |
-| 10 | `src/app/app/dashboards/delegate/compliance/page.tsx` | 22 | PAGE | [ ] Pending |  |
-| 11 | `src/app/app/dashboards/delegate/crisis/page.tsx` | 32 | PAGE | [ ] Pending |  |
-| 12 | `src/app/app/dashboards/delegate/financials/page.tsx` | 28 | PAGE | [ ] Pending |  |
-| 13 | `src/app/app/dashboards/delegate/layout.tsx` | 22 | LAYOUT | [ ] Pending |  |
-| 14 | `src/app/app/dashboards/delegate/ledger/page.tsx` | 24 | PAGE | [ ] Pending |  |
-| 15 | `src/app/app/dashboards/delegate/operations/page.tsx` | 31 | PAGE | [ ] Pending |  |
-| 16 | `src/app/app/dashboards/delegate/page.module.css` | 177 | STYLE | [ ] Pending |  |
-| 17 | `src/app/app/dashboards/delegate/page.tsx` | 4 | PAGE | [ ] Pending |  |
-| 18 | `src/app/app/dashboards/delegate/settings/page.tsx` | 73 | PAGE | [ ] Pending |  |
-| 19 | `src/app/app/dashboards/host/admin.module.css` | 321 | STYLE | [ ] Pending |  |
-| 20 | `src/app/app/dashboards/host/lifecycle/page.tsx` | 19 | PAGE | [ ] Pending |  |
-| 21 | `src/app/app/dashboards/host/page.tsx` | 176 | PAGE | [ ] Pending |  |
-| 22 | `src/app/app/dashboards/host/profile/page.tsx` | 28 | PAGE | [ ] Pending |  |
-| 23 | `src/app/app/dashboards/layout.module.css` | 57 | STYLE | [ ] Pending |  |
-| 24 | `src/app/app/dashboards/layout.tsx` | 80 | LAYOUT | [ ] Pending |  |
-| 25 | `src/app/app/dashboards/manager/page.tsx` | 28 | PAGE | [ ] Pending |  |
-| 26 | `src/app/app/dashboards/marshal/[tournamentId]/MarshalClient.tsx` | 141 | COMPONENT | [ ] Pending |  |
-| 27 | `src/app/app/dashboards/marshal/[tournamentId]/page.tsx` | 42 | PAGE | [ ] Pending |  |
-| 28 | `src/app/app/dashboards/marshall/page.tsx` | 21 | PAGE | [ ] Pending |  |
-| 29 | `src/app/app/dashboards/network/page.tsx` | 13 | PAGE | [ ] Pending |  |
-| 30 | `src/app/app/dashboards/player/page.tsx` | 150 | PAGE | [ ] Pending |  |
-| 31 | `src/app/app/dashboards/player/profile/page.tsx` | 167 | PAGE | [ ] Pending |  |
-| 32 | `src/app/app/dashboards/player/team.module.css` | 305 | STYLE | [ ] Pending |  |
-| 33 | `src/app/app/dashboards/player/tournaments/[id]/page.tsx` | 93 | PAGE | [ ] Pending |  |
-| 34 | `src/app/app/dashboards/player/tournaments/history/page.tsx` | 110 | PAGE | [ ] Pending |  |
-| 35 | `src/app/app/dashboards/player/umpire/[tournamentId]/[matchId]/page.tsx` | 299 | PAGE | [ ] Pending |  |
-| 36 | `src/app/app/dashboards/player/umpire/[tournamentId]/[matchId]/umpire.module.css` | 290 | STYLE | [ ] Pending |  |
-| 37 | `src/app/app/dashboards/player/umpire/page.tsx` | 112 | PAGE | [ ] Pending |  |
-| 38 | `src/app/app/dashboards/referee/matches/[tournamentId]/[matchId]/page.tsx` | 390 | PAGE | [ ] Pending |  |
-| 39 | `src/app/app/dashboards/referee/page.tsx` | 143 | PAGE | [ ] Pending |  |
-| 40 | `src/app/app/dashboards/referee/referee.module.css` | 368 | STYLE | [ ] Pending |  |
-| 41 | `src/app/app/dashboards/referee/tournaments/[tournamentId]/page.tsx` | 299 | PAGE | [ ] Pending |  |
-| 42 | `src/app/app/dashboards/referee/tournaments/[tournamentId]/RefereeDispatcherView.tsx` | 170 | COMPONENT | [ ] Pending |  |
-| 43 | `src/app/app/dashboards/referee/tournaments/[tournamentId]/RefereePoolsView.tsx` | 366 | COMPONENT | [ ] Pending |  |
-| 44 | `src/app/app/dashboards/tournaments/[id]/bracket/page.tsx` | 203 | PAGE | [ ] Pending |  |
-| 45 | `src/app/app/dashboards/tournaments/[id]/dispatcher/dispatcher-components.tsx` | 194 | COMPONENT | [ ] Pending |  |
-| 46 | `src/app/app/dashboards/tournaments/[id]/dispatcher/page.tsx` | 160 | PAGE | [ ] Pending |  |
-| 47 | `src/app/app/dashboards/tournaments/[id]/DuringTournamentView.tsx` | 204 | COMPONENT | [ ] Pending |  |
-| 48 | `src/app/app/dashboards/tournaments/[id]/financials/page.tsx` | 263 | PAGE | [ ] Pending |  |
-| 49 | `src/app/app/dashboards/tournaments/[id]/matches/[matchId]/override/page.tsx` | 143 | PAGE | [ ] Pending |  |
-| 50 | `src/app/app/dashboards/tournaments/[id]/matches/[matchId]/score/page.tsx` | 139 | PAGE | [ ] Pending |  |
-| 51 | `src/app/app/dashboards/tournaments/[id]/operations/page.tsx` | 196 | PAGE | [ ] Pending |  |
-| 52 | `src/app/app/dashboards/tournaments/[id]/page.tsx` | 179 | PAGE | [ ] Pending |  |
-| 53 | `src/app/app/dashboards/tournaments/[id]/pools/dnd-components.tsx` | 133 | COMPONENT | [ ] Pending |  |
-| 54 | `src/app/app/dashboards/tournaments/[id]/pools/page.tsx` | 367 | PAGE | [ ] Pending |  |
-| 55 | `src/app/app/dashboards/tournaments/[id]/PostTournamentView.tsx` | 142 | COMPONENT | [ ] Pending |  |
-| 56 | `src/app/app/dashboards/tournaments/[id]/preTournament.module.css` | 36 | STYLE | [ ] Pending |  |
-| 57 | `src/app/app/dashboards/tournaments/[id]/PreTournamentView.tsx` | 112 | COMPONENT | [ ] Pending |  |
-| 58 | `src/app/app/dashboards/tournaments/[id]/settings/page.tsx` | 227 | PAGE | [ ] Pending |  |
-| 59 | `src/app/app/dashboards/tournaments/[id]/staff/page.tsx` | 166 | PAGE | [ ] Pending |  |
-| 60 | `src/app/app/dashboards/tournaments/create/page.tsx` | 316 | PAGE | [ ] Pending |  |
-| 61 | `src/app/app/dashboards/tournaments/marshall/marshall.module.css` | 335 | STYLE | [ ] Pending |  |
-| 62 | `src/app/app/dashboards/tournaments/marshall/page.tsx` | 297 | PAGE | [ ] Pending |  |
-| 63 | `src/app/app/dashboards/validation/page.tsx` | 181 | PAGE | [ ] Pending |  |
-| 64 | `src/app/app/dashboards/validation/validation.module.css` | 118 | STYLE | [ ] Pending |  |
-| 65 | `src/app/app/error.tsx` | 34 | COMPONENT | [ ] Pending |  |
-| 66 | `src/app/app/guides/csv-import/page.tsx` | 95 | PAGE | [ ] Pending |  |
-| 67 | `src/app/app/monitor/page.tsx` | 96 | PAGE | [ ] Pending |  |
-| 68 | `src/app/app/onboarding/page.tsx` | 139 | PAGE | [ ] Pending |  |
-| 69 | `src/app/app/page.tsx` | 45 | PAGE | [ ] Pending |  |
-| 70 | `src/app/app/roles/page.tsx` | 133 | PAGE | [ ] Pending |  |
-| 71 | `src/app/app/sandbox/automaton/page.tsx` | 269 | PAGE | [ ] Pending |  |
-| 72 | `src/app/app/sandbox/broadcaster/output/page.tsx` | 220 | PAGE | [ ] Pending |  |
-| 73 | `src/app/app/sandbox/broadcaster/page.tsx` | 194 | PAGE | [ ] Pending |  |
-| 74 | `src/app/app/sandbox/broadcaster/useBroadcasterState.ts` | 135 | MODULE | [ ] Pending |  |
-| 75 | `src/app/app/sandbox/compliance/page.tsx` | 197 | PAGE | [ ] Pending |  |
-| 76 | `src/app/app/sandbox/delegate/page.tsx` | 259 | PAGE | [ ] Pending |  |
-| 77 | `src/app/app/sandbox/delegate/tournament/[id]/page.tsx` | 218 | PAGE | [ ] Pending |  |
-| 78 | `src/app/app/sandbox/delegate/useDelegateState.ts` | 126 | MODULE | [ ] Pending |  |
-| 79 | `src/app/app/sandbox/director/page.tsx` | 163 | PAGE | [ ] Pending |  |
-| 80 | `src/app/app/sandbox/draws/page.tsx` | 183 | PAGE | [ ] Pending |  |
-| 81 | `src/app/app/sandbox/draws/useDrawState.ts` | 147 | MODULE | [ ] Pending |  |
-| 82 | `src/app/app/sandbox/host/page.tsx` | 99 | PAGE | [ ] Pending |  |
-| 83 | `src/app/app/sandbox/host/tournament/[id]/dispatcher/page.tsx` | 214 | PAGE | [ ] Pending |  |
-| 84 | `src/app/app/sandbox/host/tournament/[id]/DuringTournamentView.tsx` | 187 | COMPONENT | [ ] Pending |  |
-| 85 | `src/app/app/sandbox/host/tournament/[id]/invite/page.tsx` | 78 | PAGE | [ ] Pending |  |
-| 86 | `src/app/app/sandbox/host/tournament/[id]/page.tsx` | 66 | PAGE | [ ] Pending |  |
-| 87 | `src/app/app/sandbox/host/tournament/[id]/pools/page.tsx` | 201 | PAGE | [ ] Pending |  |
-| 88 | `src/app/app/sandbox/host/tournament/[id]/PostTournamentView.tsx` | 149 | COMPONENT | [ ] Pending |  |
-| 89 | `src/app/app/sandbox/host/tournament/[id]/PreTournamentView.tsx` | 373 | COMPONENT | [ ] Pending |  |
-| 90 | `src/app/app/sandbox/host/useSandboxState.ts` | 212 | MODULE | [ ] Pending |  |
-| 91 | `src/app/app/sandbox/layout.tsx` | 266 | LAYOUT | [ ] Pending |  |
-| 92 | `src/app/app/sandbox/marshall/page.tsx` | 133 | PAGE | [ ] Pending |  |
-| 93 | `src/app/app/sandbox/marshall/tournament/[id]/page.tsx` | 259 | PAGE | [ ] Pending |  |
-| 94 | `src/app/app/sandbox/marshall/useMarshallState.ts` | 148 | MODULE | [ ] Pending |  |
-| 95 | `src/app/app/sandbox/monitor/court/page.tsx` | 116 | PAGE | [ ] Pending |  |
-| 96 | `src/app/app/sandbox/monitor/dashboard/page.tsx` | 130 | PAGE | [ ] Pending |  |
-| 97 | `src/app/app/sandbox/network/page.tsx` | 224 | PAGE | [ ] Pending |  |
-| 98 | `src/app/app/sandbox/network/useNetworkState.ts` | 125 | MODULE | [ ] Pending |  |
-| 99 | `src/app/app/sandbox/operations/page.tsx` | 201 | PAGE | [ ] Pending |  |
-| 100 | `src/app/app/sandbox/page.tsx` | 257 | PAGE | [ ] Pending |  |
-| 101 | `src/app/app/sandbox/play6ump/player/page.tsx` | 243 | PAGE | [ ] Pending |  |
-| 102 | `src/app/app/sandbox/play6ump/referee/page.tsx` | 148 | PAGE | [ ] Pending |  |
-| 103 | `src/app/app/sandbox/registration/mock-checkout/route.ts` | 53 | API_ROUTE | [ ] Pending |  |
-| 104 | `src/app/app/sandbox/registration/page.tsx` | 148 | PAGE | [ ] Pending |  |
-| 105 | `src/app/app/sandbox/team/page.tsx` | 159 | PAGE | [ ] Pending |  |
-| 106 | `src/app/app/sandbox/team/tournaments/[id]/page.tsx` | 235 | PAGE | [ ] Pending |  |
-| 107 | `src/app/app/sandbox/tournament/page.tsx` | 169 | PAGE | [ ] Pending |  |
-| 108 | `src/app/app/sandbox/tournament/useTournamentState.ts` | 142 | MODULE | [ ] Pending |  |
-| 109 | `src/app/app/team/profile/page.tsx` | 30 | PAGE | [ ] Pending |  |
-| 110 | `src/app/app/team/profile/profile.module.css` | 8 | STYLE | [ ] Pending |  |
+| 1 | `src/app/app/dashboards/broadcast/broadcast.module.css` | 105 | STYLE | [x] DELETE | Done (Domains 6-10): unimported stylesheet. |
+| 2 | `src/app/app/dashboards/broadcast/page.tsx` | 9 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 3 | `src/app/app/dashboards/broadcaster/output/page.tsx` | 161 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 4 | `src/app/app/dashboards/broadcaster/output/v2/page.tsx` | 210 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 5 | `src/app/app/dashboards/broadcaster/page.tsx` | 166 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 6 | `src/app/app/dashboards/broadcaster/useBroadcasterState.ts` | 160 | MODULE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 7 | `src/app/app/dashboards/delegate/[tournamentId]/page.tsx` | 111 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 8 | `src/app/app/dashboards/delegate/audit/page.module.css` | 105 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 9 | `src/app/app/dashboards/delegate/audit/page.tsx` | 77 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 10 | `src/app/app/dashboards/delegate/compliance/page.tsx` | 22 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 11 | `src/app/app/dashboards/delegate/crisis/page.tsx` | 32 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 12 | `src/app/app/dashboards/delegate/financials/page.tsx` | 28 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 13 | `src/app/app/dashboards/delegate/layout.tsx` | 22 | LAYOUT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 14 | `src/app/app/dashboards/delegate/ledger/page.tsx` | 24 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 15 | `src/app/app/dashboards/delegate/operations/page.tsx` | 31 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 16 | `src/app/app/dashboards/delegate/page.module.css` | 177 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 17 | `src/app/app/dashboards/delegate/page.tsx` | 4 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 18 | `src/app/app/dashboards/delegate/settings/page.tsx` | 73 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 19 | `src/app/app/dashboards/host/admin.module.css` | 321 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 20 | `src/app/app/dashboards/host/lifecycle/page.tsx` | 19 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 21 | `src/app/app/dashboards/host/page.tsx` | 176 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 22 | `src/app/app/dashboards/host/profile/page.tsx` | 28 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 23 | `src/app/app/dashboards/layout.module.css` | 57 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 24 | `src/app/app/dashboards/layout.tsx` | 80 | LAYOUT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 25 | `src/app/app/dashboards/manager/page.tsx` | 28 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 26 | `src/app/app/dashboards/marshal/[tournamentId]/MarshalClient.tsx` | 141 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 27 | `src/app/app/dashboards/marshal/[tournamentId]/page.tsx` | 42 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 28 | `src/app/app/dashboards/marshall/page.tsx` | 21 | PAGE | [x] DELETE | Done (Domains 6-10): hardcoded static stub; replaced by real marshal/page.tsx index. |
+| 29 | `src/app/app/dashboards/network/page.tsx` | 13 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 30 | `src/app/app/dashboards/player/page.tsx` | 150 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 31 | `src/app/app/dashboards/player/profile/page.tsx` | 167 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 32 | `src/app/app/dashboards/player/team.module.css` | 305 | STYLE | [x] DELETE | Done (Domains 6-10): unimported stylesheet. |
+| 33 | `src/app/app/dashboards/player/tournaments/[id]/page.tsx` | 93 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 34 | `src/app/app/dashboards/player/tournaments/history/page.tsx` | 110 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 35 | `src/app/app/dashboards/player/umpire/[tournamentId]/[matchId]/page.tsx` | 299 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 36 | `src/app/app/dashboards/player/umpire/[tournamentId]/[matchId]/umpire.module.css` | 290 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 37 | `src/app/app/dashboards/player/umpire/page.tsx` | 112 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 38 | `src/app/app/dashboards/referee/matches/[tournamentId]/[matchId]/page.tsx` | 390 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 39 | `src/app/app/dashboards/referee/page.tsx` | 143 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 40 | `src/app/app/dashboards/referee/referee.module.css` | 368 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 41 | `src/app/app/dashboards/referee/tournaments/[tournamentId]/page.tsx` | 299 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 42 | `src/app/app/dashboards/referee/tournaments/[tournamentId]/RefereeDispatcherView.tsx` | 170 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 43 | `src/app/app/dashboards/referee/tournaments/[tournamentId]/RefereePoolsView.tsx` | 366 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 44 | `src/app/app/dashboards/tournaments/[id]/bracket/page.tsx` | 203 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 45 | `src/app/app/dashboards/tournaments/[id]/dispatcher/dispatcher-components.tsx` | 194 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 46 | `src/app/app/dashboards/tournaments/[id]/dispatcher/page.tsx` | 160 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 47 | `src/app/app/dashboards/tournaments/[id]/DuringTournamentView.tsx` | 204 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 48 | `src/app/app/dashboards/tournaments/[id]/financials/page.tsx` | 263 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 49 | `src/app/app/dashboards/tournaments/[id]/matches/[matchId]/override/page.tsx` | 143 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 50 | `src/app/app/dashboards/tournaments/[id]/matches/[matchId]/score/page.tsx` | 139 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 51 | `src/app/app/dashboards/tournaments/[id]/operations/page.tsx` | 196 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 52 | `src/app/app/dashboards/tournaments/[id]/page.tsx` | 179 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 53 | `src/app/app/dashboards/tournaments/[id]/pools/dnd-components.tsx` | 133 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 54 | `src/app/app/dashboards/tournaments/[id]/pools/page.tsx` | 367 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 55 | `src/app/app/dashboards/tournaments/[id]/PostTournamentView.tsx` | 142 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 56 | `src/app/app/dashboards/tournaments/[id]/preTournament.module.css` | 36 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 57 | `src/app/app/dashboards/tournaments/[id]/PreTournamentView.tsx` | 112 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 58 | `src/app/app/dashboards/tournaments/[id]/settings/page.tsx` | 227 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 59 | `src/app/app/dashboards/tournaments/[id]/staff/page.tsx` | 166 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 60 | `src/app/app/dashboards/tournaments/create/page.tsx` | 316 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 61 | `src/app/app/dashboards/tournaments/marshall/marshall.module.css` | 335 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 62 | `src/app/app/dashboards/tournaments/marshall/page.tsx` | 297 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 63 | `src/app/app/dashboards/validation/page.tsx` | 181 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 64 | `src/app/app/dashboards/validation/validation.module.css` | 118 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 65 | `src/app/app/error.tsx` | 34 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 66 | `src/app/app/guides/csv-import/page.tsx` | 95 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 67 | `src/app/app/monitor/page.tsx` | 96 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 68 | `src/app/app/onboarding/page.tsx` | 139 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 69 | `src/app/app/page.tsx` | 45 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 70 | `src/app/app/roles/page.tsx` | 133 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 71 | `src/app/app/sandbox/automaton/page.tsx` | 269 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 72 | `src/app/app/sandbox/broadcaster/output/page.tsx` | 220 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 73 | `src/app/app/sandbox/broadcaster/page.tsx` | 194 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 74 | `src/app/app/sandbox/broadcaster/useBroadcasterState.ts` | 135 | MODULE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 75 | `src/app/app/sandbox/compliance/page.tsx` | 197 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 76 | `src/app/app/sandbox/delegate/page.tsx` | 259 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 77 | `src/app/app/sandbox/delegate/tournament/[id]/page.tsx` | 218 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 78 | `src/app/app/sandbox/delegate/useDelegateState.ts` | 126 | MODULE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 79 | `src/app/app/sandbox/director/page.tsx` | 163 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 80 | `src/app/app/sandbox/draws/page.tsx` | 183 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 81 | `src/app/app/sandbox/draws/useDrawState.ts` | 147 | MODULE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 82 | `src/app/app/sandbox/host/page.tsx` | 99 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 83 | `src/app/app/sandbox/host/tournament/[id]/dispatcher/page.tsx` | 214 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 84 | `src/app/app/sandbox/host/tournament/[id]/DuringTournamentView.tsx` | 187 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 85 | `src/app/app/sandbox/host/tournament/[id]/invite/page.tsx` | 78 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 86 | `src/app/app/sandbox/host/tournament/[id]/page.tsx` | 66 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 87 | `src/app/app/sandbox/host/tournament/[id]/pools/page.tsx` | 201 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 88 | `src/app/app/sandbox/host/tournament/[id]/PostTournamentView.tsx` | 149 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 89 | `src/app/app/sandbox/host/tournament/[id]/PreTournamentView.tsx` | 373 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 90 | `src/app/app/sandbox/host/useSandboxState.ts` | 212 | MODULE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 91 | `src/app/app/sandbox/layout.tsx` | 266 | LAYOUT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 92 | `src/app/app/sandbox/marshall/page.tsx` | 133 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 93 | `src/app/app/sandbox/marshall/tournament/[id]/page.tsx` | 259 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 94 | `src/app/app/sandbox/marshall/useMarshallState.ts` | 148 | MODULE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 95 | `src/app/app/sandbox/monitor/court/page.tsx` | 116 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 96 | `src/app/app/sandbox/monitor/dashboard/page.tsx` | 130 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 97 | `src/app/app/sandbox/network/page.tsx` | 224 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 98 | `src/app/app/sandbox/network/useNetworkState.ts` | 125 | MODULE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 99 | `src/app/app/sandbox/operations/page.tsx` | 201 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 100 | `src/app/app/sandbox/page.tsx` | 257 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 101 | `src/app/app/sandbox/play6ump/player/page.tsx` | 243 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 102 | `src/app/app/sandbox/play6ump/referee/page.tsx` | 148 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 103 | `src/app/app/sandbox/registration/mock-checkout/route.ts` | 53 | API_ROUTE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 104 | `src/app/app/sandbox/registration/page.tsx` | 148 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 105 | `src/app/app/sandbox/team/page.tsx` | 159 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 106 | `src/app/app/sandbox/team/tournaments/[id]/page.tsx` | 235 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 107 | `src/app/app/sandbox/tournament/page.tsx` | 169 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 108 | `src/app/app/sandbox/tournament/useTournamentState.ts` | 142 | MODULE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 109 | `src/app/app/team/profile/page.tsx` | 30 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 110 | `src/app/app/team/profile/profile.module.css` | 8 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 
 ## `src/app/ (other)` (12 files)
 
 | # | File | Lines | Kind | Status | Notes |
 |---:|---|---:|---|---|---|
-| 1 | `src/app/favicon.ico` | 77 | ICO | [ ] Pending |  |
-| 2 | `src/app/global-error.tsx` | 38 | COMPONENT | [ ] Pending |  |
-| 3 | `src/app/globals.css` | 81 | STYLE | [ ] Pending |  |
-| 4 | `src/app/layout.tsx` | 52 | LAYOUT | [ ] Pending |  |
-| 5 | `src/app/manifest.ts` | 20 | MODULE | [ ] Pending |  |
-| 6 | `src/app/watch/layout.tsx` | 8 | LAYOUT | [ ] Pending |  |
-| 7 | `src/app/watch/page.tsx` | 47 | PAGE | [ ] Pending |  |
-| 8 | `src/app/watch/score/[matchId]/page.tsx` | 9 | PAGE | [ ] Pending |  |
-| 9 | `src/app/watch/status/page.tsx` | 22 | PAGE | [ ] Pending |  |
-| 10 | `src/tests/loops/loop1_telemetry.test.ts` | 32 | TEST | [ ] Pending |  |
-| 11 | `src/tests/loops/loop2_treasury.test.ts` | 25 | TEST | [ ] Pending |  |
-| 12 | `src/tests/loops/loop3_archival.test.ts` | 23 | TEST | [ ] Pending |  |
+| 1 | `src/app/favicon.ico` | 77 | ICO | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 2 | `src/app/global-error.tsx` | 38 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 3 | `src/app/globals.css` | 81 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 4 | `src/app/layout.tsx` | 52 | LAYOUT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 5 | `src/app/manifest.ts` | 20 | MODULE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 6 | `src/app/watch/layout.tsx` | 8 | LAYOUT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 7 | `src/app/watch/page.tsx` | 47 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 8 | `src/app/watch/score/[matchId]/page.tsx` | 9 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 9 | `src/app/watch/status/page.tsx` | 22 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 10 | `src/tests/loops/loop1_telemetry.test.ts` | 32 | TEST | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 11 | `src/tests/loops/loop2_treasury.test.ts` | 25 | TEST | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 12 | `src/tests/loops/loop3_archival.test.ts` | 23 | TEST | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 
 ## `scripts/` (13 files)
 
 | # | File | Lines | Kind | Status | Notes |
 |---:|---|---:|---|---|---|
-| 1 | `scripts/audit_tenant_isolation.js` | 63 | MODULE | [ ] Pending |  |
-| 2 | `scripts/backfill-slugs.ts` | 47 | MODULE | [ ] Pending |  |
-| 3 | `scripts/check_case_sensitivity.js` | 67 | MODULE | [ ] Pending |  |
-| 4 | `scripts/eslint-plugin-tennis.mjs` | 66 | MODULE | [ ] Pending |  |
-| 5 | `scripts/list-tournaments.ts` | 27 | MODULE | [ ] Pending |  |
-| 6 | `scripts/seed-broadcaster.ts` | 30 | MODULE | [ ] Pending |  |
-| 7 | `scripts/seed-extra-roles.ts` | 35 | MODULE | [ ] Pending |  |
-| 8 | `scripts/seed-manager.ts` | 34 | MODULE | [ ] Pending |  |
-| 9 | `scripts/simulate-knockout-only.ts` | 108 | MODULE | [ ] Pending |  |
-| 10 | `scripts/simulate-live-actors.ts` | 198 | MODULE | [ ] Pending |  |
-| 11 | `scripts/simulate-multi-category.ts` | 136 | MODULE | [ ] Pending |  |
-| 12 | `scripts/simulate-tournament.ts` | 228 | MODULE | [ ] Pending |  |
-| 13 | `scripts/test-api.ts` | 26 | MODULE | [ ] Pending |  |
+| 1 | `scripts/audit_tenant_isolation.js` | 63 | MODULE | [x] KEEP | Standalone CLI/dev script (run via tsx/node, not imported). |
+| 2 | `scripts/backfill-slugs.ts` | 47 | MODULE | [x] KEEP | Standalone CLI/dev script (run via tsx/node, not imported). |
+| 3 | `scripts/check_case_sensitivity.js` | 67 | MODULE | [x] KEEP | Standalone CLI/dev script (run via tsx/node, not imported). |
+| 4 | `scripts/eslint-plugin-tennis.mjs` | 66 | MODULE | [x] KEEP | Standalone CLI/dev script (run via tsx/node, not imported). |
+| 5 | `scripts/list-tournaments.ts` | 27 | MODULE | [x] KEEP | Standalone CLI/dev script (run via tsx/node, not imported). |
+| 6 | `scripts/seed-broadcaster.ts` | 30 | MODULE | [x] KEEP | Standalone CLI/dev script (run via tsx/node, not imported). |
+| 7 | `scripts/seed-extra-roles.ts` | 35 | MODULE | [x] KEEP | Standalone CLI/dev script (run via tsx/node, not imported). |
+| 8 | `scripts/seed-manager.ts` | 34 | MODULE | [x] KEEP | Standalone CLI/dev script (run via tsx/node, not imported). |
+| 9 | `scripts/simulate-knockout-only.ts` | 108 | MODULE | [x] KEEP | Standalone CLI/dev script (run via tsx/node, not imported). |
+| 10 | `scripts/simulate-live-actors.ts` | 198 | MODULE | [x] KEEP | Standalone CLI/dev script (run via tsx/node, not imported). |
+| 11 | `scripts/simulate-multi-category.ts` | 136 | MODULE | [x] KEEP | Standalone CLI/dev script (run via tsx/node, not imported). |
+| 12 | `scripts/simulate-tournament.ts` | 228 | MODULE | [x] KEEP | Standalone CLI/dev script (run via tsx/node, not imported). |
+| 13 | `scripts/test-api.ts` | 26 | MODULE | [x] KEEP | Standalone CLI/dev script (run via tsx/node, not imported). |
 

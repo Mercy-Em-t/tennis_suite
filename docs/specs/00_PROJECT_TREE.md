@@ -1,1331 +1,805 @@
-# Tennis Suite — Project Tree
-
-> Regenerated on 2026-12-24 on branch `audit/leaf-nodes` (excludes `node_modules/`, `.next/`, `.git/`, and local `.env` files).
-> Total: **476 directories**, **847 files**.
-
-```text
-tennis-suite/
-├── .github/
-│   └── workflows/
-│       └── ci.yml
-├── docs/
-│   ├── archive/
-│   │   ├── infrastructure/
-│   │   │   ├── documentation.md
-│   │   │   ├── log.md
-│   │   │   └── task_list.md
-│   │   ├── integration/
-│   │   │   ├── host_onboarding_factory_notes.md
-│   │   │   ├── README.md
-│   │   │   ├── sorting_hat_pipeline_notes.md
-│   │   │   ├── stage_10_notes.md
-│   │   │   ├── stage_11_notes.md
-│   │   │   ├── stage_12_notes.md
-│   │   │   ├── stage_13_notes.md
-│   │   │   ├── stage_15_notes.md
-│   │   │   ├── stage_2_notes.md
-│   │   │   ├── stage_3_notes.md
-│   │   │   ├── stage_4_notes.md
-│   │   │   ├── stage_5_notes.md
-│   │   │   ├── stage_6_notes.md
-│   │   │   ├── stage_7_notes.md
-│   │   │   ├── stage_8_notes.md
-│   │   │   ├── stage_9_notes.md
-│   │   │   ├── subdomain_architecture.md
-│   │   │   └── tasks.md
-│   │   ├── walkthroughs/
-│   │   │   └── 2026-08-05/
-│   │   │       ├── frontend_integration_fixes.md
-│   │   │       └── walkthrough-settings-player-management.md
-│   │   ├── walkthroughs-2026-07-21/
-│   │   │   ├── advanced_registration_lifecycle_and_pooling.md
-│   │   │   ├── caching_and_write_buffering.md
-│   │   │   ├── CSV_Import_Walkthrough.md
-│   │   │   ├── dynamic_pool_management_and_knockout_drafting.md
-│   │   │   ├── match_dispatcher_calendar.md
-│   │   │   ├── match_generation_iteration_loop.md
-│   │   │   ├── Revenue_Auditing_Walkthrough.md
-│   │   │   ├── Scalable_Batch_Ingestion_Walkthrough.md
-│   │   │   ├── sideways_scenarios.md
-│   │   │   ├── tournament_factory_and_registration_fixes.md
-│   │   │   └── tournament_pre_management_flow_and_staffing.md
-│   │   ├── BACKLOG.md
-│   │   ├── DOCS_AND_CLEANUP_SUMMARY.md
-│   │   ├── implementation_plan.md
-│   │   └── smartwatch.md
-│   ├── blog/
-│   │   ├── 2021-08-26-welcome/
-│   │   │   ├── docusaurus-plushie-banner.jpeg
-│   │   │   └── index.mdx
-│   │   ├── 2019-05-28-first-blog-post.mdx
-│   │   ├── 2019-05-29-long-blog-post.mdx
-│   │   ├── 2021-08-01-mdx-blog-post.mdx
-│   │   ├── authors.yml
-│   │   └── tags.yml
-│   ├── docs/
-│   │   ├── architecture/
-│   │   │   ├── Exploring Workspace Contents.md
-│   │   │   ├── system_map.html
-│   │   │   ├── system_map.md
-│   │   │   ├── system_map.png
-│   │   │   └── system_map_updated.html
-│   │   ├── dashboard personas/
-│   │   │   ├── persona blueprints/
-│   │   │   │   ├── master agent iteration template
-│   │   │   │   └── workflow
-│   │   │   ├── personas/
-│   │   │   │   ├── phase1_admin_host_spec.md
-│   │   │   │   ├── phase1_broadcaster_spec.md
-│   │   │   │   ├── phase1_court_marshal_spec.md
-│   │   │   │   ├── phase1_delegate_director_spec.md
-│   │   │   │   ├── phase1_player_spec.md
-│   │   │   │   ├── phase1_referee_spec.md
-│   │   │   │   └── phase1_system_monitor_spec.md
-│   │   │   └── persona_booklet.html
-│   │   ├── operations/
-│   │   │   ├── backlogs/
-│   │   │   │   ├── business_ideas/
-│   │   │   │   │   └── index.html
-│   │   │   │   ├── global_backlogs/
-│   │   │   │   │   └── universal_backlog.md
-│   │   │   │   ├── production_sprints/
-│   │   │   │   │   ├── sprint_01_cleanup/
-│   │   │   │   │   │   ├── backlogs.md
-│   │   │   │   │   │   ├── documentation.md
-│   │   │   │   │   │   ├── hostsprint
-│   │   │   │   │   │   ├── logs_list.md
-│   │   │   │   │   │   └── tasklist.md
-│   │   │   │   │   ├── sprint_02_cleanup/
-│   │   │   │   │   │   ├── backlogs.md
-│   │   │   │   │   │   ├── documentation.md
-│   │   │   │   │   │   ├── logs_list.md
-│   │   │   │   │   │   ├── matchlogic
-│   │   │   │   │   │   └── tasklist.md
-│   │   │   │   │   ├── sprint_03_cleanup/
-│   │   │   │   │   │   ├── backlogs.md
-│   │   │   │   │   │   ├── documentation.md
-│   │   │   │   │   │   ├── ip
-│   │   │   │   │   │   ├── logs_list.md
-│   │   │   │   │   │   └── tasklist.md
-│   │   │   │   │   ├── sprint_04_cleanup/
-│   │   │   │   │   │   ├── backlogs.md
-│   │   │   │   │   │   ├── documentation.md
-│   │   │   │   │   │   ├── ip
-│   │   │   │   │   │   └── logs_list.md
-│   │   │   │   │   ├── sprint_05/
-│   │   │   │   │   │   ├── backlogs.md
-│   │   │   │   │   │   ├── documentation.md
-│   │   │   │   │   │   ├── ip
-│   │   │   │   │   │   └── logs_list.md
-│   │   │   │   │   ├── sprint_06/
-│   │   │   │   │   │   ├── backlogs.md
-│   │   │   │   │   │   ├── documentation.md
-│   │   │   │   │   │   ├── inaugural_checklist.md
-│   │   │   │   │   │   ├── inaugural_launch_checklist.md
-│   │   │   │   │   │   ├── inaugural_pilot_checklist.md
-│   │   │   │   │   │   ├── launch_checklist.md
-│   │   │   │   │   │   ├── launch_plan.md
-│   │   │   │   │   │   ├── launch_playbook.md
-│   │   │   │   │   │   ├── launch_protocol.md
-│   │   │   │   │   │   ├── launch_runbook.md
-│   │   │   │   │   │   ├── launch_runway.md
-│   │   │   │   │   │   ├── logs_list.md
-│   │   │   │   │   │   ├── pre_flight_checklist.md
-│   │   │   │   │   │   └── tasklist.md
-│   │   │   │   │   └── SPRINT8/
-│   │   │   │   │       ├── walkthrough_area1.md
-│   │   │   │   │       ├── walkthrough_area2.md
-│   │   │   │   │       ├── walkthrough_area3.md
-│   │   │   │   │       ├── walkthrough_area4.md
-│   │   │   │   │       └── walkthrough_area5.md
-│   │   │   │   ├── validation_and_testing/
-│   │   │   │   │   ├── documentation.md
-│   │   │   │   │   ├── log.md
-│   │   │   │   │   └── task_list.md
-│   │   │   │   └── to revisit
-│   │   │   ├── loops/
-│   │   │   │   ├── annual_archival_manifest.md
-│   │   │   │   ├── daily_telemetry_pulse.md
-│   │   │   │   ├── master_plan.md
-│   │   │   │   └── monthly_treasury_reconciliation.md
-│   │   │   ├── sprints/
-│   │   │   │   ├── sprint_10/
-│   │   │   │   │   ├── backlog.md
-│   │   │   │   │   ├── documentation.md
-│   │   │   │   │   ├── immutable_log.md
-│   │   │   │   │   ├── objectives.md
-│   │   │   │   │   └── task_list.md
-│   │   │   │   ├── sprint_11/
-│   │   │   │   │   ├── backlog.md
-│   │   │   │   │   ├── documentation.md
-│   │   │   │   │   ├── log.md
-│   │   │   │   │   ├── objectives
-│   │   │   │   │   ├── plan
-│   │   │   │   │   └── tasklist.md
-│   │   │   │   ├── sprint_12/
-│   │   │   │   │   ├── backlog.md
-│   │   │   │   │   ├── documentation.md
-│   │   │   │   │   ├── log.md
-│   │   │   │   │   ├── objectives
-│   │   │   │   │   ├── tasklist.md
-│   │   │   │   │   └── walkthrough.md
-│   │   │   │   ├── sprint_13/
-│   │   │   │   │   ├── backlog.md
-│   │   │   │   │   ├── documentation.md
-│   │   │   │   │   ├── log.md
-│   │   │   │   │   ├── objectives.md
-│   │   │   │   │   ├── tasklist.md
-│   │   │   │   │   └── walkthrough.md
-│   │   │   │   ├── sprint_14/
-│   │   │   │   │   ├── documentation.md
-│   │   │   │   │   ├── log.md
-│   │   │   │   │   ├── notes on referee dashboard
-│   │   │   │   │   ├── notes-landing page
-│   │   │   │   │   ├── objectives.md
-│   │   │   │   │   ├── player dashboard notes
-│   │   │   │   │   └── tasklist.md
-│   │   │   │   ├── sprint_15/
-│   │   │   │   │   ├── documentation.md
-│   │   │   │   │   ├── log.md
-│   │   │   │   │   ├── notes on host dashboard
-│   │   │   │   │   ├── objectives.md
-│   │   │   │   │   ├── tasklist.md
-│   │   │   │   │   └── walkthrough.md
-│   │   │   │   ├── sprint_16/
-│   │   │   │   │   ├── documentation.md
-│   │   │   │   │   ├── notes on court marshall.md
-│   │   │   │   │   ├── objectives.md
-│   │   │   │   │   └── walkthrough.md
-│   │   │   │   ├── sprint_17/
-│   │   │   │   │   ├── documentation.md
-│   │   │   │   │   ├── notes on tournament delegate.md
-│   │   │   │   │   ├── objectives.md
-│   │   │   │   │   └── walkthrough.md
-│   │   │   │   ├── sprint_18/
-│   │   │   │   │   ├── documentation.md
-│   │   │   │   │   ├── notes on broadcaster.md
-│   │   │   │   │   ├── objectives.md
-│   │   │   │   │   └── walkthrough.md
-│   │   │   │   ├── sprint_19/
-│   │   │   │   │   ├── documentation.md
-│   │   │   │   │   ├── notes on network guy.md
-│   │   │   │   │   ├── objectives.md
-│   │   │   │   │   └── walkthrough.md
-│   │   │   │   ├── sprint_2/
-│   │   │   │   │   ├── documentation.md
-│   │   │   │   │   ├── immutable_log.md
-│   │   │   │   │   ├── lean_canvases.md
-│   │   │   │   │   ├── srs.md
-│   │   │   │   │   ├── stakeholder_map.md
-│   │   │   │   │   ├── task_list.md
-│   │   │   │   │   ├── uml_dataflow.md
-│   │   │   │   │   ├── user_requirements.md
-│   │   │   │   │   ├── user_stories.md
-│   │   │   │   │   ├── v_and_v_report.md
-│   │   │   │   │   └── vision_and_scope.md
-│   │   │   │   ├── sprint_20/
-│   │   │   │   │   ├── documentation.md
-│   │   │   │   │   ├── implementation_plan.md
-│   │   │   │   │   ├── notes on tournament object.md
-│   │   │   │   │   ├── objectives.md
-│   │   │   │   │   ├── Sprint_20_Tournament_Object_Walkthrough.md
-│   │   │   │   │   └── The_Tournament_Architecture.md
-│   │   │   │   ├── sprint_21/
-│   │   │   │   │   ├── documentation.md
-│   │   │   │   │   ├── notes on registration and draws.md
-│   │   │   │   │   ├── objectives.md
-│   │   │   │   │   └── Sprint_21_Draws_Walkthrough.md
-│   │   │   │   ├── sprint_22/
-│   │   │   │   │   ├── phase_1_business/
-│   │   │   │   │   │   ├── Artifact_01_Case_Study.md
-│   │   │   │   │   │   ├── Artifact_02_Scope_Stakeholders.md
-│   │   │   │   │   │   └── Artifact_03_06_Requirements.md
-│   │   │   │   │   ├── phase_2_data/
-│   │   │   │   │   │   ├── Artifact_04_05_UseCases_ProcessFlows.md
-│   │   │   │   │   │   ├── Artifact_07_ConceptualDataModel_DFDs.md
-│   │   │   │   │   │   └── Artifact_10_DataDesign_CRUD.md
-│   │   │   │   │   ├── phase_3_design/
-│   │   │   │   │   │   ├── Artifact_08_09_SystemDesign_UI.md
-│   │   │   │   │   │   └── Artifact_11_QA_Deployment_UAT.md
-│   │   │   │   │   ├── agent bootsrap
-│   │   │   │   │   ├── automatic execution
-│   │   │   │   │   ├── bootstrap initiator
-│   │   │   │   │   └── work plan
-│   │   │   │   ├── sprint_23/
-│   │   │   │   │   ├── implementation_plan.md
-│   │   │   │   │   └── PLAN
-│   │   │   │   ├── sprint_24/
-│   │   │   │   │   ├── implementation_plan.md
-│   │   │   │   │   └── PLAN.md
-│   │   │   │   ├── sprint_3/
-│   │   │   │   │   ├── documentation.md
-│   │   │   │   │   ├── immutable_log.md
-│   │   │   │   │   └── task_list.md
-│   │   │   │   ├── sprint_4/
-│   │   │   │   │   ├── documentation.md
-│   │   │   │   │   ├── logs.md
-│   │   │   │   │   ├── referee.md
-│   │   │   │   │   ├── task_list.md
-│   │   │   │   │   └── tournament_host.md
-│   │   │   │   ├── sprint_5/
-│   │   │   │   │   └── player.md
-│   │   │   │   ├── sprint_6/
-│   │   │   │   │   ├── backlog.md
-│   │   │   │   │   ├── testing_log.md
-│   │   │   │   │   ├── testing_protocol.md
-│   │   │   │   │   └── testing_tasks.md
-│   │   │   │   ├── sprint_7/
-│   │   │   │   │   ├── backlog.md
-│   │   │   │   │   ├── documentation.md
-│   │   │   │   │   ├── log_list.md
-│   │   │   │   │   └── task_list.md
-│   │   │   │   ├── sprint_8/
-│   │   │   │   │   ├── backlog.md
-│   │   │   │   │   ├── communication_flow.md
-│   │   │   │   │   ├── documentation.md
-│   │   │   │   │   ├── extraobjectives.md
-│   │   │   │   │   ├── log.md
-│   │   │   │   │   ├── next steps
-│   │   │   │   │   ├── objectives.md
-│   │   │   │   │   ├── re-objectives.md
-│   │   │   │   │   ├── session-to-transport
-│   │   │   │   │   ├── tasklist.md
-│   │   │   │   │   └── walkthrough.md
-│   │   │   │   ├── sprint_9/
-│   │   │   │   │   ├── backlog.md
-│   │   │   │   │   ├── documentation.md
-│   │   │   │   │   ├── log.md
-│   │   │   │   │   ├── objectives
-│   │   │   │   │   ├── sop
-│   │   │   │   │   ├── tasklist.md
-│   │   │   │   │   └── walkthrough.md
-│   │   │   │   ├── sprint_1_handoff.md
-│   │   │   │   └── sprint_5_backlog.md
-│   │   │   ├── -playerdb
-│   │   │   └── server_diagnostic_rounds.md
-│   │   ├── tutorial-basics/
-│   │   │   ├── _category_.json
-│   │   │   ├── congratulations.mdx
-│   │   │   ├── create-a-blog-post.mdx
-│   │   │   ├── create-a-document.mdx
-│   │   │   ├── create-a-page.mdx
-│   │   │   ├── deploy-your-site.mdx
-│   │   │   └── markdown-features.mdx
-│   │   ├── tutorial-extras/
-│   │   │   ├── img/
-│   │   │   │   ├── docsVersionDropdown.png
-│   │   │   │   └── localeDropdown.png
-│   │   │   ├── _category_.json
-│   │   │   ├── manage-docs-versions.mdx
-│   │   │   └── translate-your-site.mdx
-│   │   ├── intro.mdx
-│   │   └── tournament-lifecycle.md
-│   ├── specs/
-│   │   ├── 00_AS_IS_SYSTEM_OVERVIEW.md
-│   │   ├── 00_PROJECT_TREE.md
-│   │   ├── 00_VERSION_AUDIT_AND_RECONCILIATION.md
-│   │   ├── 01_DATA_FIELDS_SPEC.md
-│   │   ├── 01B_DATA_FIELDS_REVIEW_AND_DECISIONS.md
-│   │   ├── 02_ALGORITHMS_SPEC.md
-│   │   ├── 03_BACKEND_ARCHITECTURE_SPEC.md
-│   │   ├── 04_API_CONTRACTS_SPEC.md
-│   │   ├── 05_NETWORK_AND_REALTIME_SPEC.md
-│   │   ├── 06_FRONTEND_SPEC.md
-│   │   ├── 07_LEAF_NODE_AUDIT.md
-│   │   └── README.md
-│   ├── src/
-│   │   ├── components/
-│   │   │   └── HomepageFeatures/
-│   │   │       ├── index.tsx
-│   │   │       └── styles.module.css
-│   │   ├── css/
-│   │   │   └── custom.css
-│   │   └── pages/
-│   │       ├── index.module.css
-│   │       ├── index.tsx
-│   │       └── markdown-page.mdx
-│   ├── sre_workforce_output/
-│   │   ├── ProjectDiscoveryReport.md
-│   │   ├── QualityReport.json
-│   │   ├── RequirementsCatalogue.json
-│   │   ├── SRS.md
-│   │   ├── StakeholderRegister.json
-│   │   ├── TraceabilityMatrix.md
-│   │   └── UseCaseLibrary.json
-│   ├── SRS/
-│   │   ├── stubs/
-│   │   │   ├── calendar_service.md
-│   │   │   ├── notification_service.md
-│   │   │   └── payment_processor.md
-│   │   ├── 1_Introduction.md
-│   │   ├── 2_Overall_Description.md
-│   │   ├── 3_Interface_Specification.md
-│   │   ├── PROOF_OF_WORK.md
-│   │   └── README.md
-│   ├── static/
-│   │   ├── img/
-│   │   │   ├── docusaurus.png
-│   │   │   ├── docusaurus-social-card.jpg
-│   │   │   ├── favicon.ico
-│   │   │   ├── logo.svg
-│   │   │   ├── undraw_docusaurus_mountain.svg
-│   │   │   ├── undraw_docusaurus_react.svg
-│   │   │   └── undraw_docusaurus_tree.svg
-│   │   └── .nojekyll
-│   ├── .gitignore
-│   ├── docusaurus.config.ts
-│   ├── package.json
-│   ├── package-lock.json
-│   ├── PWA_ARCHITECTURE.md
-│   ├── README.md
-│   ├── sidebars.ts
-│   └── tsconfig.json
-├── prisma/
-│   ├── schema.prisma
-│   ├── seed.ts
-│   └── seed-referee.ts
-├── public/
-│   ├── 3d-state-machine/
-│   │   ├── app.js
-│   │   ├── blueprint.json
-│   │   ├── index.html
-│   │   ├── permissions.json
-│   │   └── styles.css
-│   ├── icons/
-│   │   └── icon.svg
-│   ├── uploads/
-│   ├── file.svg
-│   ├── globe.svg
-│   ├── next.svg
-│   ├── offline.html
-│   ├── sw.js
-│   ├── vercel.svg
-│   └── window.svg
-├── scripts/
-│   ├── audit_tenant_isolation.js
-│   ├── backfill-slugs.ts
-│   ├── check_case_sensitivity.js
-│   ├── eslint-plugin-tennis.mjs
-│   ├── list-tournaments.ts
-│   ├── seed-broadcaster.ts
-│   ├── seed-extra-roles.ts
-│   ├── seed-manager.ts
-│   ├── simulate-knockout-only.ts
-│   ├── simulate-live-actors.ts
-│   ├── simulate-multi-category.ts
-│   ├── simulate-tournament.ts
-│   └── test-api.ts
-├── src/
-│   ├── app/
-│   │   ├── (marketing)/
-│   │   │   ├── (public)/
-│   │   │   │   ├── checkout/
-│   │   │   │   │   └── page.tsx
-│   │   │   │   ├── features/
-│   │   │   │   │   └── page.tsx
-│   │   │   │   ├── host-onboarding/
-│   │   │   │   │   └── page.tsx
-│   │   │   │   ├── leaderboards/
-│   │   │   │   │   └── page.tsx
-│   │   │   │   ├── live/
-│   │   │   │   │   └── [id]/
-│   │   │   │   │       └── page.tsx
-│   │   │   │   ├── login/
-│   │   │   │   │   ├── login.module.css
-│   │   │   │   │   └── page.tsx
-│   │   │   │   ├── pricing/
-│   │   │   │   │   └── page.tsx
-│   │   │   │   ├── privacy/
-│   │   │   │   │   └── page.tsx
-│   │   │   │   ├── register/
-│   │   │   │   │   └── page.tsx
-│   │   │   │   ├── terms/
-│   │   │   │   │   └── page.tsx
-│   │   │   │   ├── tournaments/
-│   │   │   │   │   ├── [id]/
-│   │   │   │   │   │   ├── apply/
-│   │   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   │   ├── profile/
-│   │   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   │   ├── register/
-│   │   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   │   └── staff/
-│   │   │   │   │   │       └── apply/
-│   │   │   │   │   │           └── page.tsx
-│   │   │   │   │   └── page.tsx
-│   │   │   │   ├── page.backup.tsx
-│   │   │   │   └── page.module.css
-│   │   │   ├── about/
-│   │   │   │   └── page.tsx
-│   │   │   ├── contact/
-│   │   │   │   └── page.tsx
-│   │   │   ├── gateway.module.css
-│   │   │   ├── landing.module.css
-│   │   │   └── page.tsx
-│   │   ├── api/
-│   │   │   ├── agents/
-│   │   │   │   ├── resolution/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── scheduler/
-│   │   │   │   │   └── route.ts
-│   │   │   │   └── support/
-│   │   │   │       └── route.ts
-│   │   │   ├── ai/
-│   │   │   │   ├── agent/
-│   │   │   │   │   ├── query/
-│   │   │   │   │   │   └── route.ts
-│   │   │   │   │   └── reschedule/
-│   │   │   │   │       └── route.ts
-│   │   │   │   ├── hype-reel/
-│   │   │   │   │   └── route.ts
-│   │   │   │   └── storytelling/
-│   │   │   │       └── route.ts
-│   │   │   ├── archive/
-│   │   │   │   ├── match/
-│   │   │   │   │   └── score/
-│   │   │   │   │       └── route.ts
-│   │   │   │   └── route.ts
-│   │   │   ├── audit/
-│   │   │   │   └── route.ts
-│   │   │   ├── auth/
-│   │   │   │   ├── guest-register/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── login/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── onboard-host/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── register/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── signout/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── sso/
-│   │   │   │   │   └── club/
-│   │   │   │   │       └── route.ts
-│   │   │   │   └── token-swap/
-│   │   │   │       └── route.ts
-│   │   │   ├── broadcast/
-│   │   │   │   ├── [matchId]/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── latest/
-│   │   │   │   │   └── route.ts
-│   │   │   │   └── sse/
-│   │   │   │       └── route.ts
-│   │   │   ├── checkout/
-│   │   │   │   ├── mpesa/
-│   │   │   │   │   └── callback/
-│   │   │   │   │       └── route.ts
-│   │   │   │   ├── process/
-│   │   │   │   │   └── route.ts
-│   │   │   │   └── session/
-│   │   │   │       └── route.ts
-│   │   │   ├── compliance/
-│   │   │   │   ├── archive-and-prune/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── isolation-scan/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── ledger-verify/
-│   │   │   │   │   └── route.ts
-│   │   │   │   └── tax-export/
-│   │   │   │       └── route.ts
-│   │   │   ├── contact/
-│   │   │   │   ├── __tests__/
-│   │   │   │   │   └── route.test.ts
-│   │   │   │   └── route.ts
-│   │   │   ├── crm/
-│   │   │   │   └── webhook/
-│   │   │   │       └── route.ts
-│   │   │   ├── cron/
-│   │   │   │   └── flush-scores/
-│   │   │   │       └── route.ts
-│   │   │   ├── delegate/
-│   │   │   │   └── override/
-│   │   │   │       └── route.ts
-│   │   │   ├── director/
-│   │   │   │   ├── archive/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── audit/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── broadcast/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── broadcast-alert/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── broadcast-override/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── disputes/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── disqualify/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── health/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── killswitch/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── ledger/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── override-score/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── payouts/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── reseed-bracket/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── settings/
-│   │   │   │   │   └── route.ts
-│   │   │   │   └── staff/
-│   │   │   │       └── route.ts
-│   │   │   ├── disputes/
-│   │   │   │   └── route.ts
-│   │   │   ├── finance/
-│   │   │   │   └── route.ts
-│   │   │   ├── incidents/
-│   │   │   │   └── route.ts
-│   │   │   ├── inventory/
-│   │   │   │   └── route.ts
-│   │   │   ├── iot/
-│   │   │   │   └── scoreboard/
-│   │   │   │       └── route.ts
-│   │   │   ├── leads/
-│   │   │   │   ├── webhook/
-│   │   │   │   │   └── route.ts
-│   │   │   │   └── route.ts
-│   │   │   ├── lfg/
-│   │   │   │   └── route.ts
-│   │   │   ├── match/
-│   │   │   │   ├── score/
-│   │   │   │   │   └── route.ts
-│   │   │   │   └── undo/
-│   │   │   │       └── route.ts
-│   │   │   ├── matches/
-│   │   │   │   └── [matchId]/
-│   │   │   │       ├── audit/
-│   │   │   │       │   └── route.ts
-│   │   │   │       ├── delegate/
-│   │   │   │       │   └── route.ts
-│   │   │   │       ├── finalize/
-│   │   │   │       │   └── route.ts
-│   │   │   │       ├── score/
-│   │   │   │       │   └── route.ts
-│   │   │   │       └── stream/
-│   │   │   │           └── route.ts
-│   │   │   ├── monitor/
-│   │   │   │   ├── intervene/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── ping/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── stream/
-│   │   │   │   │   └── route.ts
-│   │   │   │   └── telemetry/
-│   │   │   │       └── route.ts
-│   │   │   ├── notifications/
-│   │   │   │   ├── push/
-│   │   │   │   │   └── route.ts
-│   │   │   │   └── route.ts
-│   │   │   ├── onboarding/
-│   │   │   │   ├── initialize-factory/
-│   │   │   │   │   └── route.ts
-│   │   │   │   └── stripe-link/
-│   │   │   │       └── route.ts
-│   │   │   ├── operations/
-│   │   │   │   ├── clean-sessions/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── diagnostics/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── shift-handover/
-│   │   │   │   │   └── route.ts
-│   │   │   │   └── stream/
-│   │   │   │       └── route.ts
-│   │   │   ├── osi/
-│   │   │   │   └── message/
-│   │   │   │       └── route.ts
-│   │   │   ├── payments/
-│   │   │   │   ├── mpesa/
-│   │   │   │   │   ├── callback/
-│   │   │   │   │   │   ├── __tests__/
-│   │   │   │   │   │   │   └── route.test.ts
-│   │   │   │   │   │   └── route.ts
-│   │   │   │   │   ├── status/
-│   │   │   │   │   │   └── route.ts
-│   │   │   │   │   ├── stkpush/
-│   │   │   │   │   │   ├── __tests__/
-│   │   │   │   │   │   │   └── route.test.ts
-│   │   │   │   │   │   └── route.ts
-│   │   │   │   │   └── route.ts
-│   │   │   │   └── stripe/
-│   │   │   │       └── route.ts
-│   │   │   ├── player/
-│   │   │   │   ├── dashboard/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── history/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── tournaments/
-│   │   │   │   │   └── [id]/
-│   │   │   │   │       ├── categories/
-│   │   │   │   │       │   └── route.ts
-│   │   │   │   │       ├── checkin/
-│   │   │   │   │       │   └── route.ts
-│   │   │   │   │       └── route.ts
-│   │   │   │   └── umpire/
-│   │   │   │       └── claim/
-│   │   │   │           └── route.ts
-│   │   │   ├── players/
-│   │   │   │   └── route.ts
-│   │   │   ├── pools/
-│   │   │   │   └── [poolId]/
-│   │   │   │       └── stream/
-│   │   │   │           └── route.ts
-│   │   │   ├── predictions/
-│   │   │   │   └── route.ts
-│   │   │   ├── public/
-│   │   │   │   ├── checkout/
-│   │   │   │   │   └── finalize/
-│   │   │   │   │       └── route.ts
-│   │   │   │   ├── leaderboards/
-│   │   │   │   │   └── route.ts
-│   │   │   │   └── tournaments/
-│   │   │   │       └── [id]/
-│   │   │   │           ├── staff/
-│   │   │   │           │   └── route.ts
-│   │   │   │           └── route.ts
-│   │   │   ├── referee/
-│   │   │   │   ├── hub/
-│   │   │   │   │   └── route.ts
-│   │   │   │   └── matches/
-│   │   │   │       └── [id]/
-│   │   │   │           └── umpire-pin/
-│   │   │   │               └── route.ts
-│   │   │   ├── revenue/
-│   │   │   │   └── distribute/
-│   │   │   │       └── route.ts
-│   │   │   ├── reviews/
-│   │   │   │   └── route.ts
-│   │   │   ├── sandbox/
-│   │   │   │   ├── compliance/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── delegate/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── hardcode/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── operations/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── play6ump/
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── score/
-│   │   │   │   │   └── route.ts
-│   │   │   │   └── treasury/
-│   │   │   │       └── route.ts
-│   │   │   ├── schedule/
-│   │   │   │   └── route.ts
-│   │   │   ├── social/
-│   │   │   │   └── publish/
-│   │   │   │       └── route.ts
-│   │   │   ├── sync/
-│   │   │   │   └── offline/
-│   │   │   │       └── route.ts
-│   │   │   ├── system/
-│   │   │   │   └── status/
-│   │   │   │       └── route.ts
-│   │   │   ├── tenant/
-│   │   │   │   └── [clubId]/
-│   │   │   │       └── route.ts
-│   │   │   ├── ticker/
-│   │   │   │   └── sse/
-│   │   │   │       └── route.ts
-│   │   │   ├── tournaments/
-│   │   │   │   ├── [id]/
-│   │   │   │   │   ├── bracket/
-│   │   │   │   │   │   ├── draft/
-│   │   │   │   │   │   │   └── route.ts
-│   │   │   │   │   │   └── route.ts
-│   │   │   │   │   ├── broadcast/
-│   │   │   │   │   │   └── route.ts
-│   │   │   │   │   ├── calculate-standings/
-│   │   │   │   │   │   └── route.ts
-│   │   │   │   │   ├── checkout/
-│   │   │   │   │   │   └── route.ts
-│   │   │   │   │   ├── courts/
-│   │   │   │   │   │   └── [courtId]/
-│   │   │   │   │   │       └── staff/
-│   │   │   │   │   │           └── route.ts
-│   │   │   │   │   ├── dispatch/
-│   │   │   │   │   │   └── route.ts
-│   │   │   │   │   ├── generate-bracket/
-│   │   │   │   │   │   └── route.ts
-│   │   │   │   │   ├── import/
-│   │   │   │   │   │   └── route.ts
-│   │   │   │   │   ├── launch/
-│   │   │   │   │   │   └── route.ts
-│   │   │   │   │   ├── matches/
-│   │   │   │   │   │   ├── [matchId]/
-│   │   │   │   │   │   │   ├── auto-dispatch/
-│   │   │   │   │   │   │   │   └── route.ts
-│   │   │   │   │   │   │   ├── call-referee/
-│   │   │   │   │   │   │   │   └── route.ts
-│   │   │   │   │   │   │   ├── forfeit/
-│   │   │   │   │   │   │   │   └── route.ts
-│   │   │   │   │   │   │   ├── incident/
-│   │   │   │   │   │   │   │   └── route.ts
-│   │   │   │   │   │   │   ├── intervention/
-│   │   │   │   │   │   │   │   └── route.ts
-│   │   │   │   │   │   │   ├── override/
-│   │   │   │   │   │   │   │   └── route.ts
-│   │   │   │   │   │   │   └── score/
-│   │   │   │   │   │   │       └── route.ts
-│   │   │   │   │   │   ├── assign/
-│   │   │   │   │   │   │   └── route.ts
-│   │   │   │   │   │   └── generate/
-│   │   │   │   │   │       └── route.ts
-│   │   │   │   │   ├── pools/
-│   │   │   │   │   │   ├── [poolId]/
-│   │   │   │   │   │   │   └── route.ts
-│   │   │   │   │   │   ├── add/
-│   │   │   │   │   │   │   └── route.ts
-│   │   │   │   │   │   ├── approve/
-│   │   │   │   │   │   │   └── route.ts
-│   │   │   │   │   │   ├── commit/
-│   │   │   │   │   │   │   └── route.ts
-│   │   │   │   │   │   ├── dispatch-emails/
-│   │   │   │   │   │   │   └── route.ts
-│   │   │   │   │   │   ├── generate-matches/
-│   │   │   │   │   │   │   └── route.ts
-│   │   │   │   │   │   ├── move/
-│   │   │   │   │   │   │   └── route.ts
-│   │   │   │   │   │   ├── publish/
-│   │   │   │   │   │   │   └── route.ts
-│   │   │   │   │   │   ├── reject/
-│   │   │   │   │   │   │   └── route.ts
-│   │   │   │   │   │   ├── reorder/
-│   │   │   │   │   │   │   └── route.ts
-│   │   │   │   │   │   ├── revert/
-│   │   │   │   │   │   │   └── route.ts
-│   │   │   │   │   │   ├── submit/
-│   │   │   │   │   │   │   └── route.ts
-│   │   │   │   │   │   └── route.ts
-│   │   │   │   │   ├── register/
-│   │   │   │   │   │   └── route.ts
-│   │   │   │   │   ├── registration-stream/
-│   │   │   │   │   │   └── route.ts
-│   │   │   │   │   ├── staff/
-│   │   │   │   │   │   └── route.ts
-│   │   │   │   │   ├── teams/
-│   │   │   │   │   │   └── [teamId]/
-│   │   │   │   │   │       ├── status/
-│   │   │   │   │   │       │   └── route.ts
-│   │   │   │   │   │       ├── withdraw/
-│   │   │   │   │   │       │   └── route.ts
-│   │   │   │   │   │       └── route.ts
-│   │   │   │   │   ├── telemetry/
-│   │   │   │   │   │   └── route.ts
-│   │   │   │   │   ├── template/
-│   │   │   │   │   │   └── route.ts
-│   │   │   │   │   └── route.ts
-│   │   │   │   ├── __tests__/
-│   │   │   │   │   └── route.test.ts
-│   │   │   │   ├── active/
-│   │   │   │   │   └── route.ts
-│   │   │   │   └── route.ts
-│   │   │   ├── upload/
-│   │   │   │   ├── __tests__/
-│   │   │   │   │   └── route.test.ts
-│   │   │   │   └── route.ts
-│   │   │   ├── upsell/
-│   │   │   │   └── route.ts
-│   │   │   ├── user/
-│   │   │   │   └── delete/
-│   │   │   │       └── route.ts
-│   │   │   ├── validation/
-│   │   │   │   └── execute/
-│   │   │   │       └── route.ts
-│   │   │   ├── video/
-│   │   │   │   └── sync/
-│   │   │   │       └── route.ts
-│   │   │   ├── vip/
-│   │   │   │   └── route.ts
-│   │   │   ├── watch/
-│   │   │   │   ├── match/
-│   │   │   │   │   └── [matchId]/
-│   │   │   │   │       └── route.ts
-│   │   │   │   └── score/
-│   │   │   │       └── route.ts
-│   │   │   └── webhooks/
-│   │   │       └── stripe/
-│   │   │           └── route.ts
-│   │   ├── app/
-│   │   │   ├── dashboards/
-│   │   │   │   ├── broadcast/
-│   │   │   │   │   ├── broadcast.module.css
-│   │   │   │   │   └── page.tsx
-│   │   │   │   ├── broadcaster/
-│   │   │   │   │   ├── output/
-│   │   │   │   │   │   ├── v2/
-│   │   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   ├── page.tsx
-│   │   │   │   │   └── useBroadcasterState.ts
-│   │   │   │   ├── delegate/
-│   │   │   │   │   ├── [tournamentId]/
-│   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   ├── audit/
-│   │   │   │   │   │   ├── page.module.css
-│   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   ├── compliance/
-│   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   ├── crisis/
-│   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   ├── financials/
-│   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   ├── ledger/
-│   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   ├── operations/
-│   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   ├── settings/
-│   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   ├── layout.tsx
-│   │   │   │   │   ├── page.module.css
-│   │   │   │   │   └── page.tsx
-│   │   │   │   ├── host/
-│   │   │   │   │   ├── lifecycle/
-│   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   ├── profile/
-│   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   ├── admin.module.css
-│   │   │   │   │   └── page.tsx
-│   │   │   │   ├── manager/
-│   │   │   │   │   └── page.tsx
-│   │   │   │   ├── marshal/
-│   │   │   │   │   └── [tournamentId]/
-│   │   │   │   │       ├── MarshalClient.tsx
-│   │   │   │   │       └── page.tsx
-│   │   │   │   ├── marshall/
-│   │   │   │   │   └── page.tsx
-│   │   │   │   ├── network/
-│   │   │   │   │   └── page.tsx
-│   │   │   │   ├── player/
-│   │   │   │   │   ├── profile/
-│   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   ├── tournaments/
-│   │   │   │   │   │   ├── [id]/
-│   │   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   │   └── history/
-│   │   │   │   │   │       └── page.tsx
-│   │   │   │   │   ├── umpire/
-│   │   │   │   │   │   ├── [tournamentId]/
-│   │   │   │   │   │   │   └── [matchId]/
-│   │   │   │   │   │   │       ├── page.tsx
-│   │   │   │   │   │   │       └── umpire.module.css
-│   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   ├── page.tsx
-│   │   │   │   │   └── team.module.css
-│   │   │   │   ├── referee/
-│   │   │   │   │   ├── matches/
-│   │   │   │   │   │   └── [tournamentId]/
-│   │   │   │   │   │       └── [matchId]/
-│   │   │   │   │   │           └── page.tsx
-│   │   │   │   │   ├── tournaments/
-│   │   │   │   │   │   └── [tournamentId]/
-│   │   │   │   │   │       ├── page.tsx
-│   │   │   │   │   │       ├── RefereeDispatcherView.tsx
-│   │   │   │   │   │       └── RefereePoolsView.tsx
-│   │   │   │   │   ├── page.tsx
-│   │   │   │   │   └── referee.module.css
-│   │   │   │   ├── tournaments/
-│   │   │   │   │   ├── [id]/
-│   │   │   │   │   │   ├── bracket/
-│   │   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   │   ├── dispatcher/
-│   │   │   │   │   │   │   ├── dispatcher-components.tsx
-│   │   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   │   ├── financials/
-│   │   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   │   ├── matches/
-│   │   │   │   │   │   │   └── [matchId]/
-│   │   │   │   │   │   │       ├── override/
-│   │   │   │   │   │   │       │   └── page.tsx
-│   │   │   │   │   │   │       └── score/
-│   │   │   │   │   │   │           └── page.tsx
-│   │   │   │   │   │   ├── operations/
-│   │   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   │   ├── pools/
-│   │   │   │   │   │   │   ├── dnd-components.tsx
-│   │   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   │   ├── settings/
-│   │   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   │   ├── staff/
-│   │   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   │   ├── DuringTournamentView.tsx
-│   │   │   │   │   │   ├── page.tsx
-│   │   │   │   │   │   ├── PostTournamentView.tsx
-│   │   │   │   │   │   ├── preTournament.module.css
-│   │   │   │   │   │   └── PreTournamentView.tsx
-│   │   │   │   │   ├── create/
-│   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   └── marshall/
-│   │   │   │   │       ├── marshall.module.css
-│   │   │   │   │       └── page.tsx
-│   │   │   │   ├── validation/
-│   │   │   │   │   ├── page.tsx
-│   │   │   │   │   └── validation.module.css
-│   │   │   │   ├── layout.module.css
-│   │   │   │   └── layout.tsx
-│   │   │   ├── guides/
-│   │   │   │   └── csv-import/
-│   │   │   │       └── page.tsx
-│   │   │   ├── monitor/
-│   │   │   │   └── page.tsx
-│   │   │   ├── onboarding/
-│   │   │   │   └── page.tsx
-│   │   │   ├── roles/
-│   │   │   │   └── page.tsx
-│   │   │   ├── sandbox/
-│   │   │   │   ├── automaton/
-│   │   │   │   │   └── page.tsx
-│   │   │   │   ├── broadcaster/
-│   │   │   │   │   ├── output/
-│   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   ├── page.tsx
-│   │   │   │   │   └── useBroadcasterState.ts
-│   │   │   │   ├── compliance/
-│   │   │   │   │   └── page.tsx
-│   │   │   │   ├── delegate/
-│   │   │   │   │   ├── tournament/
-│   │   │   │   │   │   └── [id]/
-│   │   │   │   │   │       └── page.tsx
-│   │   │   │   │   ├── page.tsx
-│   │   │   │   │   └── useDelegateState.ts
-│   │   │   │   ├── director/
-│   │   │   │   │   └── page.tsx
-│   │   │   │   ├── draws/
-│   │   │   │   │   ├── page.tsx
-│   │   │   │   │   └── useDrawState.ts
-│   │   │   │   ├── host/
-│   │   │   │   │   ├── tournament/
-│   │   │   │   │   │   └── [id]/
-│   │   │   │   │   │       ├── dispatcher/
-│   │   │   │   │   │       │   └── page.tsx
-│   │   │   │   │   │       ├── invite/
-│   │   │   │   │   │       │   └── page.tsx
-│   │   │   │   │   │       ├── pools/
-│   │   │   │   │   │       │   └── page.tsx
-│   │   │   │   │   │       ├── DuringTournamentView.tsx
-│   │   │   │   │   │       ├── page.tsx
-│   │   │   │   │   │       ├── PostTournamentView.tsx
-│   │   │   │   │   │       └── PreTournamentView.tsx
-│   │   │   │   │   ├── page.tsx
-│   │   │   │   │   └── useSandboxState.ts
-│   │   │   │   ├── marshall/
-│   │   │   │   │   ├── tournament/
-│   │   │   │   │   │   └── [id]/
-│   │   │   │   │   │       └── page.tsx
-│   │   │   │   │   ├── page.tsx
-│   │   │   │   │   └── useMarshallState.ts
-│   │   │   │   ├── monitor/
-│   │   │   │   │   ├── court/
-│   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   └── dashboard/
-│   │   │   │   │       └── page.tsx
-│   │   │   │   ├── network/
-│   │   │   │   │   ├── page.tsx
-│   │   │   │   │   └── useNetworkState.ts
-│   │   │   │   ├── operations/
-│   │   │   │   │   └── page.tsx
-│   │   │   │   ├── play6ump/
-│   │   │   │   │   ├── player/
-│   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   └── referee/
-│   │   │   │   │       └── page.tsx
-│   │   │   │   ├── registration/
-│   │   │   │   │   ├── mock-checkout/
-│   │   │   │   │   │   └── route.ts
-│   │   │   │   │   └── page.tsx
-│   │   │   │   ├── team/
-│   │   │   │   │   ├── tournaments/
-│   │   │   │   │   │   └── [id]/
-│   │   │   │   │   │       └── page.tsx
-│   │   │   │   │   └── page.tsx
-│   │   │   │   ├── tournament/
-│   │   │   │   │   ├── page.tsx
-│   │   │   │   │   └── useTournamentState.ts
-│   │   │   │   ├── layout.tsx
-│   │   │   │   └── page.tsx
-│   │   │   ├── team/
-│   │   │   │   └── profile/
-│   │   │   │       ├── page.tsx
-│   │   │   │       └── profile.module.css
-│   │   │   ├── error.tsx
-│   │   │   └── page.tsx
-│   │   ├── watch/
-│   │   │   ├── score/
-│   │   │   │   └── [matchId]/
-│   │   │   │       └── page.tsx
-│   │   │   ├── status/
-│   │   │   │   └── page.tsx
-│   │   │   ├── layout.tsx
-│   │   │   └── page.tsx
-│   │   ├── favicon.ico
-│   │   ├── global-error.tsx
-│   │   ├── globals.css
-│   │   ├── layout.tsx
-│   │   └── manifest.ts
-│   ├── components/
-│   │   ├── ai/
-│   │   │   └── AgentChat.tsx
-│   │   ├── broadcast/
-│   │   │   ├── broadcaster.module.css
-│   │   │   ├── BroadcasterOverlay.tsx
-│   │   │   └── BroadcastHoldGraphic.tsx
-│   │   ├── delegate/
-│   │   │   └── MatchOverrideTool.tsx
-│   │   ├── director/
-│   │   │   ├── BracketReseeder.tsx
-│   │   │   ├── BroadcastQualityAlert.tsx
-│   │   │   ├── CommandTile.module.css
-│   │   │   ├── CommandTile.tsx
-│   │   │   ├── DirectorHeader.tsx
-│   │   │   ├── DirectorSidebar.tsx
-│   │   │   ├── DisputeQueue.tsx
-│   │   │   ├── DisqualificationPanel.tsx
-│   │   │   ├── EmergencyBroadcast.tsx
-│   │   │   ├── FinancialLedger.tsx
-│   │   │   ├── KillSwitch.module.css
-│   │   │   ├── KillSwitch.tsx
-│   │   │   ├── MassRefundTrigger.tsx
-│   │   │   ├── OverrideConfirmationModal.module.css
-│   │   │   ├── OverrideConfirmationModal.tsx
-│   │   │   ├── SponsorVisibilityTracker.tsx
-│   │   │   ├── StaffRapidSwap.tsx
-│   │   │   ├── SystemHealthDashboard.tsx
-│   │   │   └── TournamentArchive.tsx
-│   │   ├── host/
-│   │   │   └── CrisisMap.tsx
-│   │   ├── lifecycle/
-│   │   │   └── LifecycleVisualizer.tsx
-│   │   ├── manager/
-│   │   │   └── ManagerDashboardClient.tsx
-│   │   ├── marketing/
-│   │   │   ├── AnimatedSections.tsx
-│   │   │   ├── MarketingFooter.tsx
-│   │   │   └── MarketingNavbar.tsx
-│   │   ├── player/
-│   │   │   ├── hub/
-│   │   │   │   ├── DiscoverTournamentsSection.tsx
-│   │   │   │   ├── GamificationCard.tsx
-│   │   │   │   ├── MyTournamentsSection.tsx
-│   │   │   │   ├── PlayerHubHeader.tsx
-│   │   │   │   ├── QuickJoinModal.tsx
-│   │   │   │   └── UmpireClaimCard.tsx
-│   │   │   └── tournament/
-│   │   │       ├── MatchDetailModal.tsx
-│   │   │       ├── MatchHubTimeline.tsx
-│   │   │       ├── PlayerLiveTournamentView.tsx
-│   │   │       ├── PlayerPerformanceSidebar.tsx
-│   │   │       ├── PlayerPreTournamentView.tsx
-│   │   │       └── sandboxMocks.ts
-│   │   ├── referee/
-│   │   │   └── arena/
-│   │   │       ├── LiveScoringArena.tsx
-│   │   │       ├── MatchStateViews.tsx
-│   │   │       ├── NetworkStatusPill.tsx
-│   │   │       └── RefereeControlPanelModal.tsx
-│   │   ├── tennis/
-│   │   │   ├── factory/
-│   │   │   │   ├── CustomCategoryModal.tsx
-│   │   │   │   ├── FactorySteps.tsx
-│   │   │   │   └── FactorySuccessView.tsx
-│   │   │   ├── DrawViewer.tsx
-│   │   │   ├── PlayerPassport.module.css
-│   │   │   ├── PlayerPassport.tsx
-│   │   │   ├── TournamentFactory.module.css
-│   │   │   └── TournamentFactory.tsx
-│   │   ├── tournaments/
-│   │   │   ├── pools/
-│   │   │   │   ├── PoolsEmptyState.tsx
-│   │   │   │   ├── PoolsFilterBar.tsx
-│   │   │   │   ├── PoolsKnockoutDraftSection.tsx
-│   │   │   │   └── PoolsWorkspaceHeader.tsx
-│   │   │   ├── pre-tournament/
-│   │   │   │   ├── LaunchStageCard.tsx
-│   │   │   │   ├── PoolsAndScheduleStages.tsx
-│   │   │   │   ├── RegistrationStageCard.tsx
-│   │   │   │   ├── RosterBucket.tsx
-│   │   │   │   ├── RosterBulkImport.tsx
-│   │   │   │   └── types.ts
-│   │   │   └── settings/
-│   │   │       ├── BasicInfoSection.tsx
-│   │   │       ├── BrandingSection.tsx
-│   │   │       ├── FormatScoringSection.tsx
-│   │   │       ├── RegistrationCategoriesSection.tsx
-│   │   │       └── SettingsPrimitives.tsx
-│   │   ├── ui/
-│   │   │   ├── Badge.module.css
-│   │   │   ├── Badge.tsx
-│   │   │   ├── Button.module.css
-│   │   │   ├── Button.tsx
-│   │   │   ├── Card.module.css
-│   │   │   ├── Card.tsx
-│   │   │   ├── DeleteAccountModal.tsx
-│   │   │   ├── DynamicButton.module.css
-│   │   │   ├── DynamicButton.tsx
-│   │   │   ├── ForbiddenAlert.tsx
-│   │   │   ├── GlassCard.module.css
-│   │   │   ├── GlassCard.tsx
-│   │   │   ├── GlobalSuspensionOverlay.tsx
-│   │   │   ├── LogoutButton.tsx
-│   │   │   ├── Sidebar.tsx
-│   │   │   ├── StatusBadge.module.css
-│   │   │   └── StatusBadge.tsx
-│   │   ├── watch/
-│   │   │   ├── WatchFrame.tsx
-│   │   │   └── WatchScoringPad.tsx
-│   │   └── PwaRegistry.tsx
-│   ├── hooks/
-│   │   ├── useLiveMatch.ts
-│   │   └── useOfflineQueue.ts
-│   ├── lib/
-│   │   ├── auth/
-│   │   │   ├── __tests__/
-│   │   │   │   ├── rbac.test.ts
-│   │   │   │   └── require-auth.test.ts
-│   │   │   ├── password.ts
-│   │   │   ├── rbac.ts
-│   │   │   └── require-auth.ts
-│   │   ├── cache/
-│   │   │   └── tournament.ts
-│   │   ├── context/
-│   │   │   └── TournamentContext.tsx
-│   │   ├── engine/
-│   │   │   ├── __tests__/
-│   │   │   │   ├── algorithms.integration.test.ts
-│   │   │   │   ├── fabric.test.ts
-│   │   │   │   ├── lfg_drafter.test.ts
-│   │   │   │   ├── loop1_telemetry.test.ts
-│   │   │   │   ├── loop2_treasury.test.ts
-│   │   │   │   ├── loop3_archival.test.ts
-│   │   │   │   ├── outlier_detection.test.ts
-│   │   │   │   ├── scoring.property.test.ts
-│   │   │   │   └── scoring.test.ts
-│   │   │   ├── analytics.ts
-│   │   │   ├── bracket.ts
-│   │   │   ├── cinematic_ai.ts
-│   │   │   ├── dispute_resolution.ts
-│   │   │   ├── fabric.ts
-│   │   │   ├── finance.ts
-│   │   │   ├── legacy.ts
-│   │   │   ├── lfg_drafter.ts
-│   │   │   ├── match-buffer.ts
-│   │   │   ├── outlier_detection.ts
-│   │   │   ├── pool.ts
-│   │   │   ├── progression.ts
-│   │   │   ├── registration.ts
-│   │   │   ├── scheduler.ts
-│   │   │   ├── scoring.ts
-│   │   │   ├── social_syndication.ts
-│   │   │   └── staff_scheduler.ts
-│   │   ├── external/
-│   │   │   ├── fcm.ts
-│   │   │   └── twilio.ts
-│   │   ├── i18n/
-│   │   │   └── dict.json
-│   │   ├── mail/
-│   │   │   └── dispatch.ts
-│   │   ├── monitor/
-│   │   │   ├── ClientHeartbeatMock.ts
-│   │   │   ├── EmergencyInterventionService.ts
-│   │   │   └── SystemHealthService.ts
-│   │   ├── osi/
-│   │   │   ├── ApplicationModule.ts
-│   │   │   ├── ServerApplicationModule.ts
-│   │   │   ├── ServerSessionModule.ts
-│   │   │   ├── SessionModule.ts
-│   │   │   ├── TransportModule.ts
-│   │   │   └── types.ts
-│   │   ├── player/
-│   │   │   ├── __tests__/
-│   │   │   │   └── hubHelpers.test.ts
-│   │   │   └── hubHelpers.ts
-│   │   ├── prisma/
-│   │   │   ├── __tests__/
-│   │   │   │   ├── db-integration.test.ts
-│   │   │   │   └── tenantAwarePrisma.test.ts
-│   │   │   └── tenantAwarePrisma.ts
-│   │   ├── resilience/
-│   │   │   ├── EdgeClientModule.ts
-│   │   │   ├── OfflineSyncManager.ts
-│   │   │   ├── StateRehydrationModule.ts
-│   │   │   └── SyncReconciliationModule.ts
-│   │   ├── sandbox/
-│   │   │   ├── __tests__/
-│   │   │   │   └── gate.test.ts
-│   │   │   └── gate.ts
-│   │   ├── schemas/
-│   │   │   ├── __tests__/
-│   │   │   │   └── schemas.test.ts
-│   │   │   └── index.ts
-│   │   ├── services/
-│   │   │   ├── hostService.ts
-│   │   │   └── managerService.ts
-│   │   ├── storage/
-│   │   │   └── upload.ts
-│   │   ├── stubs/
-│   │   │   ├── calendar_service.stub.ts
-│   │   │   ├── index.ts
-│   │   │   ├── notification_service.stub.ts
-│   │   │   └── payment_processor.stub.ts
-│   │   ├── tournaments/
-│   │   │   ├── __tests__/
-│   │   │   │   ├── factoryValidation.test.ts
-│   │   │   │   ├── playerStats.test.ts
-│   │   │   │   ├── poolsWorkspace.test.ts
-│   │   │   │   ├── rosterImport.test.ts
-│   │   │   │   └── settingsForm.test.ts
-│   │   │   ├── exportPoolsPdf.ts
-│   │   │   ├── factoryValidation.ts
-│   │   │   ├── playerStats.ts
-│   │   │   ├── poolsWorkspace.ts
-│   │   │   ├── rosterImport.ts
-│   │   │   └── settingsForm.ts
-│   │   ├── auth.ts
-│   │   ├── email.ts
-│   │   ├── eventEmitter.ts
-│   │   ├── logger.ts
-│   │   ├── mpesa.ts
-│   │   ├── permissions.ts
-│   │   ├── prisma.ts
-│   │   ├── rate-limit.ts
-│   │   ├── redis.ts
-│   │   ├── slug.ts
-│   │   └── telemetry.ts
-│   ├── tests/
-│   │   └── loops/
-│   │       ├── loop1_telemetry.test.ts
-│   │       ├── loop2_treasury.test.ts
-│   │       └── loop3_archival.test.ts
-│   └── middleware.ts
-├── watch-app/
-│   ├── app/
-│   │   ├── src/
-│   │   │   └── main/
-│   │   │       ├── java/
-│   │   │       │   └── com/
-│   │   │       │       └── tennissuite/
-│   │   │       │           └── watch/
-│   │   │       │               └── MainActivity.kt
-│   │   │       └── AndroidManifest.xml
-│   │   └── build.gradle.kts
-│   ├── build.gradle.kts
-│   └── settings.gradle.kts
-├── .env.example
-├── .gitignore
-├── AGENTS.md
-├── CLAUDE.md
-├── docker-compose.yml
-├── eslint.config.mjs
-├── next.config.ts
-├── next-env.d.ts
-├── package.json
-├── package-lock.json
-├── PROJECT_TREE.md
-├── README.md
-├── sentry.client.config.ts
-├── sentry.server.config.ts
-├── tsconfig.json
-├── tsconfig.tsbuildinfo
-├── vercel.json
-└── vitest.config.ts
-```
+﻿.env.example
+.github/workflows/ci.yml
+.gitignore
+AGENTS.md
+CLAUDE.md
+PROJECT_TREE.md
+README.md
+docker-compose.yml
+docs/.gitignore
+docs/PWA_ARCHITECTURE.md
+docs/README.md
+docs/SRS/1_Introduction.md
+docs/SRS/2_Overall_Description.md
+docs/SRS/3_Interface_Specification.md
+docs/SRS/PROOF_OF_WORK.md
+docs/SRS/README.md
+docs/SRS/stubs/calendar_service.md
+docs/SRS/stubs/notification_service.md
+docs/SRS/stubs/payment_processor.md
+docs/archive/BACKLOG.md
+docs/archive/DOCS_AND_CLEANUP_SUMMARY.md
+docs/archive/implementation_plan.md
+docs/archive/infrastructure/documentation.md
+docs/archive/infrastructure/log.md
+docs/archive/infrastructure/task_list.md
+docs/archive/integration/README.md
+docs/archive/integration/host_onboarding_factory_notes.md
+docs/archive/integration/sorting_hat_pipeline_notes.md
+docs/archive/integration/stage_10_notes.md
+docs/archive/integration/stage_11_notes.md
+docs/archive/integration/stage_12_notes.md
+docs/archive/integration/stage_13_notes.md
+docs/archive/integration/stage_15_notes.md
+docs/archive/integration/stage_2_notes.md
+docs/archive/integration/stage_3_notes.md
+docs/archive/integration/stage_4_notes.md
+docs/archive/integration/stage_5_notes.md
+docs/archive/integration/stage_6_notes.md
+docs/archive/integration/stage_7_notes.md
+docs/archive/integration/stage_8_notes.md
+docs/archive/integration/stage_9_notes.md
+docs/archive/integration/subdomain_architecture.md
+docs/archive/integration/tasks.md
+docs/archive/smartwatch.md
+docs/archive/walkthroughs-2026-07-21/CSV_Import_Walkthrough.md
+docs/archive/walkthroughs-2026-07-21/Revenue_Auditing_Walkthrough.md
+docs/archive/walkthroughs-2026-07-21/Scalable_Batch_Ingestion_Walkthrough.md
+docs/archive/walkthroughs-2026-07-21/advanced_registration_lifecycle_and_pooling.md
+docs/archive/walkthroughs-2026-07-21/caching_and_write_buffering.md
+docs/archive/walkthroughs-2026-07-21/dynamic_pool_management_and_knockout_drafting.md
+docs/archive/walkthroughs-2026-07-21/match_dispatcher_calendar.md
+docs/archive/walkthroughs-2026-07-21/match_generation_iteration_loop.md
+docs/archive/walkthroughs-2026-07-21/sideways_scenarios.md
+docs/archive/walkthroughs-2026-07-21/tournament_factory_and_registration_fixes.md
+docs/archive/walkthroughs-2026-07-21/tournament_pre_management_flow_and_staffing.md
+docs/archive/walkthroughs/2026-08-05/frontend_integration_fixes.md
+docs/archive/walkthroughs/2026-08-05/walkthrough-settings-player-management.md
+docs/blog/2019-05-28-first-blog-post.mdx
+docs/blog/2019-05-29-long-blog-post.mdx
+docs/blog/2021-08-01-mdx-blog-post.mdx
+docs/blog/2021-08-26-welcome/docusaurus-plushie-banner.jpeg
+docs/blog/2021-08-26-welcome/index.mdx
+docs/blog/authors.yml
+docs/blog/tags.yml
+docs/docs/architecture/Exploring Workspace Contents.md
+docs/docs/architecture/system_map.html
+docs/docs/architecture/system_map.md
+docs/docs/architecture/system_map.png
+docs/docs/architecture/system_map_updated.html
+docs/docs/dashboard personas/persona blueprints/master agent iteration template
+docs/docs/dashboard personas/persona blueprints/workflow
+docs/docs/dashboard personas/persona_booklet.html
+docs/docs/dashboard personas/personas/phase1_admin_host_spec.md
+docs/docs/dashboard personas/personas/phase1_broadcaster_spec.md
+docs/docs/dashboard personas/personas/phase1_court_marshal_spec.md
+docs/docs/dashboard personas/personas/phase1_delegate_director_spec.md
+docs/docs/dashboard personas/personas/phase1_player_spec.md
+docs/docs/dashboard personas/personas/phase1_referee_spec.md
+docs/docs/dashboard personas/personas/phase1_system_monitor_spec.md
+docs/docs/intro.mdx
+docs/docs/operations/-playerdb
+docs/docs/operations/backlogs/business_ideas/index.html
+docs/docs/operations/backlogs/global_backlogs/universal_backlog.md
+docs/docs/operations/backlogs/production_sprints/SPRINT8/walkthrough_area1.md
+docs/docs/operations/backlogs/production_sprints/SPRINT8/walkthrough_area2.md
+docs/docs/operations/backlogs/production_sprints/SPRINT8/walkthrough_area3.md
+docs/docs/operations/backlogs/production_sprints/SPRINT8/walkthrough_area4.md
+docs/docs/operations/backlogs/production_sprints/SPRINT8/walkthrough_area5.md
+docs/docs/operations/backlogs/production_sprints/sprint_01_cleanup/backlogs.md
+docs/docs/operations/backlogs/production_sprints/sprint_01_cleanup/documentation.md
+docs/docs/operations/backlogs/production_sprints/sprint_01_cleanup/hostsprint
+docs/docs/operations/backlogs/production_sprints/sprint_01_cleanup/logs_list.md
+docs/docs/operations/backlogs/production_sprints/sprint_01_cleanup/tasklist.md
+docs/docs/operations/backlogs/production_sprints/sprint_02_cleanup/backlogs.md
+docs/docs/operations/backlogs/production_sprints/sprint_02_cleanup/documentation.md
+docs/docs/operations/backlogs/production_sprints/sprint_02_cleanup/logs_list.md
+docs/docs/operations/backlogs/production_sprints/sprint_02_cleanup/matchlogic
+docs/docs/operations/backlogs/production_sprints/sprint_02_cleanup/tasklist.md
+docs/docs/operations/backlogs/production_sprints/sprint_03_cleanup/backlogs.md
+docs/docs/operations/backlogs/production_sprints/sprint_03_cleanup/documentation.md
+docs/docs/operations/backlogs/production_sprints/sprint_03_cleanup/ip
+docs/docs/operations/backlogs/production_sprints/sprint_03_cleanup/logs_list.md
+docs/docs/operations/backlogs/production_sprints/sprint_03_cleanup/tasklist.md
+docs/docs/operations/backlogs/production_sprints/sprint_04_cleanup/backlogs.md
+docs/docs/operations/backlogs/production_sprints/sprint_04_cleanup/documentation.md
+docs/docs/operations/backlogs/production_sprints/sprint_04_cleanup/ip
+docs/docs/operations/backlogs/production_sprints/sprint_04_cleanup/logs_list.md
+docs/docs/operations/backlogs/production_sprints/sprint_05/backlogs.md
+docs/docs/operations/backlogs/production_sprints/sprint_05/documentation.md
+docs/docs/operations/backlogs/production_sprints/sprint_05/ip
+docs/docs/operations/backlogs/production_sprints/sprint_05/logs_list.md
+docs/docs/operations/backlogs/production_sprints/sprint_06/backlogs.md
+docs/docs/operations/backlogs/production_sprints/sprint_06/documentation.md
+docs/docs/operations/backlogs/production_sprints/sprint_06/inaugural_checklist.md
+docs/docs/operations/backlogs/production_sprints/sprint_06/inaugural_launch_checklist.md
+docs/docs/operations/backlogs/production_sprints/sprint_06/inaugural_pilot_checklist.md
+docs/docs/operations/backlogs/production_sprints/sprint_06/launch_checklist.md
+docs/docs/operations/backlogs/production_sprints/sprint_06/launch_plan.md
+docs/docs/operations/backlogs/production_sprints/sprint_06/launch_playbook.md
+docs/docs/operations/backlogs/production_sprints/sprint_06/launch_protocol.md
+docs/docs/operations/backlogs/production_sprints/sprint_06/launch_runbook.md
+docs/docs/operations/backlogs/production_sprints/sprint_06/launch_runway.md
+docs/docs/operations/backlogs/production_sprints/sprint_06/logs_list.md
+docs/docs/operations/backlogs/production_sprints/sprint_06/pre_flight_checklist.md
+docs/docs/operations/backlogs/production_sprints/sprint_06/tasklist.md
+docs/docs/operations/backlogs/to revisit
+docs/docs/operations/backlogs/validation_and_testing/documentation.md
+docs/docs/operations/backlogs/validation_and_testing/log.md
+docs/docs/operations/backlogs/validation_and_testing/task_list.md
+docs/docs/operations/loops/annual_archival_manifest.md
+docs/docs/operations/loops/daily_telemetry_pulse.md
+docs/docs/operations/loops/master_plan.md
+docs/docs/operations/loops/monthly_treasury_reconciliation.md
+docs/docs/operations/server_diagnostic_rounds.md
+docs/docs/operations/sprints/sprint_10/backlog.md
+docs/docs/operations/sprints/sprint_10/documentation.md
+docs/docs/operations/sprints/sprint_10/immutable_log.md
+docs/docs/operations/sprints/sprint_10/objectives.md
+docs/docs/operations/sprints/sprint_10/task_list.md
+docs/docs/operations/sprints/sprint_11/backlog.md
+docs/docs/operations/sprints/sprint_11/documentation.md
+docs/docs/operations/sprints/sprint_11/log.md
+docs/docs/operations/sprints/sprint_11/objectives
+docs/docs/operations/sprints/sprint_11/plan
+docs/docs/operations/sprints/sprint_11/tasklist.md
+docs/docs/operations/sprints/sprint_12/backlog.md
+docs/docs/operations/sprints/sprint_12/documentation.md
+docs/docs/operations/sprints/sprint_12/log.md
+docs/docs/operations/sprints/sprint_12/objectives
+docs/docs/operations/sprints/sprint_12/tasklist.md
+docs/docs/operations/sprints/sprint_12/walkthrough.md
+docs/docs/operations/sprints/sprint_13/backlog.md
+docs/docs/operations/sprints/sprint_13/documentation.md
+docs/docs/operations/sprints/sprint_13/log.md
+docs/docs/operations/sprints/sprint_13/objectives.md
+docs/docs/operations/sprints/sprint_13/tasklist.md
+docs/docs/operations/sprints/sprint_13/walkthrough.md
+docs/docs/operations/sprints/sprint_14/documentation.md
+docs/docs/operations/sprints/sprint_14/log.md
+docs/docs/operations/sprints/sprint_14/notes on referee dashboard
+docs/docs/operations/sprints/sprint_14/notes-landing page
+docs/docs/operations/sprints/sprint_14/objectives.md
+docs/docs/operations/sprints/sprint_14/player dashboard notes
+docs/docs/operations/sprints/sprint_14/tasklist.md
+docs/docs/operations/sprints/sprint_15/documentation.md
+docs/docs/operations/sprints/sprint_15/log.md
+docs/docs/operations/sprints/sprint_15/notes on host dashboard
+docs/docs/operations/sprints/sprint_15/objectives.md
+docs/docs/operations/sprints/sprint_15/tasklist.md
+docs/docs/operations/sprints/sprint_15/walkthrough.md
+docs/docs/operations/sprints/sprint_16/documentation.md
+docs/docs/operations/sprints/sprint_16/notes on court marshall.md
+docs/docs/operations/sprints/sprint_16/objectives.md
+docs/docs/operations/sprints/sprint_16/walkthrough.md
+docs/docs/operations/sprints/sprint_17/documentation.md
+docs/docs/operations/sprints/sprint_17/notes on tournament delegate.md
+docs/docs/operations/sprints/sprint_17/objectives.md
+docs/docs/operations/sprints/sprint_17/walkthrough.md
+docs/docs/operations/sprints/sprint_18/documentation.md
+docs/docs/operations/sprints/sprint_18/notes on broadcaster.md
+docs/docs/operations/sprints/sprint_18/objectives.md
+docs/docs/operations/sprints/sprint_18/walkthrough.md
+docs/docs/operations/sprints/sprint_19/documentation.md
+docs/docs/operations/sprints/sprint_19/notes on network guy.md
+docs/docs/operations/sprints/sprint_19/objectives.md
+docs/docs/operations/sprints/sprint_19/walkthrough.md
+docs/docs/operations/sprints/sprint_1_handoff.md
+docs/docs/operations/sprints/sprint_2/documentation.md
+docs/docs/operations/sprints/sprint_2/immutable_log.md
+docs/docs/operations/sprints/sprint_2/lean_canvases.md
+docs/docs/operations/sprints/sprint_2/srs.md
+docs/docs/operations/sprints/sprint_2/stakeholder_map.md
+docs/docs/operations/sprints/sprint_2/task_list.md
+docs/docs/operations/sprints/sprint_2/uml_dataflow.md
+docs/docs/operations/sprints/sprint_2/user_requirements.md
+docs/docs/operations/sprints/sprint_2/user_stories.md
+docs/docs/operations/sprints/sprint_2/v_and_v_report.md
+docs/docs/operations/sprints/sprint_2/vision_and_scope.md
+docs/docs/operations/sprints/sprint_20/Sprint_20_Tournament_Object_Walkthrough.md
+docs/docs/operations/sprints/sprint_20/The_Tournament_Architecture.md
+docs/docs/operations/sprints/sprint_20/documentation.md
+docs/docs/operations/sprints/sprint_20/implementation_plan.md
+docs/docs/operations/sprints/sprint_20/notes on tournament object.md
+docs/docs/operations/sprints/sprint_20/objectives.md
+docs/docs/operations/sprints/sprint_21/Sprint_21_Draws_Walkthrough.md
+docs/docs/operations/sprints/sprint_21/documentation.md
+docs/docs/operations/sprints/sprint_21/notes on registration and draws.md
+docs/docs/operations/sprints/sprint_21/objectives.md
+docs/docs/operations/sprints/sprint_22/agent bootsrap
+docs/docs/operations/sprints/sprint_22/automatic execution
+docs/docs/operations/sprints/sprint_22/bootstrap initiator
+docs/docs/operations/sprints/sprint_22/phase_1_business/Artifact_01_Case_Study.md
+docs/docs/operations/sprints/sprint_22/phase_1_business/Artifact_02_Scope_Stakeholders.md
+docs/docs/operations/sprints/sprint_22/phase_1_business/Artifact_03_06_Requirements.md
+docs/docs/operations/sprints/sprint_22/phase_2_data/Artifact_04_05_UseCases_ProcessFlows.md
+docs/docs/operations/sprints/sprint_22/phase_2_data/Artifact_07_ConceptualDataModel_DFDs.md
+docs/docs/operations/sprints/sprint_22/phase_2_data/Artifact_10_DataDesign_CRUD.md
+docs/docs/operations/sprints/sprint_22/phase_3_design/Artifact_08_09_SystemDesign_UI.md
+docs/docs/operations/sprints/sprint_22/phase_3_design/Artifact_11_QA_Deployment_UAT.md
+docs/docs/operations/sprints/sprint_22/work plan
+docs/docs/operations/sprints/sprint_23/PLAN
+docs/docs/operations/sprints/sprint_23/implementation_plan.md
+docs/docs/operations/sprints/sprint_24/PLAN.md
+docs/docs/operations/sprints/sprint_24/implementation_plan.md
+docs/docs/operations/sprints/sprint_3/documentation.md
+docs/docs/operations/sprints/sprint_3/immutable_log.md
+docs/docs/operations/sprints/sprint_3/task_list.md
+docs/docs/operations/sprints/sprint_4/documentation.md
+docs/docs/operations/sprints/sprint_4/logs.md
+docs/docs/operations/sprints/sprint_4/referee.md
+docs/docs/operations/sprints/sprint_4/task_list.md
+docs/docs/operations/sprints/sprint_4/tournament_host.md
+docs/docs/operations/sprints/sprint_5/player.md
+docs/docs/operations/sprints/sprint_5_backlog.md
+docs/docs/operations/sprints/sprint_6/backlog.md
+docs/docs/operations/sprints/sprint_6/testing_log.md
+docs/docs/operations/sprints/sprint_6/testing_protocol.md
+docs/docs/operations/sprints/sprint_6/testing_tasks.md
+docs/docs/operations/sprints/sprint_7/backlog.md
+docs/docs/operations/sprints/sprint_7/documentation.md
+docs/docs/operations/sprints/sprint_7/log_list.md
+docs/docs/operations/sprints/sprint_7/task_list.md
+docs/docs/operations/sprints/sprint_8/backlog.md
+docs/docs/operations/sprints/sprint_8/communication_flow.md
+docs/docs/operations/sprints/sprint_8/documentation.md
+docs/docs/operations/sprints/sprint_8/extraobjectives.md
+docs/docs/operations/sprints/sprint_8/log.md
+docs/docs/operations/sprints/sprint_8/next steps
+docs/docs/operations/sprints/sprint_8/objectives.md
+docs/docs/operations/sprints/sprint_8/re-objectives.md
+docs/docs/operations/sprints/sprint_8/session-to-transport
+docs/docs/operations/sprints/sprint_8/tasklist.md
+docs/docs/operations/sprints/sprint_8/walkthrough.md
+docs/docs/operations/sprints/sprint_9/backlog.md
+docs/docs/operations/sprints/sprint_9/documentation.md
+docs/docs/operations/sprints/sprint_9/log.md
+docs/docs/operations/sprints/sprint_9/objectives
+docs/docs/operations/sprints/sprint_9/sop
+docs/docs/operations/sprints/sprint_9/tasklist.md
+docs/docs/operations/sprints/sprint_9/walkthrough.md
+docs/docs/tournament-lifecycle.md
+docs/docs/tutorial-basics/_category_.json
+docs/docs/tutorial-basics/congratulations.mdx
+docs/docs/tutorial-basics/create-a-blog-post.mdx
+docs/docs/tutorial-basics/create-a-document.mdx
+docs/docs/tutorial-basics/create-a-page.mdx
+docs/docs/tutorial-basics/deploy-your-site.mdx
+docs/docs/tutorial-basics/markdown-features.mdx
+docs/docs/tutorial-extras/_category_.json
+docs/docs/tutorial-extras/img/docsVersionDropdown.png
+docs/docs/tutorial-extras/img/localeDropdown.png
+docs/docs/tutorial-extras/manage-docs-versions.mdx
+docs/docs/tutorial-extras/translate-your-site.mdx
+docs/docusaurus.config.ts
+docs/package-lock.json
+docs/package.json
+docs/sidebars.ts
+docs/specs/00_AS_IS_SYSTEM_OVERVIEW.md
+docs/specs/00_PROJECT_TREE.md
+docs/specs/00_VERSION_AUDIT_AND_RECONCILIATION.md
+docs/specs/01B_DATA_FIELDS_REVIEW_AND_DECISIONS.md
+docs/specs/01_DATA_FIELDS_SPEC.md
+docs/specs/02_ALGORITHMS_SPEC.md
+docs/specs/03_BACKEND_ARCHITECTURE_SPEC.md
+docs/specs/04_API_CONTRACTS_SPEC.md
+docs/specs/05_NETWORK_AND_REALTIME_SPEC.md
+docs/specs/06_FRONTEND_SPEC.md
+docs/specs/07_LEAF_NODE_AUDIT.md
+docs/specs/README.md
+docs/src/components/HomepageFeatures/index.tsx
+docs/src/components/HomepageFeatures/styles.module.css
+docs/src/css/custom.css
+docs/src/pages/index.module.css
+docs/src/pages/index.tsx
+docs/src/pages/markdown-page.mdx
+docs/sre_workforce_output/ProjectDiscoveryReport.md
+docs/sre_workforce_output/QualityReport.json
+docs/sre_workforce_output/RequirementsCatalogue.json
+docs/sre_workforce_output/SRS.md
+docs/sre_workforce_output/StakeholderRegister.json
+docs/sre_workforce_output/TraceabilityMatrix.md
+docs/sre_workforce_output/UseCaseLibrary.json
+docs/static/.nojekyll
+docs/static/img/docusaurus-social-card.jpg
+docs/static/img/docusaurus.png
+docs/static/img/favicon.ico
+docs/static/img/logo.svg
+docs/static/img/undraw_docusaurus_mountain.svg
+docs/static/img/undraw_docusaurus_react.svg
+docs/static/img/undraw_docusaurus_tree.svg
+docs/tsconfig.json
+eslint.config.mjs
+next.config.ts
+package-lock.json
+package.json
+prisma/schema.prisma
+prisma/seed-referee.ts
+prisma/seed.ts
+public/3d-state-machine/app.js
+public/3d-state-machine/blueprint.json
+public/3d-state-machine/index.html
+public/3d-state-machine/permissions.json
+public/3d-state-machine/styles.css
+public/file.svg
+public/globe.svg
+public/icons/icon.svg
+public/next.svg
+public/offline.html
+public/sw.js
+public/vercel.svg
+public/window.svg
+scripts/audit_tenant_isolation.js
+scripts/backfill-slugs.ts
+scripts/check_case_sensitivity.js
+scripts/eslint-plugin-tennis.mjs
+scripts/list-tournaments.ts
+scripts/seed-broadcaster.ts
+scripts/seed-extra-roles.ts
+scripts/seed-manager.ts
+scripts/simulate-knockout-only.ts
+scripts/simulate-live-actors.ts
+scripts/simulate-multi-category.ts
+scripts/simulate-tournament.ts
+scripts/test-api.ts
+sentry.client.config.ts
+sentry.server.config.ts
+src/app/(marketing)/(public)/checkout/page.tsx
+src/app/(marketing)/(public)/features/page.tsx
+src/app/(marketing)/(public)/host-onboarding/page.tsx
+src/app/(marketing)/(public)/leaderboards/page.tsx
+src/app/(marketing)/(public)/live/[id]/page.tsx
+src/app/(marketing)/(public)/login/page.tsx
+src/app/(marketing)/(public)/page.module.css
+src/app/(marketing)/(public)/pricing/page.tsx
+src/app/(marketing)/(public)/privacy/page.tsx
+src/app/(marketing)/(public)/register/page.tsx
+src/app/(marketing)/(public)/terms/page.tsx
+src/app/(marketing)/(public)/tournaments/[id]/apply/page.tsx
+src/app/(marketing)/(public)/tournaments/[id]/profile/page.tsx
+src/app/(marketing)/(public)/tournaments/[id]/register/page.tsx
+src/app/(marketing)/(public)/tournaments/[id]/staff/apply/page.tsx
+src/app/(marketing)/(public)/tournaments/page.tsx
+src/app/(marketing)/about/page.tsx
+src/app/(marketing)/contact/page.tsx
+src/app/(marketing)/landing.module.css
+src/app/(marketing)/page.tsx
+src/app/api/ai/hype-reel/route.ts
+src/app/api/ai/storytelling/route.ts
+src/app/api/archive/match/score/route.ts
+src/app/api/archive/route.ts
+src/app/api/audit/route.ts
+src/app/api/auth/__tests__/security.test.ts
+src/app/api/auth/guest-register/route.ts
+src/app/api/auth/login/route.ts
+src/app/api/auth/onboard-host/route.ts
+src/app/api/auth/register/route.ts
+src/app/api/auth/signout/route.ts
+src/app/api/auth/token-swap/route.ts
+src/app/api/broadcast/[matchId]/route.ts
+src/app/api/broadcast/latest/route.ts
+src/app/api/broadcast/sse/route.ts
+src/app/api/checkout/mpesa/callback/route.ts
+src/app/api/checkout/process/route.ts
+src/app/api/checkout/session/route.ts
+src/app/api/compliance/__tests__/security.test.ts
+src/app/api/compliance/archive-and-prune/route.ts
+src/app/api/compliance/isolation-scan/route.ts
+src/app/api/compliance/ledger-verify/route.ts
+src/app/api/compliance/tax-export/route.ts
+src/app/api/contact/__tests__/route.test.ts
+src/app/api/contact/route.ts
+src/app/api/cron/flush-scores/route.ts
+src/app/api/delegate/override/route.ts
+src/app/api/director/archive/route.ts
+src/app/api/director/audit/route.ts
+src/app/api/director/broadcast-alert/route.ts
+src/app/api/director/broadcast-override/route.ts
+src/app/api/director/broadcast/route.ts
+src/app/api/director/disputes/route.ts
+src/app/api/director/disqualify/route.ts
+src/app/api/director/health/route.ts
+src/app/api/director/killswitch/route.ts
+src/app/api/director/ledger/route.ts
+src/app/api/director/override-score/route.ts
+src/app/api/director/payouts/route.ts
+src/app/api/director/reseed-bracket/route.ts
+src/app/api/director/settings/route.ts
+src/app/api/director/staff/route.ts
+src/app/api/disputes/route.ts
+src/app/api/finance/route.ts
+src/app/api/incidents/route.ts
+src/app/api/leads/route.ts
+src/app/api/match/score/route.ts
+src/app/api/match/undo/route.ts
+src/app/api/matches/[matchId]/audit/route.ts
+src/app/api/matches/[matchId]/delegate/route.ts
+src/app/api/matches/[matchId]/finalize/route.ts
+src/app/api/matches/[matchId]/score/route.ts
+src/app/api/matches/[matchId]/stream/route.ts
+src/app/api/monitor/intervene/route.ts
+src/app/api/monitor/ping/route.ts
+src/app/api/monitor/stream/route.ts
+src/app/api/monitor/telemetry/route.ts
+src/app/api/notifications/push/route.ts
+src/app/api/notifications/route.ts
+src/app/api/onboarding/initialize-factory/route.ts
+src/app/api/onboarding/stripe-link/route.ts
+src/app/api/operations/clean-sessions/route.ts
+src/app/api/operations/diagnostics/route.ts
+src/app/api/operations/shift-handover/route.ts
+src/app/api/operations/stream/route.ts
+src/app/api/osi/message/route.ts
+src/app/api/payments/mpesa/callback/__tests__/route.test.ts
+src/app/api/payments/mpesa/callback/route.ts
+src/app/api/payments/mpesa/status/route.ts
+src/app/api/payments/mpesa/stkpush/__tests__/route.test.ts
+src/app/api/payments/mpesa/stkpush/route.ts
+src/app/api/player/dashboard/route.ts
+src/app/api/player/history/route.ts
+src/app/api/player/tournaments/[id]/categories/route.ts
+src/app/api/player/tournaments/[id]/checkin/route.ts
+src/app/api/player/tournaments/[id]/route.ts
+src/app/api/player/umpire/claim/route.ts
+src/app/api/pools/[poolId]/stream/route.ts
+src/app/api/public/checkout/finalize/route.ts
+src/app/api/public/leaderboards/route.ts
+src/app/api/public/tournaments/[id]/route.ts
+src/app/api/public/tournaments/[id]/staff/route.ts
+src/app/api/referee/hub/route.ts
+src/app/api/referee/matches/[id]/umpire-pin/route.ts
+src/app/api/sandbox/compliance/route.ts
+src/app/api/sandbox/delegate/route.ts
+src/app/api/sandbox/hardcode/route.ts
+src/app/api/sandbox/operations/route.ts
+src/app/api/sandbox/play6ump/route.ts
+src/app/api/sandbox/score/route.ts
+src/app/api/sandbox/treasury/route.ts
+src/app/api/sync/offline/route.ts
+src/app/api/system/status/route.ts
+src/app/api/tenant/[clubId]/route.ts
+src/app/api/ticker/sse/route.ts
+src/app/api/tournaments/[id]/bracket/draft/route.ts
+src/app/api/tournaments/[id]/bracket/route.ts
+src/app/api/tournaments/[id]/broadcast/route.ts
+src/app/api/tournaments/[id]/calculate-standings/route.ts
+src/app/api/tournaments/[id]/checkout/route.ts
+src/app/api/tournaments/[id]/courts/[courtId]/staff/route.ts
+src/app/api/tournaments/[id]/dispatch/route.ts
+src/app/api/tournaments/[id]/generate-bracket/route.ts
+src/app/api/tournaments/[id]/import/route.ts
+src/app/api/tournaments/[id]/launch/route.ts
+src/app/api/tournaments/[id]/matches/[matchId]/auto-dispatch/route.ts
+src/app/api/tournaments/[id]/matches/[matchId]/call-referee/route.ts
+src/app/api/tournaments/[id]/matches/[matchId]/forfeit/route.ts
+src/app/api/tournaments/[id]/matches/[matchId]/incident/route.ts
+src/app/api/tournaments/[id]/matches/[matchId]/intervention/route.ts
+src/app/api/tournaments/[id]/matches/[matchId]/override/route.ts
+src/app/api/tournaments/[id]/matches/[matchId]/score/route.ts
+src/app/api/tournaments/[id]/matches/assign/route.ts
+src/app/api/tournaments/[id]/matches/generate/route.ts
+src/app/api/tournaments/[id]/pools/[poolId]/route.ts
+src/app/api/tournaments/[id]/pools/add/route.ts
+src/app/api/tournaments/[id]/pools/approve/route.ts
+src/app/api/tournaments/[id]/pools/commit/route.ts
+src/app/api/tournaments/[id]/pools/dispatch-emails/route.ts
+src/app/api/tournaments/[id]/pools/generate-matches/route.ts
+src/app/api/tournaments/[id]/pools/move/route.ts
+src/app/api/tournaments/[id]/pools/publish/route.ts
+src/app/api/tournaments/[id]/pools/reject/route.ts
+src/app/api/tournaments/[id]/pools/reorder/route.ts
+src/app/api/tournaments/[id]/pools/revert/route.ts
+src/app/api/tournaments/[id]/pools/route.ts
+src/app/api/tournaments/[id]/pools/submit/route.ts
+src/app/api/tournaments/[id]/register/route.ts
+src/app/api/tournaments/[id]/registration-stream/route.ts
+src/app/api/tournaments/[id]/route.ts
+src/app/api/tournaments/[id]/staff/route.ts
+src/app/api/tournaments/[id]/teams/[teamId]/route.ts
+src/app/api/tournaments/[id]/teams/[teamId]/status/route.ts
+src/app/api/tournaments/[id]/teams/[teamId]/withdraw/route.ts
+src/app/api/tournaments/[id]/telemetry/route.ts
+src/app/api/tournaments/[id]/template/route.ts
+src/app/api/tournaments/__tests__/route.test.ts
+src/app/api/tournaments/__tests__/security.test.ts
+src/app/api/tournaments/active/route.ts
+src/app/api/tournaments/route.ts
+src/app/api/upload/__tests__/route.test.ts
+src/app/api/upload/route.ts
+src/app/api/upsell/route.ts
+src/app/api/user/delete/route.ts
+src/app/api/validation/execute/route.ts
+src/app/api/watch/match/[matchId]/route.ts
+src/app/api/watch/score/route.ts
+src/app/api/webhooks/stripe/__tests__/route.test.ts
+src/app/api/webhooks/stripe/route.ts
+src/app/app/dashboards/broadcast/page.tsx
+src/app/app/dashboards/broadcaster/output/page.tsx
+src/app/app/dashboards/broadcaster/output/v2/page.tsx
+src/app/app/dashboards/broadcaster/page.tsx
+src/app/app/dashboards/broadcaster/useBroadcasterState.ts
+src/app/app/dashboards/delegate/[tournamentId]/page.tsx
+src/app/app/dashboards/delegate/audit/page.module.css
+src/app/app/dashboards/delegate/audit/page.tsx
+src/app/app/dashboards/delegate/compliance/page.tsx
+src/app/app/dashboards/delegate/crisis/page.tsx
+src/app/app/dashboards/delegate/financials/page.tsx
+src/app/app/dashboards/delegate/layout.tsx
+src/app/app/dashboards/delegate/ledger/page.tsx
+src/app/app/dashboards/delegate/operations/page.tsx
+src/app/app/dashboards/delegate/page.module.css
+src/app/app/dashboards/delegate/page.tsx
+src/app/app/dashboards/delegate/settings/page.tsx
+src/app/app/dashboards/host/admin.module.css
+src/app/app/dashboards/host/lifecycle/page.tsx
+src/app/app/dashboards/host/page.tsx
+src/app/app/dashboards/host/profile/page.tsx
+src/app/app/dashboards/layout.module.css
+src/app/app/dashboards/layout.tsx
+src/app/app/dashboards/manager/page.tsx
+src/app/app/dashboards/marshal/[tournamentId]/MarshalClient.tsx
+src/app/app/dashboards/marshal/[tournamentId]/page.tsx
+src/app/app/dashboards/network/page.tsx
+src/app/app/dashboards/player/page.tsx
+src/app/app/dashboards/player/profile/page.tsx
+src/app/app/dashboards/player/tournaments/[id]/page.tsx
+src/app/app/dashboards/player/tournaments/history/page.tsx
+src/app/app/dashboards/player/umpire/[tournamentId]/[matchId]/page.tsx
+src/app/app/dashboards/player/umpire/[tournamentId]/[matchId]/umpire.module.css
+src/app/app/dashboards/player/umpire/page.tsx
+src/app/app/dashboards/referee/matches/[tournamentId]/[matchId]/page.tsx
+src/app/app/dashboards/referee/page.tsx
+src/app/app/dashboards/referee/referee.module.css
+src/app/app/dashboards/referee/tournaments/[tournamentId]/RefereeDispatcherView.tsx
+src/app/app/dashboards/referee/tournaments/[tournamentId]/RefereePoolsView.tsx
+src/app/app/dashboards/referee/tournaments/[tournamentId]/page.tsx
+src/app/app/dashboards/tournaments/[id]/DuringTournamentView.tsx
+src/app/app/dashboards/tournaments/[id]/PostTournamentView.tsx
+src/app/app/dashboards/tournaments/[id]/PreTournamentView.tsx
+src/app/app/dashboards/tournaments/[id]/bracket/page.tsx
+src/app/app/dashboards/tournaments/[id]/dispatcher/dispatcher-components.tsx
+src/app/app/dashboards/tournaments/[id]/dispatcher/page.tsx
+src/app/app/dashboards/tournaments/[id]/financials/page.tsx
+src/app/app/dashboards/tournaments/[id]/matches/[matchId]/override/page.tsx
+src/app/app/dashboards/tournaments/[id]/matches/[matchId]/score/page.tsx
+src/app/app/dashboards/tournaments/[id]/operations/page.tsx
+src/app/app/dashboards/tournaments/[id]/page.tsx
+src/app/app/dashboards/tournaments/[id]/pools/dnd-components.tsx
+src/app/app/dashboards/tournaments/[id]/pools/page.tsx
+src/app/app/dashboards/tournaments/[id]/preTournament.module.css
+src/app/app/dashboards/tournaments/[id]/settings/page.tsx
+src/app/app/dashboards/tournaments/[id]/staff/page.tsx
+src/app/app/dashboards/tournaments/create/page.tsx
+src/app/app/dashboards/tournaments/marshall/marshall.module.css
+src/app/app/dashboards/tournaments/marshall/page.tsx
+src/app/app/dashboards/validation/page.tsx
+src/app/app/dashboards/validation/validation.module.css
+src/app/app/error.tsx
+src/app/app/guides/csv-import/page.tsx
+src/app/app/monitor/page.tsx
+src/app/app/onboarding/page.tsx
+src/app/app/page.tsx
+src/app/app/roles/page.tsx
+src/app/app/sandbox/automaton/page.tsx
+src/app/app/sandbox/broadcaster/output/page.tsx
+src/app/app/sandbox/broadcaster/page.tsx
+src/app/app/sandbox/broadcaster/useBroadcasterState.ts
+src/app/app/sandbox/compliance/page.tsx
+src/app/app/sandbox/delegate/page.tsx
+src/app/app/sandbox/delegate/tournament/[id]/page.tsx
+src/app/app/sandbox/delegate/useDelegateState.ts
+src/app/app/sandbox/director/page.tsx
+src/app/app/sandbox/draws/page.tsx
+src/app/app/sandbox/draws/useDrawState.ts
+src/app/app/sandbox/host/page.tsx
+src/app/app/sandbox/host/tournament/[id]/DuringTournamentView.tsx
+src/app/app/sandbox/host/tournament/[id]/PostTournamentView.tsx
+src/app/app/sandbox/host/tournament/[id]/PreTournamentView.tsx
+src/app/app/sandbox/host/tournament/[id]/dispatcher/page.tsx
+src/app/app/sandbox/host/tournament/[id]/invite/page.tsx
+src/app/app/sandbox/host/tournament/[id]/page.tsx
+src/app/app/sandbox/host/tournament/[id]/pools/page.tsx
+src/app/app/sandbox/host/useSandboxState.ts
+src/app/app/sandbox/layout.tsx
+src/app/app/sandbox/marshall/page.tsx
+src/app/app/sandbox/marshall/tournament/[id]/page.tsx
+src/app/app/sandbox/marshall/useMarshallState.ts
+src/app/app/sandbox/monitor/court/page.tsx
+src/app/app/sandbox/monitor/dashboard/page.tsx
+src/app/app/sandbox/network/page.tsx
+src/app/app/sandbox/network/useNetworkState.ts
+src/app/app/sandbox/operations/page.tsx
+src/app/app/sandbox/page.tsx
+src/app/app/sandbox/play6ump/player/page.tsx
+src/app/app/sandbox/play6ump/referee/page.tsx
+src/app/app/sandbox/registration/mock-checkout/route.ts
+src/app/app/sandbox/registration/page.tsx
+src/app/app/sandbox/team/page.tsx
+src/app/app/sandbox/team/tournaments/[id]/page.tsx
+src/app/app/sandbox/tournament/page.tsx
+src/app/app/sandbox/tournament/useTournamentState.ts
+src/app/app/team/profile/page.tsx
+src/app/app/team/profile/profile.module.css
+src/app/favicon.ico
+src/app/global-error.tsx
+src/app/globals.css
+src/app/layout.tsx
+src/app/manifest.ts
+src/app/watch/layout.tsx
+src/app/watch/page.tsx
+src/app/watch/score/[matchId]/page.tsx
+src/app/watch/status/page.tsx
+src/components/PwaRegistry.tsx
+src/components/ai/AgentChat.tsx
+src/components/broadcast/BroadcasterOverlay.tsx
+src/components/broadcast/broadcaster.module.css
+src/components/delegate/MatchOverrideTool.tsx
+src/components/director/BracketReseeder.tsx
+src/components/director/BroadcastQualityAlert.tsx
+src/components/director/DirectorHeader.tsx
+src/components/director/DisputeQueue.tsx
+src/components/director/DisqualificationPanel.tsx
+src/components/director/EmergencyBroadcast.tsx
+src/components/director/FinancialLedger.tsx
+src/components/director/KillSwitch.module.css
+src/components/director/KillSwitch.tsx
+src/components/director/MassRefundTrigger.tsx
+src/components/director/OverrideConfirmationModal.module.css
+src/components/director/OverrideConfirmationModal.tsx
+src/components/director/SponsorVisibilityTracker.tsx
+src/components/director/StaffRapidSwap.tsx
+src/components/director/SystemHealthDashboard.tsx
+src/components/director/TournamentArchive.tsx
+src/components/lifecycle/LifecycleVisualizer.tsx
+src/components/manager/ManagerDashboardClient.tsx
+src/components/marketing/AnimatedSections.tsx
+src/components/marketing/MarketingFooter.tsx
+src/components/marketing/MarketingNavbar.tsx
+src/components/player/hub/DiscoverTournamentsSection.tsx
+src/components/player/hub/GamificationCard.tsx
+src/components/player/hub/MyTournamentsSection.tsx
+src/components/player/hub/PlayerHubHeader.tsx
+src/components/player/hub/QuickJoinModal.tsx
+src/components/player/hub/UmpireClaimCard.tsx
+src/components/player/tournament/MatchDetailModal.tsx
+src/components/player/tournament/MatchHubTimeline.tsx
+src/components/player/tournament/PlayerLiveTournamentView.tsx
+src/components/player/tournament/PlayerPerformanceSidebar.tsx
+src/components/player/tournament/PlayerPreTournamentView.tsx
+src/components/player/tournament/sandboxMocks.ts
+src/components/referee/arena/LiveScoringArena.tsx
+src/components/referee/arena/MatchStateViews.tsx
+src/components/referee/arena/NetworkStatusPill.tsx
+src/components/referee/arena/RefereeControlPanelModal.tsx
+src/components/tennis/DrawViewer.tsx
+src/components/tennis/PlayerPassport.module.css
+src/components/tennis/PlayerPassport.tsx
+src/components/tennis/TournamentFactory.module.css
+src/components/tennis/TournamentFactory.tsx
+src/components/tennis/factory/CustomCategoryModal.tsx
+src/components/tennis/factory/FactorySteps.tsx
+src/components/tennis/factory/FactorySuccessView.tsx
+src/components/tournaments/pools/PoolsEmptyState.tsx
+src/components/tournaments/pools/PoolsFilterBar.tsx
+src/components/tournaments/pools/PoolsKnockoutDraftSection.tsx
+src/components/tournaments/pools/PoolsWorkspaceHeader.tsx
+src/components/tournaments/pre-tournament/LaunchStageCard.tsx
+src/components/tournaments/pre-tournament/PoolsAndScheduleStages.tsx
+src/components/tournaments/pre-tournament/RegistrationStageCard.tsx
+src/components/tournaments/pre-tournament/RosterBucket.tsx
+src/components/tournaments/pre-tournament/RosterBulkImport.tsx
+src/components/tournaments/pre-tournament/types.ts
+src/components/tournaments/settings/BasicInfoSection.tsx
+src/components/tournaments/settings/BrandingSection.tsx
+src/components/tournaments/settings/FormatScoringSection.tsx
+src/components/tournaments/settings/RegistrationCategoriesSection.tsx
+src/components/tournaments/settings/SettingsPrimitives.tsx
+src/components/ui/Badge.module.css
+src/components/ui/Badge.tsx
+src/components/ui/Button.module.css
+src/components/ui/Button.tsx
+src/components/ui/Card.module.css
+src/components/ui/Card.tsx
+src/components/ui/DeleteAccountModal.tsx
+src/components/ui/DynamicButton.module.css
+src/components/ui/DynamicButton.tsx
+src/components/ui/ForbiddenAlert.tsx
+src/components/ui/GlassCard.module.css
+src/components/ui/GlassCard.tsx
+src/components/ui/GlobalSuspensionOverlay.tsx
+src/components/ui/LogoutButton.tsx
+src/components/ui/Sidebar.tsx
+src/components/ui/StatusBadge.module.css
+src/components/ui/StatusBadge.tsx
+src/components/watch/WatchFrame.tsx
+src/components/watch/WatchScoringPad.tsx
+src/hooks/useLiveMatch.ts
+src/hooks/useOfflineQueue.ts
+src/lib/__tests__/coreUtils.test.ts
+src/lib/auth.ts
+src/lib/auth/__tests__/rbac.test.ts
+src/lib/auth/__tests__/require-auth.test.ts
+src/lib/auth/password.ts
+src/lib/auth/rbac.ts
+src/lib/auth/require-auth.ts
+src/lib/cache/tournament.ts
+src/lib/context/TournamentContext.tsx
+src/lib/engine/__tests__/algorithms.integration.test.ts
+src/lib/engine/__tests__/fabric.test.ts
+src/lib/engine/__tests__/lfg_drafter.test.ts
+src/lib/engine/__tests__/loop1_telemetry.test.ts
+src/lib/engine/__tests__/loop2_treasury.test.ts
+src/lib/engine/__tests__/loop3_archival.test.ts
+src/lib/engine/__tests__/outlier_detection.test.ts
+src/lib/engine/__tests__/scoring.property.test.ts
+src/lib/engine/__tests__/scoring.test.ts
+src/lib/engine/analytics.ts
+src/lib/engine/bracket.ts
+src/lib/engine/cinematic_ai.ts
+src/lib/engine/dispute_resolution.ts
+src/lib/engine/fabric.ts
+src/lib/engine/finance.ts
+src/lib/engine/legacy.ts
+src/lib/engine/lfg_drafter.ts
+src/lib/engine/match-buffer.ts
+src/lib/engine/outlier_detection.ts
+src/lib/engine/pool.ts
+src/lib/engine/progression.ts
+src/lib/engine/registration.ts
+src/lib/engine/scheduler.ts
+src/lib/engine/scoring.ts
+src/lib/engine/social_syndication.ts
+src/lib/engine/staff_scheduler.ts
+src/lib/eventEmitter.ts
+src/lib/external/fcm.ts
+src/lib/external/twilio.ts
+src/lib/logger.ts
+src/lib/mail/dispatch.ts
+src/lib/monitor/EmergencyInterventionService.ts
+src/lib/monitor/SystemHealthService.ts
+src/lib/mpesa.ts
+src/lib/osi/ApplicationModule.ts
+src/lib/osi/ServerApplicationModule.ts
+src/lib/osi/ServerSessionModule.ts
+src/lib/osi/SessionModule.ts
+src/lib/osi/TransportModule.ts
+src/lib/osi/__tests__/serverSession.test.ts
+src/lib/osi/types.ts
+src/lib/player/__tests__/hubHelpers.test.ts
+src/lib/player/hubHelpers.ts
+src/lib/prisma.ts
+src/lib/prisma/__tests__/db-integration.test.ts
+src/lib/prisma/__tests__/tenantAwarePrisma.test.ts
+src/lib/prisma/tenantAwarePrisma.ts
+src/lib/rate-limit.ts
+src/lib/redis.ts
+src/lib/resilience/OfflineSyncManager.ts
+src/lib/sandbox/__tests__/gate.test.ts
+src/lib/sandbox/gate.ts
+src/lib/schemas/__tests__/schemas.test.ts
+src/lib/schemas/index.ts
+src/lib/services/hostService.ts
+src/lib/services/managerService.ts
+src/lib/slug.ts
+src/lib/storage/upload.ts
+src/lib/telemetry.ts
+src/lib/tournaments/__tests__/factoryValidation.test.ts
+src/lib/tournaments/__tests__/playerStats.test.ts
+src/lib/tournaments/__tests__/poolsWorkspace.test.ts
+src/lib/tournaments/__tests__/rosterImport.test.ts
+src/lib/tournaments/__tests__/settingsForm.test.ts
+src/lib/tournaments/exportPoolsPdf.ts
+src/lib/tournaments/factoryValidation.ts
+src/lib/tournaments/playerStats.ts
+src/lib/tournaments/poolsWorkspace.ts
+src/lib/tournaments/rosterImport.ts
+src/lib/tournaments/settingsForm.ts
+src/middleware.ts
+tsconfig.json
+vercel.json
+vitest.config.ts
+watch-app/app/build.gradle.kts
+watch-app/app/src/main/AndroidManifest.xml
+watch-app/app/src/main/java/com/tennissuite/watch/MainActivity.kt
+watch-app/build.gradle.kts
+watch-app/settings.gradle.kts
