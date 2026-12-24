@@ -37,12 +37,24 @@ describe('Canonical Zod Schemas & Safe Parsers', () => {
     expect(PoolStatusSchema.safeParse('UNKNOWN').success).toBe(false);
   });
 
-  it('safely parses ScoreState JSON without throwing on corrupt payloads', () => {
+  it('safely parses ScoreState JSON and plain objects without throwing on corrupt payloads', () => {
     const valid = safeParseScoreState(
       JSON.stringify({ pointsA: '30', pointsB: '15', gamesA: 4, gamesB: 3, setsA: 1, setsB: 0 })
     );
     expect(valid).toMatchObject({ pointsA: '30', pointsB: '15', gamesA: 4, isTiebreaker: false });
+
+    const fromObj = safeParseScoreState({
+      pointsA: '40',
+      pointsB: 'AD',
+      gamesA: 5,
+      gamesB: 5,
+      setsA: 0,
+      setsB: 1,
+    });
+    expect(fromObj).toMatchObject({ pointsA: '40', pointsB: 'AD', setsB: 1 });
+
     expect(safeParseScoreState('{bad json')).toBeNull();
+    expect(safeParseScoreState({ pointsA: '99' })).toBeNull();
     expect(safeParseScoreState(null)).toBeNull();
   });
 

@@ -3,217 +3,88 @@
 import React, { useState, use, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import useSWR from 'swr';
+import {
+  DEFAULT_SCORING_RULES,
+  ScoringRulesConfig,
+  buildInitialSettingsForm,
+  buildSettingsPatchPayload,
+  parseCategoryCsv,
+  parseScoringRules,
+} from '@/lib/tournaments/settingsForm';
+import { BasicInfoSection } from '@/components/tournaments/settings/BasicInfoSection';
+import { RegistrationCategoriesSection } from '@/components/tournaments/settings/RegistrationCategoriesSection';
+import { FormatScoringSection } from '@/components/tournaments/settings/FormatScoringSection';
+import { BrandingSection } from '@/components/tournaments/settings/BrandingSection';
 
-const fetcher = (url: string) => fetch(url).then(r => r.json());
+const fetcher = (url: string) => fetch(url).then((r) => r.json());
 
 type SaveStatus = 'idle' | 'saving' | 'saved' | 'error';
 
-interface FieldProps {
-  label: string;
-  hint?: string;
-  children: React.ReactNode;
-}
-
-function Field({ label, hint, children }: FieldProps) {
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-      <label style={{ fontSize: '0.82rem', fontWeight: 600, color: '#8b949e', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-        {label}
-      </label>
-      {children}
-      {hint && <span style={{ fontSize: '0.75rem', color: '#6e7681' }}>{hint}</span>}
-    </div>
-  );
-}
-
-const inputStyle: React.CSSProperties = {
-  background: '#0d1117',
-  border: '1px solid rgba(255,255,255,0.1)',
-  borderRadius: '7px',
-  padding: '10px 14px',
-  color: '#f0f6fc',
-  fontSize: '0.9rem',
-  outline: 'none',
-  width: '100%',
-  boxSizing: 'border-box',
-  transition: 'border-color 0.15s ease',
-};
-
-const selectStyle: React.CSSProperties = {
-  ...inputStyle,
-  cursor: 'pointer',
-  appearance: 'none',
-};
-
-function Section({ title, color = '#58a6ff', isOpen, onToggle, children }: { title: string; color?: string; isOpen: boolean; onToggle: () => void; children: React.ReactNode }) {
-  return (
-    <div style={{ marginBottom: '8px' }}>
-      <button 
-        onClick={onToggle}
-        style={{
-          width: '100%',
-          background: '#161b22',
-          border: `1px solid ${isOpen ? color : 'rgba(255,255,255,0.08)'}`,
-          borderLeft: `4px solid ${color}`,
-          borderRadius: '8px',
-          padding: '16px 24px',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          cursor: 'pointer',
-          color: '#fff',
-        }}
-      >
-        <span style={{ fontSize: '0.9rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color }}>{title}</span>
-        <span>{isOpen ? '▲' : '▼'}</span>
-      </button>
-      {isOpen && (
-        <div style={{ padding: '24px', background: '#0d1117', border: '1px solid rgba(255,255,255,0.05)', borderTop: 'none', borderBottomLeftRadius: '8px', borderBottomRightRadius: '8px' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '18px' }}>
-            {children}
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
-
-const DEFAULT_CATEGORIES = [
-  "Men's Singles",
-  "Women's Singles",
-  "Men's Doubles",
-  "Women's Doubles",
-  "Mixed Doubles"
-];
-
-export default function TournamentSettings({ params }: { params: Promise<{ id: string }> }) {
+export default function TournamentSettings({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
   const resolvedParams = use(params);
   const router = useRouter();
-  const { data, error, isLoading, mutate } = useSWR(`/api/tournaments/${resolvedParams.id}`, fetcher);
-  
+  const { data, error, isLoading, mutate } = useSWR(
+    `/api/tournaments/${resolvedParams.id}`,
+    fetcher
+  );
+
   const [form, setForm] = useState<Record<string, string>>({});
   const [contactEmailType, setContactEmailType] = useState<'default' | 'custom'>('default');
-  const [uploadingFlyer, setUploadingFlyer] = useState(false);
   const [saveStatus, setSaveStatus] = useState<SaveStatus>('idle');
   const [errorMsg, setErrorMsg] = useState('');
-
   const [activeSection, setActiveSection] = useState<string>('Basic Information');
-
   const [categories, setCategories] = useState<string[]>([]);
-  const [showOtherCategory, setShowOtherCategory] = useState(false);
-  const [newCategory, setNewCategory] = useState("");
-
-  const [scoringRules, setScoringRules] = useState({
-    setsToWin: "2",
-    gamesPerSet: "6",
-    tiebreakAt: "6",
-    advantage: "Standard"
+  const [scoringRules, setScoringRules] = useState<ScoringRulesConfig>({
+    ...DEFAULT_SCORING_RULES,
   });
 
-  // Populate form once data loads
   useEffect(() => {
     if (data?.tournament) {
       const t = data.tournament;
-      
       const isDefaultEmail = !t.contactEmail || t.contactEmail === t.host?.email;
       setContactEmailType(isDefaultEmail ? 'default' : 'custom');
-
-      let parsedScoringRules = {
-        setsToWin: "2",
-        gamesPerSet: "6",
-        tiebreakAt: "6",
-        advantage: "Standard"
-      };
-
-      try {
-        if (t.scoringRules) {
-          const parsed = JSON.parse(t.scoringRules);
-          parsedScoringRules = { ...parsedScoringRules, ...parsed };
-        }
-      } catch (e) {
-        // Fallback for legacy string rules
-      }
-
-      setScoringRules(parsedScoringRules);
-
+      setScoringRules(parseScoringRules(t.scoringRules));
       if (t.categories) {
-        setCategories(t.categories.split(",").map((c: string) => c.trim()).filter((c: string) => c));
+        setCategories(parseCategoryCsv(t.categories));
       }
-
-      const formatDateForInput = (d: string | null | undefined) => {
-        if (!d) return '';
-        const dt = new Date(d);
-        if (isNaN(dt.getTime())) return '';
-        const pad = (n: number) => n.toString().padStart(2, '0');
-        return `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}T${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
-      };
-
-      setForm({
-        name: t.name ?? '',
-        location: t.location ?? '',
-        startDate: formatDateForInput(t.startDate),
-        endDate: formatDateForInput(t.endDate),
-        registrationStart: formatDateForInput(t.registrationStart),
-        registrationEnd: formatDateForInput(t.registrationEnd),
-        formatType: t.formatType ?? '',
-        matchDuration: t.matchDuration ? String(t.matchDuration) : '',
-        surfaceType: t.surfaceType ?? '',
-        maxTeams: t.maxTeams ? String(t.maxTeams) : '',
-        allowMultiCategory: t.allowMultiCategory ? 'true' : 'false',
-        logoUrl: t.logoUrl ?? '',
-        sponsorUrl: t.sponsorUrl ?? '',
-        contactEmail: t.contactEmail ?? '',
-        contactPhone: t.contactPhone ?? '',
-        registrationFee: t.registrationFee ? String(t.registrationFee) : '',
-      });
+      setForm(buildInitialSettingsForm(t));
     }
   }, [data]);
 
-  const set = (key: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
-    setForm(prev => ({ ...prev, [key]: e.target.value }));
+  const setField =
+    (key: string) =>
+    (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
+      setForm((prev) => ({ ...prev, [key]: e.target.value }));
 
   const handleScoringChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setScoringRules(prev => ({ ...prev, [e.target.name]: e.target.value }));
+    setScoringRules((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   const toggleCategory = (cat: string) => {
-    setCategories(prev => 
-      prev.includes(cat) ? prev.filter(c => c !== cat) : [...prev, cat]
+    setCategories((prev) =>
+      prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat]
     );
   };
 
-  const addCustomCategory = () => {
-    if (newCategory.trim() && !categories.includes(newCategory.trim())) {
-      setCategories(prev => [...prev, newCategory.trim()]);
-      setNewCategory("");
-      setShowOtherCategory(false);
-    }
+  const addCustomCategory = (cat: string) => {
+    setCategories((prev) => (prev.includes(cat) ? prev : [...prev, cat]));
   };
 
   const handleSave = async () => {
     setSaveStatus('saving');
     setErrorMsg('');
     try {
-      const parseDate = (d: string | undefined) => {
-        if (!d) return null;
-        const dt = new Date(d);
-        return isNaN(dt.getTime()) ? null : dt.toISOString();
-      };
-
-      const payload = {
-        ...form,
-        allowMultiCategory: form.allowMultiCategory === 'true',
-        maxTeams: form.maxTeams ? parseInt(form.maxTeams) : undefined,
-        matchDuration: form.matchDuration ? parseInt(form.matchDuration) : undefined,
-        registrationFee: form.registrationFee ? parseInt(form.registrationFee) : undefined,
-        startDate: parseDate(form.startDate),
-        endDate: parseDate(form.endDate),
-        registrationStart: parseDate(form.registrationStart),
-        registrationEnd: parseDate(form.registrationEnd),
-        contactEmail: contactEmailType === 'default' ? data?.tournament?.host?.email : form.contactEmail,
-        scoringRules: JSON.stringify(scoringRules),
-        categories: categories.join(", ")
-      };
+      const payload = buildSettingsPatchPayload({
+        form,
+        contactEmailType,
+        hostEmail: data?.tournament?.host?.email,
+        scoringRules,
+        categories,
+      });
 
       const res = await fetch(`/api/tournaments/${resolvedParams.id}`, {
         method: 'PATCH',
@@ -235,28 +106,28 @@ export default function TournamentSettings({ params }: { params: Promise<{ id: s
     }
   };
 
-  // Participant management logic removed and moved to DuringTournamentView
-
   const backPath = `/app/dashboards/tournaments/${resolvedParams.id}`;
 
-  if (isLoading) return (
-    <div style={{ padding: '48px', color: '#8b949e', background: '#0d1117', minHeight: '100vh', fontFamily: 'Inter, sans-serif' }}>
-      Loading settings...
-    </div>
-  );
+  if (isLoading)
+    return (
+      <div style={{ padding: '48px', color: '#8b949e', background: '#0d1117', minHeight: '100vh', fontFamily: 'Inter, sans-serif' }}>
+        Loading settings...
+      </div>
+    );
 
-  if (error || !data?.tournament) return (
-    <div style={{ padding: '48px', color: '#f85149', background: '#0d1117', minHeight: '100vh', fontFamily: 'Inter, sans-serif' }}>
-      Failed to load tournament data.
-    </div>
-  );
+  if (error || !data?.tournament)
+    return (
+      <div style={{ padding: '48px', color: '#f85149', background: '#0d1117', minHeight: '100vh', fontFamily: 'Inter, sans-serif' }}>
+        Failed to load tournament data.
+      </div>
+    );
 
   const t = data.tournament;
+  const saveBg =
+    saveStatus === 'saved' ? '#238636' : saveStatus === 'error' ? '#b91c1c' : '#1f6feb';
 
   return (
     <div style={{ padding: '40px 48px', color: '#f0f6fc', background: '#0d1117', minHeight: '100vh', fontFamily: 'Inter, system-ui, sans-serif' }}>
-
-      {/* Header */}
       <div style={{ marginBottom: '32px' }}>
         <button
           onClick={() => router.push(backPath)}
@@ -273,261 +144,83 @@ export default function TournamentSettings({ params }: { params: Promise<{ id: s
               {t.name} &mdash; <code style={{ color: '#58a6ff', fontSize: '0.8rem' }}>{t.slug || t.id}</code>
             </p>
           </div>
-
-          {/* Save Button */}
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '6px' }}>
             <button
               onClick={handleSave}
               disabled={saveStatus === 'saving'}
               style={{
-                background: saveStatus === 'saved' ? '#238636' : saveStatus === 'error' ? '#b91c1c' : '#1f6feb',
-                color: '#fff', border: 'none', borderRadius: '8px',
-                padding: '10px 24px', fontSize: '0.9rem', fontWeight: 600,
+                background: saveBg,
+                color: '#fff',
+                border: 'none',
+                borderRadius: '8px',
+                padding: '10px 24px',
+                fontSize: '0.9rem',
+                fontWeight: 600,
                 cursor: saveStatus === 'saving' ? 'not-allowed' : 'pointer',
                 opacity: saveStatus === 'saving' ? 0.7 : 1,
-                transition: 'all 0.2s ease', minWidth: '140px',
+                transition: 'all 0.2s ease',
+                minWidth: '140px',
               }}
             >
               {saveStatus === 'saving' ? 'Saving...' : saveStatus === 'saved' ? '✓ Saved' : saveStatus === 'error' ? '✗ Error' : 'Save Changes'}
             </button>
-            {saveStatus === 'error' && (
-              <span style={{ fontSize: '0.75rem', color: '#f85149' }}>{errorMsg}</span>
-            )}
-            {saveStatus === 'saved' && (
-              <span style={{ fontSize: '0.75rem', color: '#3fb950' }}>All changes saved successfully</span>
-            )}
+            {saveStatus === 'error' && <span style={{ fontSize: '0.75rem', color: '#f85149' }}>{errorMsg}</span>}
+            {saveStatus === 'saved' && <span style={{ fontSize: '0.75rem', color: '#3fb950' }}>All changes saved successfully</span>}
           </div>
         </div>
       </div>
 
-      {/* Sections */}
-      <Section title="Basic Information" color="#58a6ff" isOpen={activeSection === 'Basic Information'} onToggle={() => setActiveSection('Basic Information')}>
-        <Field label="Tournament Name *">
-          <input style={inputStyle} value={form.name ?? ''} onChange={set('name')} placeholder="e.g. Summer Open 2026" required />
-        </Field>
-        <Field label="Location / Venue *">
-          <input style={inputStyle} value={form.location ?? ''} onChange={set('location')} placeholder="e.g. Ace Arena, Nairobi" required />
-        </Field>
-        <Field label="Tournament Start *">
-          <input style={inputStyle} type="datetime-local" value={form.startDate ?? ''} onChange={set('startDate')} required />
-        </Field>
-        <Field label="Tournament End *">
-          <input style={inputStyle} type="datetime-local" value={form.endDate ?? ''} onChange={set('endDate')} required />
-        </Field>
-        <Field label="Contact Email *">
-          <select 
-            style={{ ...selectStyle, marginBottom: '8px' }} 
-            value={contactEmailType} 
-            onChange={(e) => setContactEmailType(e.target.value as 'default' | 'custom')}
-          >
-            <option value="default">Default Host Email ({t.host?.email})</option>
-            <option value="custom">Custom Email...</option>
-          </select>
-          {contactEmailType === 'custom' && (
-            <input style={inputStyle} type="email" value={form.contactEmail ?? ''} onChange={set('contactEmail')} placeholder="organiser@tennis.com" required />
-          )}
-        </Field>
-        <Field label="Contact Phone *">
-          <input style={inputStyle} value={form.contactPhone ?? ''} onChange={set('contactPhone')} placeholder="+254 700 000 000" required />
-        </Field>
-      </Section>
+      <BasicInfoSection
+        isOpen={activeSection === 'Basic Information'}
+        onToggle={() => setActiveSection('Basic Information')}
+        form={form}
+        setField={setField}
+        contactEmailType={contactEmailType}
+        onContactEmailTypeChange={setContactEmailType}
+        hostEmail={t.host?.email}
+      />
 
-      <Section title="Registration & Categories" color="#d29922" isOpen={activeSection === 'Registration & Categories'} onToggle={() => setActiveSection('Registration & Categories')}>
-        <div style={{ gridColumn: '1 / -1', marginBottom: '16px' }}>
-          <label style={{ fontSize: '0.82rem', fontWeight: 600, color: '#8b949e', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '8px', display: 'block' }}>
-            Categories *
-          </label>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-            {DEFAULT_CATEGORIES.map(cat => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => toggleCategory(cat)}
-                style={{
-                  padding: '8px 16px', borderRadius: '20px', fontSize: '0.85rem', fontWeight: 500, border: '1px solid', cursor: 'pointer',
-                  background: categories.includes(cat) ? '#1f6feb' : '#0d1117',
-                  borderColor: categories.includes(cat) ? '#58a6ff' : 'rgba(255,255,255,0.1)',
-                  color: categories.includes(cat) ? '#fff' : '#8b949e',
-                }}
-              >
-                {cat}
-              </button>
-            ))}
-            {categories.filter(c => !DEFAULT_CATEGORIES.includes(c)).map(cat => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => toggleCategory(cat)}
-                style={{
-                  padding: '8px 16px', borderRadius: '20px', fontSize: '0.85rem', fontWeight: 500, border: '1px solid #58a6ff', cursor: 'pointer',
-                  background: '#1f6feb', color: '#fff',
-                }}
-              >
-                {cat}
-              </button>
-            ))}
-            {!showOtherCategory ? (
-              <button
-                type="button"
-                onClick={() => setShowOtherCategory(true)}
-                style={{
-                  padding: '8px 16px', borderRadius: '20px', fontSize: '0.85rem', fontWeight: 500, border: '1px dashed rgba(255,255,255,0.2)', cursor: 'pointer',
-                  background: '#0d1117', color: '#8b949e',
-                }}
-              >
-                + Other
-              </button>
-            ) : (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <input 
-                  type="text" 
-                  value={newCategory}
-                  onChange={(e) => setNewCategory(e.target.value)}
-                  placeholder="Custom Category"
-                  style={{ ...inputStyle, width: '150px', padding: '6px 12px', borderRadius: '20px' }}
-                  autoFocus
-                />
-                <button type="button" onClick={addCustomCategory} style={{ background: 'none', border: 'none', color: '#58a6ff', cursor: 'pointer', fontSize: '0.85rem', fontWeight: 600 }}>Add</button>
-                <button type="button" onClick={() => setShowOtherCategory(false)} style={{ background: 'none', border: 'none', color: '#8b949e', cursor: 'pointer', fontSize: '0.85rem' }}>Cancel</button>
-              </div>
-            )}
-          </div>
-        </div>
+      <RegistrationCategoriesSection
+        isOpen={activeSection === 'Registration & Categories'}
+        onToggle={() => setActiveSection('Registration & Categories')}
+        form={form}
+        setField={setField}
+        categories={categories}
+        onToggleCategory={toggleCategory}
+        onAddCustomCategory={addCustomCategory}
+      />
 
-        <Field label="Allow Multi-Category Registration *">
-          <select style={selectStyle} value={form.allowMultiCategory ?? 'false'} onChange={set('allowMultiCategory')}>
-            <option value="false">No (Single Category Only)</option>
-            <option value="true">Yes (Multiple Categories Allowed)</option>
-          </select>
-        </Field>
+      <FormatScoringSection
+        isOpen={activeSection === 'Format & Scoring Rules'}
+        onToggle={() => setActiveSection('Format & Scoring Rules')}
+        form={form}
+        setField={setField}
+        scoringRules={scoringRules}
+        onScoringChange={handleScoringChange}
+      />
 
-        <Field label="Registration Fee *">
-          <input style={inputStyle} type="number" value={form.registrationFee ?? ''} onChange={set('registrationFee')} placeholder="e.g. 50" min={0} required />
-        </Field>
+      <BrandingSection
+        isOpen={activeSection === 'Branding'}
+        onToggle={() => setActiveSection('Branding')}
+        form={form}
+        setField={setField}
+        onLogoUploaded={(url) => setForm((p) => ({ ...p, logoUrl: url }))}
+      />
 
-        <Field label="Registration Start Date & Time *">
-          <input style={inputStyle} type="datetime-local" value={form.registrationStart ?? ''} onChange={set('registrationStart')} required />
-        </Field>
-        
-        <Field label="Registration End Date & Time *">
-          <input style={inputStyle} type="datetime-local" value={form.registrationEnd ?? ''} onChange={set('registrationEnd')} required />
-        </Field>
-
-        <Field label="Max Teams" hint="Leave blank for unlimited">
-          <input style={inputStyle} type="number" value={form.maxTeams ?? ''} onChange={set('maxTeams')} placeholder="32" min={2} max={512} />
-        </Field>
-      </Section>
-
-      <Section title="Format & Scoring Rules" color="#3fb950" isOpen={activeSection === 'Format & Scoring Rules'} onToggle={() => setActiveSection('Format & Scoring Rules')}>
-        <Field label="Format Type *">
-          <select style={selectStyle} value={form.formatType ?? ''} onChange={set('formatType')} required>
-            <option value="Round Robin">Round Robin</option>
-            <option value="Knockout">Knockout</option>
-            <option value="Pool + Knockout">Pool + Knockout</option>
-          </select>
-        </Field>
-        
-        <Field label="Surface Type *">
-          <select style={selectStyle} value={form.surfaceType ?? ''} onChange={set('surfaceType')} required>
-            <option value="">Select surface...</option>
-            <option value="Hard">Hard Court</option>
-            <option value="Clay">Clay</option>
-            <option value="Grass">Grass</option>
-            <option value="Carpet">Carpet / Indoor</option>
-          </select>
-        </Field>
-        
-        <Field label="Match Duration (minutes)" hint="Max time per match before tiebreak">
-          <input style={inputStyle} type="number" value={form.matchDuration ?? ''} onChange={set('matchDuration')} placeholder="Optional" />
-        </Field>
-
-        <div style={{ gridColumn: '1 / -1', background: '#0d1117', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '10px', padding: '24px', marginTop: '12px' }}>
-          <h3 style={{ margin: '0 0 16px 0', fontSize: '0.85rem', fontWeight: 600, color: '#c9d1d9', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Scoring Configurator</h3>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
-            <Field label="Sets to Win">
-              <select name="setsToWin" value={scoringRules.setsToWin} onChange={handleScoringChange} style={selectStyle}>
-                <option value="1">1 Set</option>
-                <option value="2">2 Sets (Best of 3)</option>
-                <option value="3">3 Sets (Best of 5)</option>
-              </select>
-            </Field>
-            <Field label="Games per Set">
-              <select name="gamesPerSet" value={scoringRules.gamesPerSet} onChange={handleScoringChange} style={selectStyle}>
-                <option value="4">4 Games (Fast4)</option>
-                <option value="6">6 Games</option>
-                <option value="8">8 Games (Pro Set)</option>
-              </select>
-            </Field>
-            <Field label="Tiebreak At">
-              <select name="tiebreakAt" value={scoringRules.tiebreakAt} onChange={handleScoringChange} style={selectStyle}>
-                <option value="3">3-3</option>
-                <option value="4">4-4</option>
-                <option value="5">5-5</option>
-                <option value="6">6-6</option>
-                <option value="8">8-8</option>
-              </select>
-            </Field>
-            <Field label="Advantage Rules">
-              <select name="advantage" value={scoringRules.advantage} onChange={handleScoringChange} style={selectStyle}>
-                <option value="Standard">Standard (Ad)</option>
-                <option value="No-Ad">No-Ad</option>
-              </select>
-            </Field>
-          </div>
-        </div>
-      </Section>
-
-      <Section title="Branding" color="#bc8cff" isOpen={activeSection === 'Branding'} onToggle={() => setActiveSection('Branding')}>
-        <Field label="Tournament Flyer / Logo URL" hint="Upload flyer image or paste public URL">
-          <div style={{ display: 'flex', gap: '8px' }}>
-            <input style={inputStyle} value={form.logoUrl ?? ''} onChange={set('logoUrl')} placeholder="https://..." />
-            <label style={{
-              background: '#21262d', border: '1px solid rgba(255,255,255,0.1)', color: '#c9d1d9',
-              borderRadius: '6px', padding: '10px 14px', cursor: uploadingFlyer ? 'wait' : 'pointer', fontSize: '0.9rem',
-              display: 'flex', alignItems: 'center', minWidth: '80px', justifyContent: 'center'
-            }}>
-              {uploadingFlyer ? '...' : 'Upload'}
-              <input type="file" accept="image/*" style={{ display: 'none' }} disabled={uploadingFlyer} onChange={async (e) => {
-                if (e.target.files?.[0]) {
-                  setUploadingFlyer(true);
-                  const file = e.target.files[0];
-                  const formData = new FormData();
-                  formData.append('file', file);
-                  try {
-                    const res = await fetch('/api/upload', { method: 'POST', body: formData });
-                    const data = await res.json();
-                    if (data.success) {
-                      setForm(p => ({ ...p, logoUrl: data.url }));
-                    } else {
-                      alert('Upload failed: ' + data.error);
-                    }
-                  } catch (err) {
-                    alert('Upload error');
-                  } finally {
-                    setUploadingFlyer(false);
-                  }
-                }
-              }} />
-            </label>
-          </div>
-          {form.logoUrl && (
-            <div style={{ marginTop: '12px', background: '#000', padding: '16px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)', display: 'inline-block' }}>
-              <img src={form.logoUrl} alt="Preview" style={{ maxWidth: '200px', maxHeight: '200px', borderRadius: '4px', objectFit: 'contain' }} />
-            </div>
-          )}
-        </Field>
-        <Field label="Sponsor URL" hint="Link to primary sponsor page">
-          <input style={inputStyle} value={form.sponsorUrl ?? ''} onChange={set('sponsorUrl')} placeholder="https://..." />
-        </Field>
-      </Section>
-
-      {/* Sticky bottom save bar */}
-      <div style={{
-        position: 'sticky', bottom: 0, background: 'rgba(13,17,23,0.95)',
-        backdropFilter: 'blur(12px)', borderTop: '1px solid rgba(255,255,255,0.07)',
-        padding: '16px 0', display: 'flex', justifyContent: 'flex-end', gap: '12px',
-        marginTop: '32px',
-      }}>
+      <div
+        style={{
+          position: 'sticky',
+          bottom: 0,
+          background: 'rgba(13,17,23,0.95)',
+          backdropFilter: 'blur(12px)',
+          borderTop: '1px solid rgba(255,255,255,0.07)',
+          padding: '16px 0',
+          display: 'flex',
+          justifyContent: 'flex-end',
+          gap: '12px',
+          marginTop: '32px',
+        }}
+      >
         <button
           onClick={() => router.push(backPath)}
           style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.15)', color: '#8b949e', borderRadius: '7px', padding: '9px 20px', fontSize: '0.875rem', cursor: 'pointer' }}
@@ -538,11 +231,16 @@ export default function TournamentSettings({ params }: { params: Promise<{ id: s
           onClick={handleSave}
           disabled={saveStatus === 'saving'}
           style={{
-            background: saveStatus === 'saved' ? '#238636' : saveStatus === 'error' ? '#b91c1c' : '#1f6feb',
-            color: '#fff', border: 'none', borderRadius: '7px',
-            padding: '9px 24px', fontSize: '0.875rem', fontWeight: 600,
+            background: saveBg,
+            color: '#fff',
+            border: 'none',
+            borderRadius: '7px',
+            padding: '9px 24px',
+            fontSize: '0.875rem',
+            fontWeight: 600,
             cursor: saveStatus === 'saving' ? 'not-allowed' : 'pointer',
-            opacity: saveStatus === 'saving' ? 0.7 : 1, minWidth: '120px',
+            opacity: saveStatus === 'saving' ? 0.7 : 1,
+            minWidth: '120px',
           }}
         >
           {saveStatus === 'saving' ? 'Saving...' : saveStatus === 'saved' ? '✓ Saved' : 'Save Changes'}

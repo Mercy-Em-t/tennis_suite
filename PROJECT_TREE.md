@@ -1,8 +1,7 @@
 # Tennis Suite — Project Tree
 
-**Branch:** `work/reconciled-latest` (`a007e9f`) | **Generated:** 2026-12-22
-**Totals:** 452 directories, 792 files
-**Excluded:** `.git`, `node_modules`, `.next`, `.vercel`, `out`, `build`, `dist`, `.gradle`, `.turbo`, `coverage`, `.cache`
+> Regenerated on 2026-12-24 on branch `work/reconciled-latest` (excludes `node_modules/`, `.next/`, `.git/`, and local `.env` files).
+> Total: **494 directories**, **884 files**.
 
 ```text
 tennis-suite/
@@ -46,12 +45,6 @@ tennis-suite/
 │   │   │   │   ├── global_backlogs/
 │   │   │   │   │   └── universal_backlog.md
 │   │   │   │   ├── production_sprints/
-│   │   │   │   │   ├── SPRINT8/
-│   │   │   │   │   │   ├── walkthrough_area1.md
-│   │   │   │   │   │   ├── walkthrough_area2.md
-│   │   │   │   │   │   ├── walkthrough_area3.md
-│   │   │   │   │   │   ├── walkthrough_area4.md
-│   │   │   │   │   │   └── walkthrough_area5.md
 │   │   │   │   │   ├── sprint_01_cleanup/
 │   │   │   │   │   │   ├── backlogs.md
 │   │   │   │   │   │   ├── documentation.md
@@ -80,21 +73,27 @@ tennis-suite/
 │   │   │   │   │   │   ├── documentation.md
 │   │   │   │   │   │   ├── ip
 │   │   │   │   │   │   └── logs_list.md
-│   │   │   │   │   └── sprint_06/
-│   │   │   │   │       ├── backlogs.md
-│   │   │   │   │       ├── documentation.md
-│   │   │   │   │       ├── inaugural_checklist.md
-│   │   │   │   │       ├── inaugural_launch_checklist.md
-│   │   │   │   │       ├── inaugural_pilot_checklist.md
-│   │   │   │   │       ├── launch_checklist.md
-│   │   │   │   │       ├── launch_plan.md
-│   │   │   │   │       ├── launch_playbook.md
-│   │   │   │   │       ├── launch_protocol.md
-│   │   │   │   │       ├── launch_runbook.md
-│   │   │   │   │       ├── launch_runway.md
-│   │   │   │   │       ├── logs_list.md
-│   │   │   │   │       ├── pre_flight_checklist.md
-│   │   │   │   │       └── tasklist.md
+│   │   │   │   │   ├── sprint_06/
+│   │   │   │   │   │   ├── backlogs.md
+│   │   │   │   │   │   ├── documentation.md
+│   │   │   │   │   │   ├── inaugural_checklist.md
+│   │   │   │   │   │   ├── inaugural_launch_checklist.md
+│   │   │   │   │   │   ├── inaugural_pilot_checklist.md
+│   │   │   │   │   │   ├── launch_checklist.md
+│   │   │   │   │   │   ├── launch_plan.md
+│   │   │   │   │   │   ├── launch_playbook.md
+│   │   │   │   │   │   ├── launch_protocol.md
+│   │   │   │   │   │   ├── launch_runbook.md
+│   │   │   │   │   │   ├── launch_runway.md
+│   │   │   │   │   │   ├── logs_list.md
+│   │   │   │   │   │   ├── pre_flight_checklist.md
+│   │   │   │   │   │   └── tasklist.md
+│   │   │   │   │   └── SPRINT8/
+│   │   │   │   │       ├── walkthrough_area1.md
+│   │   │   │   │       ├── walkthrough_area2.md
+│   │   │   │   │       ├── walkthrough_area3.md
+│   │   │   │   │       ├── walkthrough_area4.md
+│   │   │   │   │       └── walkthrough_area5.md
 │   │   │   │   ├── validation_and_testing/
 │   │   │   │   │   ├── documentation.md
 │   │   │   │   │   ├── log.md
@@ -178,8 +177,8 @@ tennis-suite/
 │   │   │   │   │   ├── uml_dataflow.md
 │   │   │   │   │   ├── user_requirements.md
 │   │   │   │   │   ├── user_stories.md
-│   │   │   │   │   ├── vision_and_scope.md
-│   │   │   │   │   └── v_and_v_report.md
+│   │   │   │   │   ├── v_and_v_report.md
+│   │   │   │   │   └── vision_and_scope.md
 │   │   │   │   ├── sprint_20/
 │   │   │   │   │   ├── documentation.md
 │   │   │   │   │   ├── implementation_plan.md
@@ -261,22 +260,35 @@ tennis-suite/
 │   │   │   ├── -playerdb
 │   │   │   └── server_diagnostic_rounds.md
 │   │   ├── tutorial-basics/
+│   │   │   ├── _category_.json
 │   │   │   ├── congratulations.mdx
 │   │   │   ├── create-a-blog-post.mdx
 │   │   │   ├── create-a-document.mdx
 │   │   │   ├── create-a-page.mdx
 │   │   │   ├── deploy-your-site.mdx
-│   │   │   ├── markdown-features.mdx
-│   │   │   └── _category_.json
+│   │   │   └── markdown-features.mdx
 │   │   ├── tutorial-extras/
 │   │   │   ├── img/
 │   │   │   │   ├── docsVersionDropdown.png
 │   │   │   │   └── localeDropdown.png
+│   │   │   ├── _category_.json
 │   │   │   ├── manage-docs-versions.mdx
-│   │   │   ├── translate-your-site.mdx
-│   │   │   └── _category_.json
+│   │   │   └── translate-your-site.mdx
 │   │   ├── intro.mdx
 │   │   └── tournament-lifecycle.md
+│   ├── specs/
+│   │   ├── 00_AS_IS_SYSTEM_OVERVIEW.md
+│   │   ├── 00_PROJECT_TREE.md
+│   │   ├── 00_VERSION_AUDIT_AND_RECONCILIATION.md
+│   │   ├── 01_DATA_FIELDS_SPEC.md
+│   │   ├── 01B_DATA_FIELDS_REVIEW_AND_DECISIONS.md
+│   │   ├── 02_ALGORITHMS_SPEC.md
+│   │   ├── 03_BACKEND_ARCHITECTURE_SPEC.md
+│   │   ├── 04_API_CONTRACTS_SPEC.md
+│   │   ├── 05_NETWORK_AND_REALTIME_SPEC.md
+│   │   ├── 06_FRONTEND_SPEC.md
+│   │   ├── 07_LEAF_NODE_AUDIT.md
+│   │   └── README.md
 │   ├── src/
 │   │   ├── components/
 │   │   │   └── HomepageFeatures/
@@ -308,8 +320,8 @@ tennis-suite/
 │   │   └── README.md
 │   ├── static/
 │   │   ├── img/
-│   │   │   ├── docusaurus-social-card.jpg
 │   │   │   ├── docusaurus.png
+│   │   │   ├── docusaurus-social-card.jpg
 │   │   │   ├── favicon.ico
 │   │   │   ├── logo.svg
 │   │   │   ├── undraw_docusaurus_mountain.svg
@@ -318,8 +330,8 @@ tennis-suite/
 │   │   └── .nojekyll
 │   ├── .gitignore
 │   ├── docusaurus.config.ts
-│   ├── package-lock.json
 │   ├── package.json
+│   ├── package-lock.json
 │   ├── PWA_ARCHITECTURE.md
 │   ├── README.md
 │   ├── sidebars.ts
@@ -351,8 +363,8 @@ tennis-suite/
 ├── prisma/
 │   ├── dev.db
 │   ├── schema.prisma
-│   ├── seed-referee.ts
-│   └── seed.ts
+│   ├── seed.ts
+│   └── seed-referee.ts
 ├── public/
 │   ├── 3d-state-machine/
 │   │   ├── app.js
@@ -475,11 +487,11 @@ tennis-suite/
 │   │   │   │   └── token-swap/
 │   │   │   │       └── route.ts
 │   │   │   ├── broadcast/
+│   │   │   │   ├── [matchId]/
+│   │   │   │   │   └── route.ts
 │   │   │   │   ├── latest/
 │   │   │   │   │   └── route.ts
-│   │   │   │   ├── sse/
-│   │   │   │   │   └── route.ts
-│   │   │   │   └── [matchId]/
+│   │   │   │   └── sse/
 │   │   │   │       └── route.ts
 │   │   │   ├── checkout/
 │   │   │   │   ├── mpesa/
@@ -499,6 +511,8 @@ tennis-suite/
 │   │   │   │   └── tax-export/
 │   │   │   │       └── route.ts
 │   │   │   ├── contact/
+│   │   │   │   ├── __tests__/
+│   │   │   │   │   └── route.test.ts
 │   │   │   │   └── route.ts
 │   │   │   ├── crm/
 │   │   │   │   └── webhook/
@@ -607,10 +621,14 @@ tennis-suite/
 │   │   │   ├── payments/
 │   │   │   │   ├── mpesa/
 │   │   │   │   │   ├── callback/
+│   │   │   │   │   │   ├── __tests__/
+│   │   │   │   │   │   │   └── route.test.ts
 │   │   │   │   │   │   └── route.ts
 │   │   │   │   │   ├── status/
 │   │   │   │   │   │   └── route.ts
 │   │   │   │   │   ├── stkpush/
+│   │   │   │   │   │   ├── __tests__/
+│   │   │   │   │   │   │   └── route.test.ts
 │   │   │   │   │   │   └── route.ts
 │   │   │   │   │   └── route.ts
 │   │   │   │   └── stripe/
@@ -694,8 +712,6 @@ tennis-suite/
 │   │   │   │   └── sse/
 │   │   │   │       └── route.ts
 │   │   │   ├── tournaments/
-│   │   │   │   ├── active/
-│   │   │   │   │   └── route.ts
 │   │   │   │   ├── [id]/
 │   │   │   │   │   ├── bracket/
 │   │   │   │   │   │   ├── draft/
@@ -720,26 +736,28 @@ tennis-suite/
 │   │   │   │   │   ├── launch/
 │   │   │   │   │   │   └── route.ts
 │   │   │   │   │   ├── matches/
+│   │   │   │   │   │   ├── [matchId]/
+│   │   │   │   │   │   │   ├── auto-dispatch/
+│   │   │   │   │   │   │   │   └── route.ts
+│   │   │   │   │   │   │   ├── call-referee/
+│   │   │   │   │   │   │   │   └── route.ts
+│   │   │   │   │   │   │   ├── forfeit/
+│   │   │   │   │   │   │   │   └── route.ts
+│   │   │   │   │   │   │   ├── incident/
+│   │   │   │   │   │   │   │   └── route.ts
+│   │   │   │   │   │   │   ├── intervention/
+│   │   │   │   │   │   │   │   └── route.ts
+│   │   │   │   │   │   │   ├── override/
+│   │   │   │   │   │   │   │   └── route.ts
+│   │   │   │   │   │   │   └── score/
+│   │   │   │   │   │   │       └── route.ts
 │   │   │   │   │   │   ├── assign/
 │   │   │   │   │   │   │   └── route.ts
-│   │   │   │   │   │   ├── generate/
-│   │   │   │   │   │   │   └── route.ts
-│   │   │   │   │   │   └── [matchId]/
-│   │   │   │   │   │       ├── auto-dispatch/
-│   │   │   │   │   │       │   └── route.ts
-│   │   │   │   │   │       ├── call-referee/
-│   │   │   │   │   │       │   └── route.ts
-│   │   │   │   │   │       ├── forfeit/
-│   │   │   │   │   │       │   └── route.ts
-│   │   │   │   │   │       ├── incident/
-│   │   │   │   │   │       │   └── route.ts
-│   │   │   │   │   │       ├── intervention/
-│   │   │   │   │   │       │   └── route.ts
-│   │   │   │   │   │       ├── override/
-│   │   │   │   │   │       │   └── route.ts
-│   │   │   │   │   │       └── score/
-│   │   │   │   │   │           └── route.ts
+│   │   │   │   │   │   └── generate/
+│   │   │   │   │   │       └── route.ts
 │   │   │   │   │   ├── pools/
+│   │   │   │   │   │   ├── [poolId]/
+│   │   │   │   │   │   │   └── route.ts
 │   │   │   │   │   │   ├── add/
 │   │   │   │   │   │   │   └── route.ts
 │   │   │   │   │   │   ├── approve/
@@ -762,8 +780,6 @@ tennis-suite/
 │   │   │   │   │   │   │   └── route.ts
 │   │   │   │   │   │   ├── submit/
 │   │   │   │   │   │   │   └── route.ts
-│   │   │   │   │   │   ├── [poolId]/
-│   │   │   │   │   │   │   └── route.ts
 │   │   │   │   │   │   └── route.ts
 │   │   │   │   │   ├── register/
 │   │   │   │   │   │   └── route.ts
@@ -785,8 +801,12 @@ tennis-suite/
 │   │   │   │   │   └── route.ts
 │   │   │   │   ├── __tests__/
 │   │   │   │   │   └── route.test.ts
+│   │   │   │   ├── active/
+│   │   │   │   │   └── route.ts
 │   │   │   │   └── route.ts
 │   │   │   ├── upload/
+│   │   │   │   ├── __tests__/
+│   │   │   │   │   └── route.test.ts
 │   │   │   │   └── route.ts
 │   │   │   ├── upsell/
 │   │   │   │   └── route.ts
@@ -823,6 +843,8 @@ tennis-suite/
 │   │   │   │   │   ├── page.tsx
 │   │   │   │   │   └── useBroadcasterState.ts
 │   │   │   │   ├── delegate/
+│   │   │   │   │   ├── [tournamentId]/
+│   │   │   │   │   │   └── page.tsx
 │   │   │   │   │   ├── audit/
 │   │   │   │   │   │   ├── page.module.css
 │   │   │   │   │   │   └── page.tsx
@@ -837,8 +859,6 @@ tennis-suite/
 │   │   │   │   │   ├── operations/
 │   │   │   │   │   │   └── page.tsx
 │   │   │   │   │   ├── settings/
-│   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   ├── [tournamentId]/
 │   │   │   │   │   │   └── page.tsx
 │   │   │   │   │   ├── layout.tsx
 │   │   │   │   │   ├── page.module.css
@@ -864,9 +884,9 @@ tennis-suite/
 │   │   │   │   │   ├── profile/
 │   │   │   │   │   │   └── page.tsx
 │   │   │   │   │   ├── tournaments/
-│   │   │   │   │   │   ├── history/
+│   │   │   │   │   │   ├── [id]/
 │   │   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   │   └── [id]/
+│   │   │   │   │   │   └── history/
 │   │   │   │   │   │       └── page.tsx
 │   │   │   │   │   ├── umpire/
 │   │   │   │   │   │   ├── [tournamentId]/
@@ -889,39 +909,39 @@ tennis-suite/
 │   │   │   │   │   ├── page.tsx
 │   │   │   │   │   └── referee.module.css
 │   │   │   │   ├── tournaments/
+│   │   │   │   │   ├── [id]/
+│   │   │   │   │   │   ├── bracket/
+│   │   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   │   ├── dispatcher/
+│   │   │   │   │   │   │   ├── dispatcher-components.tsx
+│   │   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   │   ├── financials/
+│   │   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   │   ├── matches/
+│   │   │   │   │   │   │   └── [matchId]/
+│   │   │   │   │   │   │       ├── override/
+│   │   │   │   │   │   │       │   └── page.tsx
+│   │   │   │   │   │   │       └── score/
+│   │   │   │   │   │   │           └── page.tsx
+│   │   │   │   │   │   ├── operations/
+│   │   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   │   ├── pools/
+│   │   │   │   │   │   │   ├── dnd-components.tsx
+│   │   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   │   ├── settings/
+│   │   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   │   ├── staff/
+│   │   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   │   ├── DuringTournamentView.tsx
+│   │   │   │   │   │   ├── page.tsx
+│   │   │   │   │   │   ├── PostTournamentView.tsx
+│   │   │   │   │   │   ├── preTournament.module.css
+│   │   │   │   │   │   └── PreTournamentView.tsx
 │   │   │   │   │   ├── create/
 │   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   ├── marshall/
-│   │   │   │   │   │   ├── marshall.module.css
-│   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   └── [id]/
-│   │   │   │   │       ├── bracket/
-│   │   │   │   │       │   └── page.tsx
-│   │   │   │   │       ├── dispatcher/
-│   │   │   │   │       │   ├── dispatcher-components.tsx
-│   │   │   │   │       │   └── page.tsx
-│   │   │   │   │       ├── financials/
-│   │   │   │   │       │   └── page.tsx
-│   │   │   │   │       ├── matches/
-│   │   │   │   │       │   └── [matchId]/
-│   │   │   │   │       │       ├── override/
-│   │   │   │   │       │       │   └── page.tsx
-│   │   │   │   │       │       └── score/
-│   │   │   │   │       │           └── page.tsx
-│   │   │   │   │       ├── operations/
-│   │   │   │   │       │   └── page.tsx
-│   │   │   │   │       ├── pools/
-│   │   │   │   │       │   ├── dnd-components.tsx
-│   │   │   │   │       │   └── page.tsx
-│   │   │   │   │       ├── settings/
-│   │   │   │   │       │   └── page.tsx
-│   │   │   │   │       ├── staff/
-│   │   │   │   │       │   └── page.tsx
-│   │   │   │   │       ├── DuringTournamentView.tsx
-│   │   │   │   │       ├── page.tsx
-│   │   │   │   │       ├── PostTournamentView.tsx
-│   │   │   │   │       ├── preTournament.module.css
-│   │   │   │   │       └── PreTournamentView.tsx
+│   │   │   │   │   └── marshall/
+│   │   │   │   │       ├── marshall.module.css
+│   │   │   │   │       └── page.tsx
 │   │   │   │   ├── validation/
 │   │   │   │   │   ├── page.tsx
 │   │   │   │   │   └── validation.module.css
@@ -1065,12 +1085,56 @@ tennis-suite/
 │   │   │   ├── AnimatedSections.tsx
 │   │   │   ├── MarketingFooter.tsx
 │   │   │   └── MarketingNavbar.tsx
+│   │   ├── player/
+│   │   │   ├── hub/
+│   │   │   │   ├── DiscoverTournamentsSection.tsx
+│   │   │   │   ├── GamificationCard.tsx
+│   │   │   │   ├── MyTournamentsSection.tsx
+│   │   │   │   ├── PlayerHubHeader.tsx
+│   │   │   │   ├── QuickJoinModal.tsx
+│   │   │   │   └── UmpireClaimCard.tsx
+│   │   │   └── tournament/
+│   │   │       ├── MatchDetailModal.tsx
+│   │   │       ├── MatchHubTimeline.tsx
+│   │   │       ├── PlayerLiveTournamentView.tsx
+│   │   │       ├── PlayerPerformanceSidebar.tsx
+│   │   │       ├── PlayerPreTournamentView.tsx
+│   │   │       └── sandboxMocks.ts
+│   │   ├── referee/
+│   │   │   └── arena/
+│   │   │       ├── LiveScoringArena.tsx
+│   │   │       ├── MatchStateViews.tsx
+│   │   │       ├── NetworkStatusPill.tsx
+│   │   │       └── RefereeControlPanelModal.tsx
 │   │   ├── tennis/
+│   │   │   ├── factory/
+│   │   │   │   ├── CustomCategoryModal.tsx
+│   │   │   │   ├── FactorySteps.tsx
+│   │   │   │   └── FactorySuccessView.tsx
 │   │   │   ├── DrawViewer.tsx
 │   │   │   ├── PlayerPassport.module.css
 │   │   │   ├── PlayerPassport.tsx
 │   │   │   ├── TournamentFactory.module.css
 │   │   │   └── TournamentFactory.tsx
+│   │   ├── tournaments/
+│   │   │   ├── pools/
+│   │   │   │   ├── PoolsEmptyState.tsx
+│   │   │   │   ├── PoolsFilterBar.tsx
+│   │   │   │   ├── PoolsKnockoutDraftSection.tsx
+│   │   │   │   └── PoolsWorkspaceHeader.tsx
+│   │   │   ├── pre-tournament/
+│   │   │   │   ├── LaunchStageCard.tsx
+│   │   │   │   ├── PoolsAndScheduleStages.tsx
+│   │   │   │   ├── RegistrationStageCard.tsx
+│   │   │   │   ├── RosterBucket.tsx
+│   │   │   │   ├── RosterBulkImport.tsx
+│   │   │   │   └── types.ts
+│   │   │   └── settings/
+│   │   │       ├── BasicInfoSection.tsx
+│   │   │       ├── BrandingSection.tsx
+│   │   │       ├── FormatScoringSection.tsx
+│   │   │       ├── RegistrationCategoriesSection.tsx
+│   │   │       └── SettingsPrimitives.tsx
 │   │   ├── ui/
 │   │   │   ├── Badge.module.css
 │   │   │   ├── Badge.tsx
@@ -1098,6 +1162,8 @@ tennis-suite/
 │   │   └── useOfflineQueue.ts
 │   ├── lib/
 │   │   ├── auth/
+│   │   │   ├── __tests__/
+│   │   │   │   └── require-auth.test.ts
 │   │   │   ├── password.ts
 │   │   │   └── require-auth.ts
 │   │   ├── cache/
@@ -1150,21 +1216,51 @@ tennis-suite/
 │   │   │   ├── SessionModule.ts
 │   │   │   ├── TransportModule.ts
 │   │   │   └── types.ts
+│   │   ├── player/
+│   │   │   ├── __tests__/
+│   │   │   │   └── hubHelpers.test.ts
+│   │   │   └── hubHelpers.ts
 │   │   ├── prisma/
+│   │   │   ├── __tests__/
+│   │   │   │   ├── db-integration.test.ts
+│   │   │   │   └── tenantAwarePrisma.test.ts
 │   │   │   └── tenantAwarePrisma.ts
 │   │   ├── resilience/
 │   │   │   ├── EdgeClientModule.ts
 │   │   │   ├── OfflineSyncManager.ts
 │   │   │   ├── StateRehydrationModule.ts
 │   │   │   └── SyncReconciliationModule.ts
+│   │   ├── sandbox/
+│   │   │   ├── __tests__/
+│   │   │   │   └── gate.test.ts
+│   │   │   └── gate.ts
+│   │   ├── schemas/
+│   │   │   ├── __tests__/
+│   │   │   │   └── schemas.test.ts
+│   │   │   └── index.ts
 │   │   ├── services/
 │   │   │   ├── hostService.ts
 │   │   │   └── managerService.ts
+│   │   ├── storage/
+│   │   │   └── upload.ts
 │   │   ├── stubs/
 │   │   │   ├── calendar_service.stub.ts
 │   │   │   ├── index.ts
 │   │   │   ├── notification_service.stub.ts
 │   │   │   └── payment_processor.stub.ts
+│   │   ├── tournaments/
+│   │   │   ├── __tests__/
+│   │   │   │   ├── factoryValidation.test.ts
+│   │   │   │   ├── playerStats.test.ts
+│   │   │   │   ├── poolsWorkspace.test.ts
+│   │   │   │   ├── rosterImport.test.ts
+│   │   │   │   └── settingsForm.test.ts
+│   │   │   ├── exportPoolsPdf.ts
+│   │   │   ├── factoryValidation.ts
+│   │   │   ├── playerStats.ts
+│   │   │   ├── poolsWorkspace.ts
+│   │   │   ├── rosterImport.ts
+│   │   │   └── settingsForm.ts
 │   │   ├── auth.ts
 │   │   ├── email.ts
 │   │   ├── eventEmitter.ts
@@ -1215,6 +1311,37 @@ tennis-suite/
 │   ├── tournament_factory_and_registration_fixes.md
 │   └── tournament_pre_management_flow_and_staffing.md
 ├── watch-app/
+│   ├── .gradle/
+│   │   ├── 8.9/
+│   │   │   ├── checksums/
+│   │   │   │   ├── checksums.lock
+│   │   │   │   ├── md5-checksums.bin
+│   │   │   │   └── sha1-checksums.bin
+│   │   │   ├── dependencies-accessors/
+│   │   │   │   └── gc.properties
+│   │   │   ├── executionHistory/
+│   │   │   │   └── executionHistory.lock
+│   │   │   ├── fileChanges/
+│   │   │   │   └── last-build.bin
+│   │   │   ├── fileHashes/
+│   │   │   │   └── fileHashes.lock
+│   │   │   └── gc.properties
+│   │   ├── 9.2.0/
+│   │   │   ├── checksums/
+│   │   │   │   ├── checksums.lock
+│   │   │   │   ├── md5-checksums.bin
+│   │   │   │   └── sha1-checksums.bin
+│   │   │   ├── fileChanges/
+│   │   │   │   └── last-build.bin
+│   │   │   ├── fileHashes/
+│   │   │   │   ├── fileHashes.bin
+│   │   │   │   └── fileHashes.lock
+│   │   │   └── gc.properties
+│   │   ├── buildOutputCleanup/
+│   │   │   ├── buildOutputCleanup.lock
+│   │   │   └── cache.properties
+│   │   └── vcs-1/
+│   │       └── gc.properties
 │   ├── app/
 │   │   ├── src/
 │   │   │   └── main/
@@ -1225,21 +1352,27 @@ tennis-suite/
 │   │   │       │               └── MainActivity.kt
 │   │   │       └── AndroidManifest.xml
 │   │   └── build.gradle.kts
+│   ├── build/
+│   │   └── reports/
+│   │       └── problems/
+│   │           └── problems-report.html
 │   ├── build.gradle.kts
 │   └── settings.gradle.kts
-├── .env
+├── .env.example
 ├── .gitignore
 ├── AGENTS.md
 ├── BACKLOG.md
 ├── CLAUDE.md
 ├── dev.db
+├── docker-compose.yml
 ├── DOCS_AND_CLEANUP_SUMMARY.md
 ├── eslint.config.mjs
 ├── implementation_plan.md
-├── next-env.d.ts
 ├── next.config.ts
-├── package-lock.json
+├── next-env.d.ts
 ├── package.json
+├── package-lock.json
+├── PROJECT_TREE.md
 ├── README.md
 ├── sentry.client.config.ts
 ├── sentry.server.config.ts
@@ -1251,4 +1384,3 @@ tennis-suite/
 ├── vercel.json
 └── vitest.config.ts
 ```
-

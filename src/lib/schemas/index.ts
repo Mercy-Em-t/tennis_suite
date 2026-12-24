@@ -142,12 +142,15 @@ function safeJsonParse(raw: string | null | undefined): unknown {
   }
 }
 
-export function safeParseScoreState(
-  raw: string | null | undefined
-): ScoreStateDTO | null {
-  const parsed = safeJsonParse(raw);
-  if (parsed === undefined) return null;
-  const result = ScoreStateSchema.safeParse(parsed);
+export function safeParseScoreState(raw: unknown): ScoreStateDTO | null {
+  const candidate =
+    typeof raw === 'string'
+      ? safeJsonParse(raw)
+      : raw && typeof raw === 'object'
+        ? raw
+        : undefined;
+  if (candidate === undefined) return null;
+  const result = ScoreStateSchema.safeParse(candidate);
   return result.success ? result.data : null;
 }
 
