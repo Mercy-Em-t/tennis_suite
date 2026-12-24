@@ -9,7 +9,11 @@
     "lint": "eslint",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:push": "prisma db push",
+    "test:db": "vitest run src/lib/prisma/__tests__/db-integration.test.ts"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
