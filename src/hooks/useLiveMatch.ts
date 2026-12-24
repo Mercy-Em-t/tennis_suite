@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { TennisScoreState, createInitialScoreState } from '@/lib/engine/scoring';
+import { safeParseScoreState } from '@/lib/schemas';
 
 export interface LiveMatchData {
   matchId: string;
@@ -32,8 +33,8 @@ export function useLiveMatch() {
       .then(r => r.json())
       .then(d => {
         if (d.success && d.matchId) {
-          let parsed: TennisScoreState = createInitialScoreState();
-          try { parsed = typeof d.scoreState === 'string' ? JSON.parse(d.scoreState) : d.scoreState; } catch(e) {}
+          const parsed: TennisScoreState =
+            safeParseScoreState(d.scoreState) ?? createInitialScoreState();
 
           setData({
             matchId: d.matchId,
@@ -54,7 +55,9 @@ export function useLiveMatch() {
 
     es.addEventListener('score_update', (event: MessageEvent) => {
       const now = Date.now();
-      setLatencyMs(now - lastEventTimeRef.current);
+      if (lastEventTimeRef.current > 0) {
+        setLatencyMs(now - lastEventTimeRef.current);
+      }
       lastEventTimeRef.current = now;
 
       try {

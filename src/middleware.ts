@@ -24,7 +24,11 @@ async function logUnauthorizedAccess(req: NextRequest, role: string, sub: string
     const baseUrl = req.nextUrl.origin;
     await fetch(`${baseUrl}/api/audit`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'x-internal-audit-secret':
+          process.env.INTERNAL_AUDIT_SECRET || process.env.JWT_SECRET || '',
+      },
       body: JSON.stringify(auditPayload),
       signal: AbortSignal.timeout(1500),
     });

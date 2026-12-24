@@ -12,18 +12,23 @@ export async function POST(request: Request) {
     const currentSession = await verifyToken(token);
     if (!currentSession) return new NextResponse('Invalid Session Signature', { status: 401 });
 
-    const { targetRole } = await request.json(); // e.g., "UMPIRE"
+    const { targetRole } = await request.json();
+    if (typeof targetRole !== 'string' || !targetRole.trim()) {
+      return new NextResponse('Invalid target role', { status: 400 });
+    }
+    const normalizedTarget = targetRole.trim().toUpperCase();
 
-    // 1. Assert Legal Boundary: Verify user actually holds this alternate role permission
+    // 1. Assert Legal Boundary: only APPROVED staff assignments may swap roles
     const staffProfile = await prisma.staff.findFirst({
       where: {
         userId: currentSession.sub,
-        role: targetRole,
+        role: normalizedTarget,
+        status: 'APPROVED',
         tournamentId: currentSession.context.activeTournamentId || undefined,
-      }
+      },
     });
 
-    if (!staffProfile && targetRole !== 'PLAYER') {
+    if (!staffProfile && normalizedTarget !== 'PLAYER') {
       return new NextResponse('Access Violation: Role claims denied at data layer', { status: 403 });
     }
 
@@ -32,9 +37,9 @@ export async function POST(request: Request) {
       ...currentSession,
       context: {
         ...currentSession.context,
-        activeRole: targetRole,
-        assignedCourtId: null // We don't track courtId on staff directly, assuming null unless passed in
-      }
+        activeRole: normalizedTarget,
+        assignedCourtId: null,
+      },
     };
 
     const newJwtString = await signToken(freshlyMintedPayload);
@@ -46,10 +51,10 @@ export async function POST(request: Request) {
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'lax',
       path: '/',
-      maxAge: 60 * 60 * 24
+      maxAge: 60 * 60 * 24,
     });
 
-    return NextResponse.json({ success: true, activeRole: targetRole });
+    return NextResponse.json({ success: true, activeRole: normalizedTarget });
   } catch (error) {
     console.error(error);
     return new NextResponse('Internal Token Exchange Interruption Fault', { status: 500 });

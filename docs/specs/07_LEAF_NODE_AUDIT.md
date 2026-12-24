@@ -17,7 +17,7 @@
 
 ## Recommended Traversal Strategy: Hybrid (Top-Level BFS → Per-Domain DFS)
 
-1. ~~Domain 0: Repo Root~~ → 2. ~~`prisma/`~~ → 3. ~~`src/ (root)`~~ → 4. ~~`src/lib/`~~ → **5. `src/hooks/` (NEXT)** → 6. `src/app/api/` → 7. `src/components/` → 8. `src/app/(marketing)/` → 9. `src/app/app/` → 10. `src/app/ (other)` → 11. `scripts/`.
+1. ~~Domain 0: Repo Root~~ → 2. ~~`prisma/`~~ → 3. ~~`src/ (root)`~~ → 4. ~~`src/lib/`~~ → 5. ~~`src/hooks/`~~ → **6. `src/app/api/` (Batch 5A done, 5B next)** → 7. `src/components/` → 8. `src/app/(marketing)/` → 9. `src/app/app/` → 10. `src/app/ (other)` → 11. `scripts/`.
 
 ## Domain Summary
 
@@ -157,8 +157,8 @@
 
 | # | File | Lines | Kind | Status | Notes |
 |---:|---|---:|---|---|---|
-| 1 | `src/hooks/useLiveMatch.ts` | 67 | MODULE | [ ] Pending |  |
-| 2 | `src/hooks/useOfflineQueue.ts` | 148 | MODULE | [ ] Pending |  |
+| 1 | `src/hooks/useLiveMatch.ts` | 70 | MODULE | [x] REFACTOR | Done (Domain 4): uses `safeParseScoreState` + fixes first-event latency spike. |
+| 2 | `src/hooks/useOfflineQueue.ts` | 148 | MODULE | [x] KEEP | Active IndexedDB offline scoring queue (referee & umpire arenas). |
 
 ## `src/app/api/` (166 files)
 
@@ -173,26 +173,27 @@
 | 7 | `src/app/api/ai/storytelling/route.ts` | 31 | API_ROUTE | [ ] Pending |  |
 | 8 | `src/app/api/archive/match/score/route.ts` | 81 | API_ROUTE | [ ] Pending |  |
 | 9 | `src/app/api/archive/route.ts` | 57 | API_ROUTE | [ ] Pending |  |
-| 10 | `src/app/api/audit/route.ts` | 25 | API_ROUTE | [ ] Pending |  |
-| 11 | `src/app/api/auth/guest-register/route.ts` | 96 | API_ROUTE | [ ] Pending |  |
-| 12 | `src/app/api/auth/login/route.ts` | 93 | API_ROUTE | [ ] Pending |  |
-| 13 | `src/app/api/auth/onboard-host/route.ts` | 74 | API_ROUTE | [ ] Pending |  |
-| 14 | `src/app/api/auth/register/route.ts` | 94 | API_ROUTE | [ ] Pending |  |
-| 15 | `src/app/api/auth/signout/route.ts` | 12 | API_ROUTE | [ ] Pending |  |
-| 16 | `src/app/api/auth/sso/club/route.ts` | 23 | API_ROUTE | [ ] Pending |  |
-| 17 | `src/app/api/auth/token-swap/route.ts` | 48 | API_ROUTE | [ ] Pending |  |
+| 10 | `src/app/api/audit/route.ts` | 48 | API_ROUTE | [x] REFACTOR | Done (Batch 5A): added `apiLimiter` + requires `x-internal-audit-secret` or valid JWT session cookie. |
+| 11 | `src/app/api/auth/__tests__/security.test.ts` | 88 | TEST | [x] KEEP | Added in Batch 5A: verifies `guest-register` 409 takeover block & `token-swap` `status: 'APPROVED'`. |
+| 12 | `src/app/api/auth/guest-register/route.ts` | 121 | API_ROUTE | [x] REFACTOR | Done (Batch 5A): CRITICAL account takeover fixed (returns 409 on existing email), rate limited, uses `signToken`/`hashPassword`/`randomBytes`. |
+| 13 | `src/app/api/auth/login/route.ts` | 93 | API_ROUTE | [x] KEEP | Rate limited (`loginLimiter`), bcrypt verify, generic errors. |
+| 14 | `src/app/api/auth/onboard-host/route.ts` | 86 | API_ROUTE | [x] REFACTOR | Done (Batch 5A): added `apiLimiter` + email normalization. |
+| 15 | `src/app/api/auth/register/route.ts` | 109 | API_ROUTE | [x] REFACTOR | Done (Batch 5A): added `apiLimiter`, email normalization & 8-char password minimum. |
+| 16 | `src/app/api/auth/signout/route.ts` | 12 | API_ROUTE | [x] KEEP | Clean cookie clear (`httpOnly`, `sameSite: strict`). |
+| 17 | `src/app/api/auth/sso/club/route.ts` | 23 | API_ROUTE | [x] DELETE | Done (Batch 5A): mock `"Club Member X"` SSO endpoint (0 refs). |
+| 18 | `src/app/api/auth/token-swap/route.ts` | 58 | API_ROUTE | [x] REFACTOR | Done (Batch 5A): validates/uppercases `targetRole` & enforces `status: 'APPROVED'`. |
 | 18 | `src/app/api/broadcast/[matchId]/route.ts` | 58 | API_ROUTE | [ ] Pending |  |
 | 19 | `src/app/api/broadcast/latest/route.ts` | 27 | API_ROUTE | [ ] Pending |  |
 | 20 | `src/app/api/broadcast/sse/route.ts` | 78 | API_ROUTE | [ ] Pending |  |
-| 21 | `src/app/api/checkout/mpesa/callback/route.ts` | 40 | API_ROUTE | [ ] Pending |  |
-| 22 | `src/app/api/checkout/process/route.ts` | 169 | API_ROUTE | [ ] Pending |  |
-| 23 | `src/app/api/checkout/session/route.ts` | 113 | API_ROUTE | [ ] Pending |  |
+| 21 | `src/app/api/checkout/mpesa/callback/route.ts` | 52 | API_ROUTE | [x] REFACTOR | Done (Batch 5A): fail-closed `503` if `GATEWAY_WEBHOOK_SECRET` unset + `source_reference` check. Flagged: legacy Daraja island (with `checkout/process` & `lib/mpesa.ts`). |
+| 22 | `src/app/api/checkout/process/route.ts` | 169 | API_ROUTE | [x] KEEP | Auth-gated legacy Daraja checkout (0 UI refs); candidate for future deletion with `checkout/mpesa/callback` & `lib/mpesa.ts`. |
+| 23 | `src/app/api/checkout/session/route.ts` | 113 | API_ROUTE | [x] KEEP | Auth + `checkoutLimiter` active Stripe checkout endpoint. |
 | 24 | `src/app/api/compliance/archive-and-prune/route.ts` | 44 | API_ROUTE | [ ] Pending |  |
 | 25 | `src/app/api/compliance/isolation-scan/route.ts` | 39 | API_ROUTE | [ ] Pending |  |
 | 26 | `src/app/api/compliance/ledger-verify/route.ts` | 45 | API_ROUTE | [ ] Pending |  |
 | 27 | `src/app/api/compliance/tax-export/route.ts` | 34 | API_ROUTE | [ ] Pending |  |
-| 28 | `src/app/api/contact/__tests__/route.test.ts` | 60 | TEST | [ ] Pending |  |
-| 29 | `src/app/api/contact/route.ts` | 49 | API_ROUTE | [ ] Pending |  |
+| 28 | `src/app/api/contact/__tests__/route.test.ts` | 60 | TEST | [x] KEEP | Verified unit tests (Phase 5). |
+| 29 | `src/app/api/contact/route.ts` | 49 | API_ROUTE | [x] KEEP | Hardened with `apiLimiter`, Zod, `escapeHtml`, `tms-mail` (Phase 5). |
 | 30 | `src/app/api/crm/webhook/route.ts` | 28 | API_ROUTE | [ ] Pending |  |
 | 31 | `src/app/api/cron/flush-scores/route.ts` | 62 | API_ROUTE | [ ] Pending |  |
 | 32 | `src/app/api/delegate/override/route.ts` | 77 | API_ROUTE | [ ] Pending |  |
@@ -239,13 +240,13 @@
 | 73 | `src/app/api/operations/shift-handover/route.ts` | 34 | API_ROUTE | [ ] Pending |  |
 | 74 | `src/app/api/operations/stream/route.ts` | 36 | API_ROUTE | [ ] Pending |  |
 | 75 | `src/app/api/osi/message/route.ts` | 31 | API_ROUTE | [ ] Pending |  |
-| 76 | `src/app/api/payments/mpesa/callback/__tests__/route.test.ts` | 112 | TEST | [ ] Pending |  |
-| 77 | `src/app/api/payments/mpesa/callback/route.ts` | 115 | API_ROUTE | [ ] Pending |  |
-| 78 | `src/app/api/payments/mpesa/route.ts` | 22 | API_ROUTE | [ ] Pending |  |
-| 79 | `src/app/api/payments/mpesa/status/route.ts` | 25 | API_ROUTE | [ ] Pending |  |
-| 80 | `src/app/api/payments/mpesa/stkpush/__tests__/route.test.ts` | 76 | TEST | [ ] Pending |  |
-| 81 | `src/app/api/payments/mpesa/stkpush/route.ts` | 75 | API_ROUTE | [ ] Pending |  |
-| 82 | `src/app/api/payments/stripe/route.ts` | 21 | API_ROUTE | [ ] Pending |  |
+| 76 | `src/app/api/payments/mpesa/callback/__tests__/route.test.ts` | 112 | TEST | [x] KEEP | Verified unit tests (Phase 1). |
+| 77 | `src/app/api/payments/mpesa/callback/route.ts` | 115 | API_ROUTE | [x] KEEP | Fail-closed secret, Zod, atomic idempotent `$transaction` (Phase 1). |
+| 78 | `src/app/api/payments/mpesa/route.ts` | 22 | API_ROUTE | [x] DELETE | Done (Batch 5A): mock STK push (0 refs; real route is `stkpush`). |
+| 79 | `src/app/api/payments/mpesa/status/route.ts` | 25 | API_ROUTE | [x] KEEP | Active checkout polling route (`checkout/page.tsx`). |
+| 80 | `src/app/api/payments/mpesa/stkpush/__tests__/route.test.ts` | 76 | TEST | [x] KEEP | Verified unit tests (Phase 5). |
+| 81 | `src/app/api/payments/mpesa/stkpush/route.ts` | 75 | API_ROUTE | [x] KEEP | Hardened with `checkoutLimiter`, Zod, fail-closed `503` (Phase 5). |
+| 82 | `src/app/api/payments/stripe/route.ts` | 21 | API_ROUTE | [x] DELETE | Done (Batch 5A): mock Stripe redirect (0 refs; real route is `checkout/session`). |
 | 83 | `src/app/api/player/dashboard/route.ts` | 99 | API_ROUTE | [ ] Pending |  |
 | 84 | `src/app/api/player/history/route.ts` | 72 | API_ROUTE | [ ] Pending |  |
 | 85 | `src/app/api/player/tournaments/[id]/categories/route.ts` | 62 | API_ROUTE | [ ] Pending |  |
@@ -263,13 +264,13 @@
 | 97 | `src/app/api/referee/matches/[id]/umpire-pin/route.ts` | 34 | API_ROUTE | [ ] Pending |  |
 | 98 | `src/app/api/revenue/distribute/route.ts` | 32 | API_ROUTE | [ ] Pending |  |
 | 99 | `src/app/api/reviews/route.ts` | 16 | API_ROUTE | [ ] Pending |  |
-| 100 | `src/app/api/sandbox/compliance/route.ts` | 99 | API_ROUTE | [ ] Pending |  |
-| 101 | `src/app/api/sandbox/delegate/route.ts` | 66 | API_ROUTE | [ ] Pending |  |
-| 102 | `src/app/api/sandbox/hardcode/route.ts` | 98 | API_ROUTE | [ ] Pending |  |
-| 103 | `src/app/api/sandbox/operations/route.ts` | 62 | API_ROUTE | [ ] Pending |  |
-| 104 | `src/app/api/sandbox/play6ump/route.ts` | 60 | API_ROUTE | [ ] Pending |  |
-| 105 | `src/app/api/sandbox/score/route.ts` | 42 | API_ROUTE | [ ] Pending |  |
-| 106 | `src/app/api/sandbox/treasury/route.ts` | 42 | API_ROUTE | [ ] Pending |  |
+| 100 | `src/app/api/sandbox/compliance/route.ts` | 99 | API_ROUTE | [x] KEEP | Production-gated via `sandboxDisabledResponse()` (Phase 5). |
+| 101 | `src/app/api/sandbox/delegate/route.ts` | 66 | API_ROUTE | [x] KEEP | Production-gated via `sandboxDisabledResponse()` (Phase 5). |
+| 102 | `src/app/api/sandbox/hardcode/route.ts` | 98 | API_ROUTE | [x] KEEP | Production-gated via `sandboxDisabledResponse()` (Phase 5). |
+| 103 | `src/app/api/sandbox/operations/route.ts` | 62 | API_ROUTE | [x] KEEP | Production-gated via `sandboxDisabledResponse()` (Phase 5). |
+| 104 | `src/app/api/sandbox/play6ump/route.ts` | 60 | API_ROUTE | [x] KEEP | Production-gated via `sandboxDisabledResponse()` (Phase 5). |
+| 105 | `src/app/api/sandbox/score/route.ts` | 42 | API_ROUTE | [x] KEEP | Production-gated via `sandboxDisabledResponse()` (Phase 5). |
+| 106 | `src/app/api/sandbox/treasury/route.ts` | 42 | API_ROUTE | [x] KEEP | Production-gated via `sandboxDisabledResponse()` (Phase 5). |
 | 107 | `src/app/api/schedule/route.ts` | 24 | API_ROUTE | [ ] Pending |  |
 | 108 | `src/app/api/social/publish/route.ts` | 18 | API_ROUTE | [ ] Pending |  |
 | 109 | `src/app/api/sync/offline/route.ts` | 55 | API_ROUTE | [ ] Pending |  |
@@ -320,8 +321,8 @@
 | 154 | `src/app/api/tournaments/__tests__/route.test.ts` | 115 | TEST | [ ] Pending |  |
 | 155 | `src/app/api/tournaments/active/route.ts` | 40 | API_ROUTE | [ ] Pending |  |
 | 156 | `src/app/api/tournaments/route.ts` | 104 | API_ROUTE | [ ] Pending |  |
-| 157 | `src/app/api/upload/__tests__/route.test.ts` | 68 | TEST | [ ] Pending |  |
-| 158 | `src/app/api/upload/route.ts` | 50 | API_ROUTE | [ ] Pending |  |
+| 157 | `src/app/api/upload/__tests__/route.test.ts` | 68 | TEST | [x] KEEP | Verified unit tests (Phase 5). |
+| 158 | `src/app/api/upload/route.ts` | 50 | API_ROUTE | [x] KEEP | Role-gated Supabase Storage upload (Phase 5). |
 | 159 | `src/app/api/upsell/route.ts` | 54 | API_ROUTE | [ ] Pending |  |
 | 160 | `src/app/api/user/delete/route.ts` | 49 | API_ROUTE | [ ] Pending |  |
 | 161 | `src/app/api/validation/execute/route.ts` | 55 | API_ROUTE | [ ] Pending |  |
@@ -329,7 +330,8 @@
 | 163 | `src/app/api/vip/route.ts` | 17 | API_ROUTE | [ ] Pending |  |
 | 164 | `src/app/api/watch/match/[matchId]/route.ts` | 52 | API_ROUTE | [ ] Pending |  |
 | 165 | `src/app/api/watch/score/route.ts` | 138 | API_ROUTE | [ ] Pending |  |
-| 166 | `src/app/api/webhooks/stripe/route.ts` | 101 | API_ROUTE | [ ] Pending |  |
+| 166 | `src/app/api/webhooks/stripe/__tests__/route.test.ts` | 38 | TEST | [x] KEEP | Added in Batch 5A: verifies 503 fail-closed secret & 400 missing signature. |
+| 167 | `src/app/api/webhooks/stripe/route.ts` | 133 | API_ROUTE | [x] REFACTOR | Done (Batch 5A): CRITICAL bypass fixed (fail-closed `503` if secret unset outside dev) + idempotent transaction guard. |
 
 ## `src/components/` (89 files)
 

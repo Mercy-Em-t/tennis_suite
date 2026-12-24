@@ -1,70 +1,97 @@
+import { randomBytes } from 'crypto';
 import { NextResponse } from 'next/server';
-import { prisma } from '@/lib/prisma';
-import bcrypt from 'bcryptjs';
-import { SignJWT } from 'jose';
 import { cookies } from 'next/headers';
+import { prisma } from '@/lib/prisma';
+import { signToken } from '@/lib/auth';
+import { hashPassword } from '@/lib/auth/password';
+import { apiLimiter, getIpIdentifier } from '@/lib/rate-limit';
 import { sendTemplateEmail } from '@/lib/mail/dispatch';
-
-const JWT_SECRET = process.env.JWT_SECRET || 'fallback_secret_key_change_me_in_production';
 
 export async function POST(request: Request) {
   try {
+    const ip = getIpIdentifier(request);
+    const { success: allowed } = await apiLimiter.limit(`guest-register:${ip}`);
+    if (!allowed) {
+      return NextResponse.json(
+        { error: 'Too many requests. Please try again shortly.' },
+        { status: 429 }
+      );
+    }
+
     const body = await request.json();
-    const { name, email, phone, categories, tournamentId } = body;
+    const { name, email, categories, tournamentId } = body;
     const franchiseName = body.franchiseName || body.teamName;
 
     if (!name || !email) {
       return NextResponse.json({ error: 'Name and email are required.' }, { status: 400 });
     }
 
+    const normalizedEmail = String(email).trim().toLowerCase();
+
     if (tournamentId) {
       const tournament = await prisma.tournament.findUnique({ where: { id: tournamentId } });
-      if (tournament?.registrationPhase === 'CLOSED' || (tournament?.registrationEnd && new Date() > new Date(tournament.registrationEnd))) {
-        return NextResponse.json({ error: 'Registration is closed for this tournament.' }, { status: 403 });
+      if (
+        tournament?.registrationPhase === 'CLOSED' ||
+        (tournament?.registrationEnd && new Date() > new Date(tournament.registrationEnd))
+      ) {
+        return NextResponse.json(
+          { error: 'Registration is closed for this tournament.' },
+          { status: 403 }
+        );
       } else if (tournament?.registrationPhase === 'PRE_REGISTRATION') {
-        return NextResponse.json({ error: 'Registration has not opened yet.' }, { status: 403 });
+        return NextResponse.json(
+          { error: 'Registration has not opened yet.' },
+          { status: 403 }
+        );
       }
     }
 
-    let user = await prisma.user.findUnique({ where: { email } });
-
-    if (!user) {
-      // Create a shadow account with a random robust password
-      const randomPassword = Math.random().toString(36).slice(-10) + Math.random().toString(36).slice(-10) + "A1!";
-      const hashedPassword = await bcrypt.hash(randomPassword, 10);
-      user = await prisma.user.create({
-        data: {
-          name,
-          email,
-          passwordHash: hashedPassword,
-          role: 'PLAYER',
-        },
-      });
-
-      // Send welcome email asynchronously for newly created accounts
-      sendTemplateEmail({
-        to: user.email,
-        template: 'welcome_email',
-        variables: {
-          name: user.name,
-          brand_name: 'Tennis Suite',
-          message: `Your guest player account has been successfully created with a temporary password. You can reset it anytime.`,
-          cta_url: 'https://sports.tmsavannah.com/login',
-          cta_label: 'Access Account'
-        }
-      }).catch(e => console.error('Failed to send welcome email', e));
+    // Security fix: never issue a session cookie for an already-existing account without password auth.
+    const existing = await prisma.user.findUnique({ where: { email: normalizedEmail } });
+    if (existing) {
+      return NextResponse.json(
+        { error: 'An account with this email already exists. Please log in to continue.' },
+        { status: 409 }
+      );
     }
 
-    // Sign a token to log them in for the checkout session
-    const secret = new TextEncoder().encode(JWT_SECRET);
-    const token = await new SignJWT({
+    const randomPassword = randomBytes(24).toString('hex');
+    const hashedPassword = await hashPassword(randomPassword);
+    const user = await prisma.user.create({
+      data: {
+        name: String(name).trim(),
+        email: normalizedEmail,
+        passwordHash: hashedPassword,
+        role: 'PLAYER',
+      },
+    });
+
+    // Send welcome email asynchronously for newly created accounts
+    sendTemplateEmail({
+      to: user.email,
+      template: 'welcome_email',
+      variables: {
+        name: user.name,
+        brand_name: 'Tennis Suite',
+        message:
+          'Your guest player account has been successfully created with a temporary password. You can reset it anytime.',
+        cta_url: 'https://sports.tmsavannah.com/login',
+        cta_label: 'Access Account',
+      },
+    }).catch((e) => console.error('Failed to send welcome email', e));
+
+    // Sign a canonical token via shared auth helper (no inline secret fallback)
+    const token = await signToken({
       sub: user.id,
-      email: user.email,
       roles: [user.role],
-    })
-      .setProtectedHeader({ alg: 'HS256' })
-      .setExpirationTime('7d')
-      .sign(secret);
+      context: {
+        activeRole: user.role,
+        organizationId: null,
+        activeTournamentId: null,
+        assignedCourtId: null,
+        hasClub: false,
+      },
+    });
 
     const cookieStore = await cookies();
     cookieStore.set({
@@ -74,7 +101,7 @@ export async function POST(request: Request) {
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'lax',
       path: '/',
-      maxAge: 60 * 60 * 24 * 7, // 7 days
+      maxAge: 60 * 60 * 24 * 7,
     });
 
     let checkoutUrl: string | null = null;
@@ -91,19 +118,19 @@ export async function POST(request: Request) {
       }
 
       if (targetTournamentId) {
-        const categoryParam = Array.isArray(categories) && categories.length > 0 
-          ? `&c=${encodeURIComponent(JSON.stringify(categories))}` 
-          : '';
-        checkoutUrl = `/checkout?t=${targetTournamentId}&f=${encodeURIComponent(franchiseName)}${categoryParam}&e=${encodeURIComponent(email)}`;
+        const categoryParam =
+          Array.isArray(categories) && categories.length > 0
+            ? `&c=${encodeURIComponent(JSON.stringify(categories))}`
+            : '';
+        checkoutUrl = `/checkout?t=${targetTournamentId}&f=${encodeURIComponent(franchiseName)}${categoryParam}&e=${encodeURIComponent(normalizedEmail)}`;
       }
     }
 
-    return NextResponse.json({ 
-      success: true, 
+    return NextResponse.json({
+      success: true,
       user: { id: user.id, email: user.email, name: user.name, role: user.role },
-      checkoutUrl
+      checkoutUrl,
     });
-
   } catch (error) {
     console.error('[guest-register]', error);
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });

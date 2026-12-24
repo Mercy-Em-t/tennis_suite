@@ -89,7 +89,14 @@ describe('Loop 2: Monthly Financial Ledger (The Treasury)', () => {
       // Mock prisma.$transaction to simulate the exact callback execution
       (prisma.$transaction as any).mockImplementation(async (callback: any) => {
         const tx = {
-          team: { update: vi.fn().mockResolvedValue({ id: 'team_1' }) },
+          team: {
+            findUnique: vi.fn().mockResolvedValue({
+              id: 'team_1',
+              paymentStatus: 'PENDING_PAYMENT',
+              stripeSessionId: null,
+            }),
+            update: vi.fn().mockResolvedValue({ id: 'team_1' }),
+          },
           rainmakerFee: { create: vi.fn().mockResolvedValue({}) },
           partnerPayout: { create: vi.fn().mockResolvedValue({}) },
           ledgerEntry: { create: vi.fn().mockResolvedValue({}) }
