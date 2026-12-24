@@ -126,15 +126,55 @@ export async function PATCH(request: Request, props: { params: Promise<{ id: str
       return NextResponse.json({ error: 'This tournament is archived and read-only.' }, { status: 403 });
     }
 
+    // Explicit allowlist to prevent mass assignment of hostId, clubId, id, poolGenerationCount, etc.
+    const ALLOWED_PATCH_FIELDS = [
+      'name',
+      'sportType',
+      'formatType',
+      'isActive',
+      'isArchived',
+      'globalState',
+      'globalMessage',
+      'registrationPhase',
+      'currentStage',
+      'lifecyclePhase',
+      'championId',
+      'maxTeams',
+      'startDate',
+      'endDate',
+      'registrationStart',
+      'registrationEnd',
+      'location',
+      'matchDuration',
+      'scoringRules',
+      'categories',
+      'allowMultiCategory',
+      'surfaceType',
+      'logoUrl',
+      'sponsorUrl',
+      'contactEmail',
+      'contactPhone',
+      'prizeMoney',
+      'stationInfo',
+      'registrationFee',
+    ] as const;
+
+    const sanitizedData: Record<string, unknown> = {};
+    for (const key of ALLOWED_PATCH_FIELDS) {
+      if (Object.prototype.hasOwnProperty.call(body, key) && body[key] !== undefined) {
+        sanitizedData[key] = body[key];
+      }
+    }
+
     // If the name is changing, regenerate the slug
-    let slugUpdate: { slug?: string } = {};
+    const slugUpdate: { slug?: string } = {};
     if (body.name && body.name !== existing.name) {
       slugUpdate.slug = await generateUniqueSlug(body.name, existing.id);
     }
 
     const updated = await prisma.tournament.update({
       where: { id: existing.id },
-      data: { ...body, ...slugUpdate }
+      data: { ...sanitizedData, ...slugUpdate }
     });
 
     return NextResponse.json({ success: true, tournament: updated });

@@ -1,22 +1,14 @@
 import { prisma } from '@/lib/prisma';
 import { NextResponse } from 'next/server';
 
-import { verifyToken } from '@/lib/auth';
+import { requireTournamentAccess } from '@/lib/auth/require-auth';
 import { sendRawEmail } from '@/lib/mail/dispatch';
 
 export async function POST(request: Request, props: { params: Promise<{ id: string }> }) {
   try {
     const params = await props.params;
-    const cookieHeader = request.headers.get('cookie') || '';
-    const tokenMatch = cookieHeader.match(/auth_token=([^;]+)/);
-    const token = tokenMatch ? tokenMatch[1] : null;
-
-    if (!token) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    
-    const payload = await verifyToken(token);
-    if (!payload || !payload.roles.some(r => ['HOST', 'ADMIN'].includes(r))) {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
-    }
+    const authResult = await requireTournamentAccess(params.id, ['ADMIN']);
+    if (authResult instanceof NextResponse) return authResult;
 
     // Find all users belonging to teams in this tournament
     const tournament = await prisma.tournament.findUnique({

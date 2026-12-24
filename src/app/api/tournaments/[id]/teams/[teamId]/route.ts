@@ -1,26 +1,29 @@
 import { prisma } from '@/lib/prisma';
 import { NextResponse } from 'next/server';
-import { verifyToken } from '@/lib/auth';
+import { requireTournamentAccess } from '@/lib/auth/require-auth';
 
-export async function PATCH(request: Request, props: { params: Promise<{ id: string, teamId: string }> }) {
+export async function PATCH(
+  request: Request,
+  props: { params: Promise<{ id: string; teamId: string }> }
+) {
   try {
     const params = await props.params;
-    const cookieHeader = request.headers.get('cookie') || '';
-    const tokenMatch = cookieHeader.match(/auth_token=([^;]+)/);
-    const token = tokenMatch ? tokenMatch[1] : null;
+    const authResult = await requireTournamentAccess(params.id, ['ADMIN']);
+    if (authResult instanceof NextResponse) return authResult;
 
-    if (!token) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-
-    const payload = await verifyToken(token);
-    if (!payload || !payload.roles.some(r => ['HOST', 'ADMIN'].includes(r))) {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+    const existingTeam = await prisma.team.findFirst({
+      where: { id: params.teamId, tournamentId: params.id },
+      select: { id: true },
+    });
+    if (!existingTeam) {
+      return NextResponse.json({ error: 'Team not found in tournament' }, { status: 404 });
     }
 
     const { status } = await request.json();
 
     const team = await prisma.team.update({
-      where: { id: params.teamId },
-      data: { status }
+      where: { id: existingTeam.id },
+      data: { status },
     });
 
     return NextResponse.json({ success: true, team });

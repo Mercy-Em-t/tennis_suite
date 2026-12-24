@@ -1,14 +1,15 @@
 import { prisma } from '@/lib/prisma';
 import { NextResponse } from 'next/server';
-import { requireAuth } from '@/lib/auth/require-auth';
+import { requireTournamentAccess } from '@/lib/auth/require-auth';
+import { sendRawEmail } from '@/lib/mail/dispatch';
 import { logger } from '@/lib/logger';
 
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
-  const authResult = await requireAuth(['HOST', 'ADMIN', 'REFEREE']);
-  if (authResult instanceof NextResponse) return authResult;
-
   try {
     const { id } = await params;
+    const authResult = await requireTournamentAccess(id, ['REFEREE', 'ADMIN']);
+    if (authResult instanceof NextResponse) return authResult;
+
     const body = await request.json();
     const { poolTeamId, teamId, sourcePoolId, targetPoolId, targetPoolTeamIds } = body;
 
@@ -19,7 +20,13 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
       if (!sourcePoolId && targetPoolId) {
         const pool = await tx.pool.findUnique({ 
           where: { id: targetPoolId },
-          include: { poolTeams: { include: { team: true } } }
+          include: {
+            poolTeams: {
+              include: {
+                team: { include: { players: { select: { email: true } } } },
+              },
+            },
+          },
         });
         // Remove restriction for COMMITTED so we can append late registrants
         // if (pool?.isPublished || pool?.status === 'LOCKED') throw new Error("Cannot modify published pool");
@@ -47,11 +54,25 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
 
         if (pool?.status === 'COMMITTED') {
           // Identify the team being added to include their name in the email
-          const addedTeam = await tx.team.findUnique({ where: { id: teamId } });
+          const addedTeam = await tx.team.findUnique({
+            where: { id: teamId },
+            include: { players: { select: { email: true } } },
+          });
+          const recipients = Array.from(
+            new Set(
+              [
+                ...(pool.poolTeams.flatMap((pt) =>
+                  pt.team.players.map((p) => p.email)
+                )),
+                ...(addedTeam?.players.map((p) => p.email) ?? []),
+              ].filter(Boolean)
+            )
+          );
           emailNotificationData = {
             poolName: pool.name,
             addedTeamName: addedTeam?.franchiseName || 'A new participant',
-            existingTeams: pool.poolTeams.map(pt => pt.team.franchiseName)
+            existingTeams: pool.poolTeams.map(pt => pt.team.franchiseName),
+            recipients,
           };
           
           // MATCH GENERATION LOOP: Automatically generate matches for this late player against existing players
@@ -83,7 +104,13 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
         const p1 = await tx.pool.findUnique({ where: { id: sourcePoolId } });
         const p2 = await tx.pool.findUnique({ 
           where: { id: targetPoolId },
-          include: { poolTeams: { include: { team: true } } }
+          include: {
+            poolTeams: {
+              include: {
+                team: { include: { players: { select: { email: true } } } },
+              },
+            },
+          },
         });
 
         await tx.poolTeam.update({
@@ -101,11 +128,25 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
         }
 
         if (p2?.status === 'COMMITTED') {
-          const addedTeam = await tx.team.findUnique({ where: { id: teamId } });
+          const addedTeam = await tx.team.findUnique({
+            where: { id: teamId },
+            include: { players: { select: { email: true } } },
+          });
+          const recipients = Array.from(
+            new Set(
+              [
+                ...(p2.poolTeams.flatMap((pt) =>
+                  pt.team.players.map((p) => p.email)
+                )),
+                ...(addedTeam?.players.map((p) => p.email) ?? []),
+              ].filter(Boolean)
+            )
+          );
           emailNotificationData = {
             poolName: p2.name,
             addedTeamName: addedTeam?.franchiseName || 'A new participant',
-            existingTeams: p2.poolTeams.map(pt => pt.team.franchiseName)
+            existingTeams: p2.poolTeams.map(pt => pt.team.franchiseName),
+            recipients,
           };
 
           // MATCH GENERATION LOOP: Automatically generate matches for this late player against existing players
@@ -126,12 +167,8 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
       }
     });
 
-    if (emailNotificationData) {
-      const { sendEmail } = await import('@/lib/email');
-      await sendEmail({
-        to: 'participants@example.com', // Wire to actual participant emails later
-        subject: `Update: New Player Added to ${emailNotificationData.poolName}`,
-        html: `
+    if (emailNotificationData && emailNotificationData.recipients?.length > 0) {
+      const html = `
           <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; color: #333;">
             <h2 style="color: #22d3ee;">Pool Roster Update</h2>
             <p><strong>${emailNotificationData.addedTeamName}</strong> has just been appended to <strong>${emailNotificationData.poolName}</strong> as a late registration!</p>
@@ -142,9 +179,18 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
             </ul>
             <p>Match schedules will be updated shortly.</p>
           </div>
-        `
+        `;
+      for (const recipient of emailNotificationData.recipients) {
+        sendRawEmail({
+          to: recipient,
+          subject: `Update: New Player Added to ${emailNotificationData.poolName}`,
+          html,
+        }).catch((e) => logger.error('[pools/move] Recipient send failed', { recipient }, e));
+      }
+      logger.info('Late registration email sent to pool participants', {
+        poolName: emailNotificationData.poolName,
+        recipients: emailNotificationData.recipients.length,
       });
-      logger.info('Late registration email sent to pool participants', { poolName: emailNotificationData.poolName });
     }
 
     return NextResponse.json({ success: true });

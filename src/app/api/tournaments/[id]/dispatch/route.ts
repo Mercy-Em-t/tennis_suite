@@ -1,11 +1,15 @@
 import { prisma } from '@/lib/prisma';
 import { NextResponse } from 'next/server';
+import { requireTournamentAccess } from '@/lib/auth/require-auth';
 import { matchEventEmitter } from '@/lib/eventEmitter';
 import { logger } from '@/lib/logger';
 
 export async function POST(request: Request, props: { params: Promise<{ id: string }> }) {
   try {
     const params = await props.params;
+    const authResult = await requireTournamentAccess(params.id, ['MARSHALL', 'REFEREE', 'ADMIN']);
+    if (authResult instanceof NextResponse) return authResult;
+
     const { matchId, courtId } = await request.json();
 
     if (!matchId || !courtId) {

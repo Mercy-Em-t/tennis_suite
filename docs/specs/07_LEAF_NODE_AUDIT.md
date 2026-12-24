@@ -17,7 +17,7 @@
 
 ## Recommended Traversal Strategy: Hybrid (Top-Level BFS → Per-Domain DFS)
 
-1. ~~Domain 0: Repo Root~~ → 2. ~~`prisma/`~~ → 3. ~~`src/ (root)`~~ → 4. ~~`src/lib/`~~ → 5. ~~`src/hooks/`~~ → **6. `src/app/api/` (Batch 5A done, 5B next)** → 7. `src/components/` → 8. `src/app/(marketing)/` → 9. `src/app/app/` → 10. `src/app/ (other)` → 11. `scripts/`.
+1. ~~Domain 0: Repo Root~~ → 2. ~~`prisma/`~~ → 3. ~~`src/ (root)`~~ → 4. ~~`src/lib/`~~ → 5. ~~`src/hooks/`~~ → **6. `src/app/api/` (Batch 5A & 5B done, 5C next)** → 7. `src/components/` → 8. `src/app/(marketing)/` → 9. `src/app/app/` → 10. `src/app/ (other)` → 11. `scripts/`.
 
 ## Domain Summary
 
@@ -71,7 +71,7 @@
 | 7 | `src/lib/auth/require-auth.ts` | 103 | MODULE | [x] KEEP | Fail-closed auth guard + `HOST` ownership check on `tournamentId`. |
 | 8 | `src/lib/cache/tournament.ts` | 26 | MODULE | [x] KEEP | Imported by `src/app/(marketing)/(public)/tournaments/[id]/profile/page.tsx:10` (active `unstable_cache` helper). |
 | 9 | `src/lib/context/TournamentContext.tsx` | 21 | COMPONENT | [x] KEEP | Active React context (13 refs). |
-| 10 | `src/lib/email.ts` | 19 | MODULE | [x] KEEP | Active stub imported by `api/tournaments/[id]/pools/dispatch-emails` & `pools/move`; consolidate onto `src/lib/mail/dispatch.ts` in Domain 5. |
+| 10 | `src/lib/email.ts` | 19 | MODULE | [x] DELETE | Done (Batch 5B): migrated `pools/dispatch-emails` & `pools/move` to `src/lib/mail/dispatch.ts` and removed stub (0 remaining refs). |
 | 11 | `src/lib/engine/__tests__/algorithms.integration.test.ts` | 129 | TEST | [x] KEEP | Verified integration test (Phase 1 fixed). |
 | 12 | `src/lib/engine/__tests__/fabric.test.ts` | 17 | TEST | [x] KEEP | Verified unit test for `fabric.ts`. |
 | 13 | `src/lib/engine/__tests__/lfg_drafter.test.ts` | 44 | TEST | [x] KEEP | Verified unit test for `lfg_drafter.ts`. |
@@ -277,50 +277,51 @@
 | 110 | `src/app/api/system/status/route.ts` | 53 | API_ROUTE | [ ] Pending |  |
 | 111 | `src/app/api/tenant/[clubId]/route.ts` | 24 | API_ROUTE | [ ] Pending |  |
 | 112 | `src/app/api/ticker/sse/route.ts` | 76 | API_ROUTE | [ ] Pending |  |
-| 113 | `src/app/api/tournaments/[id]/bracket/draft/route.ts` | 105 | API_ROUTE | [ ] Pending |  |
-| 114 | `src/app/api/tournaments/[id]/bracket/route.ts` | 96 | API_ROUTE | [ ] Pending |  |
-| 115 | `src/app/api/tournaments/[id]/broadcast/route.ts` | 54 | API_ROUTE | [ ] Pending |  |
-| 116 | `src/app/api/tournaments/[id]/calculate-standings/route.ts` | 103 | API_ROUTE | [ ] Pending |  |
-| 117 | `src/app/api/tournaments/[id]/checkout/route.ts` | 74 | API_ROUTE | [ ] Pending |  |
-| 118 | `src/app/api/tournaments/[id]/courts/[courtId]/staff/route.ts` | 24 | API_ROUTE | [ ] Pending |  |
-| 119 | `src/app/api/tournaments/[id]/dispatch/route.ts` | 98 | API_ROUTE | [ ] Pending |  |
-| 120 | `src/app/api/tournaments/[id]/generate-bracket/route.ts` | 121 | API_ROUTE | [ ] Pending |  |
-| 121 | `src/app/api/tournaments/[id]/import/route.ts` | 106 | API_ROUTE | [ ] Pending |  |
-| 122 | `src/app/api/tournaments/[id]/launch/route.ts` | 79 | API_ROUTE | [ ] Pending |  |
-| 123 | `src/app/api/tournaments/[id]/matches/[matchId]/auto-dispatch/route.ts` | 66 | API_ROUTE | [ ] Pending |  |
-| 124 | `src/app/api/tournaments/[id]/matches/[matchId]/call-referee/route.ts` | 42 | API_ROUTE | [ ] Pending |  |
-| 125 | `src/app/api/tournaments/[id]/matches/[matchId]/forfeit/route.ts` | 61 | API_ROUTE | [ ] Pending |  |
-| 126 | `src/app/api/tournaments/[id]/matches/[matchId]/incident/route.ts` | 58 | API_ROUTE | [ ] Pending |  |
-| 127 | `src/app/api/tournaments/[id]/matches/[matchId]/intervention/route.ts` | 61 | API_ROUTE | [ ] Pending |  |
-| 128 | `src/app/api/tournaments/[id]/matches/[matchId]/override/route.ts` | 43 | API_ROUTE | [ ] Pending |  |
-| 129 | `src/app/api/tournaments/[id]/matches/[matchId]/score/route.ts` | 167 | API_ROUTE | [ ] Pending |  |
-| 130 | `src/app/api/tournaments/[id]/matches/assign/route.ts` | 34 | API_ROUTE | [ ] Pending |  |
-| 131 | `src/app/api/tournaments/[id]/matches/generate/route.ts` | 90 | API_ROUTE | [ ] Pending |  |
-| 132 | `src/app/api/tournaments/[id]/pools/[poolId]/route.ts` | 42 | API_ROUTE | [ ] Pending |  |
-| 133 | `src/app/api/tournaments/[id]/pools/add/route.ts` | 37 | API_ROUTE | [ ] Pending |  |
-| 134 | `src/app/api/tournaments/[id]/pools/approve/route.ts` | 36 | API_ROUTE | [ ] Pending |  |
-| 135 | `src/app/api/tournaments/[id]/pools/commit/route.ts` | 32 | API_ROUTE | [ ] Pending |  |
-| 136 | `src/app/api/tournaments/[id]/pools/dispatch-emails/route.ts` | 91 | API_ROUTE | [ ] Pending |  |
-| 137 | `src/app/api/tournaments/[id]/pools/generate-matches/route.ts` | 64 | API_ROUTE | [ ] Pending |  |
-| 138 | `src/app/api/tournaments/[id]/pools/move/route.ts` | 143 | API_ROUTE | [ ] Pending |  |
-| 139 | `src/app/api/tournaments/[id]/pools/publish/route.ts` | 40 | API_ROUTE | [ ] Pending |  |
-| 140 | `src/app/api/tournaments/[id]/pools/reject/route.ts` | 36 | API_ROUTE | [ ] Pending |  |
-| 141 | `src/app/api/tournaments/[id]/pools/reorder/route.ts` | 38 | API_ROUTE | [ ] Pending |  |
-| 142 | `src/app/api/tournaments/[id]/pools/revert/route.ts` | 32 | API_ROUTE | [ ] Pending |  |
-| 143 | `src/app/api/tournaments/[id]/pools/route.ts` | 140 | API_ROUTE | [ ] Pending |  |
-| 144 | `src/app/api/tournaments/[id]/pools/submit/route.ts` | 35 | API_ROUTE | [ ] Pending |  |
-| 145 | `src/app/api/tournaments/[id]/register/route.ts` | 116 | API_ROUTE | [ ] Pending |  |
-| 146 | `src/app/api/tournaments/[id]/registration-stream/route.ts` | 46 | API_ROUTE | [ ] Pending |  |
-| 147 | `src/app/api/tournaments/[id]/route.ts` | 123 | API_ROUTE | [ ] Pending |  |
-| 148 | `src/app/api/tournaments/[id]/staff/route.ts` | 63 | API_ROUTE | [ ] Pending |  |
-| 149 | `src/app/api/tournaments/[id]/teams/[teamId]/route.ts` | 25 | API_ROUTE | [ ] Pending |  |
-| 150 | `src/app/api/tournaments/[id]/teams/[teamId]/status/route.ts` | 81 | API_ROUTE | [ ] Pending |  |
-| 151 | `src/app/api/tournaments/[id]/teams/[teamId]/withdraw/route.ts` | 58 | API_ROUTE | [ ] Pending |  |
-| 152 | `src/app/api/tournaments/[id]/telemetry/route.ts` | 44 | API_ROUTE | [ ] Pending |  |
-| 153 | `src/app/api/tournaments/[id]/template/route.ts` | 75 | API_ROUTE | [ ] Pending |  |
-| 154 | `src/app/api/tournaments/__tests__/route.test.ts` | 115 | TEST | [ ] Pending |  |
-| 155 | `src/app/api/tournaments/active/route.ts` | 40 | API_ROUTE | [ ] Pending |  |
-| 156 | `src/app/api/tournaments/route.ts` | 104 | API_ROUTE | [ ] Pending |  |
+| 113 | `src/app/api/tournaments/[id]/bracket/draft/route.ts` | 105 | API_ROUTE | [x] KEEP | Protected by `requireTournamentAccess`. |
+| 114 | `src/app/api/tournaments/[id]/bracket/route.ts` | 96 | API_ROUTE | [x] KEEP | Public read-only bracket view. |
+| 115 | `src/app/api/tournaments/[id]/broadcast/route.ts` | 46 | API_ROUTE | [x] REFACTOR | Done (Batch 5B): replaced role-only cookie check with `requireTournamentAccess(id, ['ADMIN'])`. |
+| 116 | `src/app/api/tournaments/[id]/calculate-standings/route.ts` | 103 | API_ROUTE | [x] KEEP | Public read-only standings calculation. |
+| 117 | `src/app/api/tournaments/[id]/checkout/route.ts` | 79 | API_ROUTE | [x] REFACTOR | Done (Batch 5B): fail-closed `503` in production if `STRIPE_SECRET_KEY` unset (no mock redirect). |
+| 118 | `src/app/api/tournaments/[id]/courts/[courtId]/staff/route.ts` | 24 | API_ROUTE | [x] KEEP | Uses `requireAuth`. |
+| 119 | `src/app/api/tournaments/[id]/dispatch/route.ts` | 102 | API_ROUTE | [x] REFACTOR | Done (Batch 5B): added `requireTournamentAccess(id, ['MARSHALL', 'REFEREE', 'ADMIN'])` (was unauthenticated). |
+| 120 | `src/app/api/tournaments/[id]/generate-bracket/route.ts` | 121 | API_ROUTE | [x] KEEP | Protected by `requireTournamentAccess`. |
+| 121 | `src/app/api/tournaments/[id]/import/route.ts` | 106 | API_ROUTE | [x] KEEP | Uses `requireAuth`. |
+| 122 | `src/app/api/tournaments/[id]/launch/route.ts` | 72 | API_ROUTE | [x] REFACTOR | Done (Batch 5B): resolves tournament first, then enforces `requireTournamentAccess(tournament.id, ['ADMIN'])`. |
+| 123 | `src/app/api/tournaments/[id]/matches/[matchId]/auto-dispatch/route.ts` | 66 | API_ROUTE | [x] KEEP | Protected by `requireTournamentAccess`. |
+| 124 | `src/app/api/tournaments/[id]/matches/[matchId]/call-referee/route.ts` | 42 | API_ROUTE | [x] KEEP | Cookie-authenticated match call. |
+| 125 | `src/app/api/tournaments/[id]/matches/[matchId]/forfeit/route.ts` | 61 | API_ROUTE | [x] KEEP | Protected by `requireTournamentAccess` (tested in `security.test.ts`). |
+| 126 | `src/app/api/tournaments/[id]/matches/[matchId]/incident/route.ts` | 58 | API_ROUTE | [x] KEEP | Protected by `requireTournamentAccess`. |
+| 127 | `src/app/api/tournaments/[id]/matches/[matchId]/intervention/route.ts` | 61 | API_ROUTE | [x] KEEP | Protected by `requireTournamentAccess`. |
+| 128 | `src/app/api/tournaments/[id]/matches/[matchId]/override/route.ts` | 43 | API_ROUTE | [x] KEEP | Protected by `requireTournamentAccess` (tested in `security.test.ts`). |
+| 129 | `src/app/api/tournaments/[id]/matches/[matchId]/score/route.ts` | 167 | API_ROUTE | [x] KEEP | Protected by `requireTournamentAccess`. |
+| 130 | `src/app/api/tournaments/[id]/matches/assign/route.ts` | 34 | API_ROUTE | [x] KEEP | Uses `requireAuth`. |
+| 131 | `src/app/api/tournaments/[id]/matches/generate/route.ts` | 90 | API_ROUTE | [x] KEEP | Uses `requireAuth`. |
+| 132 | `src/app/api/tournaments/[id]/pools/[poolId]/route.ts` | 42 | API_ROUTE | [x] KEEP | Protected by `requireTournamentAccess` (tested in `security.test.ts`). |
+| 133 | `src/app/api/tournaments/[id]/pools/add/route.ts` | 37 | API_ROUTE | [x] KEEP | Protected by `requireTournamentAccess` (tested in `security.test.ts`). |
+| 134 | `src/app/api/tournaments/[id]/pools/approve/route.ts` | 36 | API_ROUTE | [x] KEEP | Uses `requireAuth`. |
+| 135 | `src/app/api/tournaments/[id]/pools/commit/route.ts` | 32 | API_ROUTE | [x] KEEP | Uses `requireAuth`. |
+| 136 | `src/app/api/tournaments/[id]/pools/dispatch-emails/route.ts` | 110 | API_ROUTE | [x] REFACTOR | Done (Batch 5B): upgraded to `requireTournamentAccess`, migrated from `lib/email` to `sendRawEmail` with real player emails. |
+| 137 | `src/app/api/tournaments/[id]/pools/generate-matches/route.ts` | 64 | API_ROUTE | [x] KEEP | Uses `requireAuth`. |
+| 138 | `src/app/api/tournaments/[id]/pools/move/route.ts` | 189 | API_ROUTE | [x] REFACTOR | Done (Batch 5B): upgraded to `requireTournamentAccess`, migrated from `lib/email` to `sendRawEmail` with real player emails. |
+| 139 | `src/app/api/tournaments/[id]/pools/publish/route.ts` | 40 | API_ROUTE | [x] KEEP | Uses `requireAuth`. |
+| 140 | `src/app/api/tournaments/[id]/pools/reject/route.ts` | 36 | API_ROUTE | [x] KEEP | Uses `requireAuth`. |
+| 141 | `src/app/api/tournaments/[id]/pools/reorder/route.ts` | 38 | API_ROUTE | [x] KEEP | Uses `requireAuth`. |
+| 142 | `src/app/api/tournaments/[id]/pools/revert/route.ts` | 32 | API_ROUTE | [x] KEEP | Uses `requireAuth`. |
+| 143 | `src/app/api/tournaments/[id]/pools/route.ts` | 140 | API_ROUTE | [x] KEEP | POST protected by `requireTournamentAccess`; GET public read. |
+| 144 | `src/app/api/tournaments/[id]/pools/submit/route.ts` | 35 | API_ROUTE | [x] KEEP | Protected by `requireTournamentAccess`. |
+| 145 | `src/app/api/tournaments/[id]/register/route.ts` | 116 | API_ROUTE | [x] KEEP | Authenticated registration route (tested in `algorithms.integration.test.ts`). |
+| 146 | `src/app/api/tournaments/[id]/registration-stream/route.ts` | 46 | API_ROUTE | [x] KEEP | Read-only SSE registration stream. |
+| 147 | `src/app/api/tournaments/[id]/route.ts` | 163 | API_ROUTE | [x] REFACTOR | Done (Batch 5B): explicit PATCH field allowlist prevents mass assignment of `hostId`/`clubId`/`poolGenerationCount`. |
+| 148 | `src/app/api/tournaments/[id]/staff/route.ts` | 63 | API_ROUTE | [x] KEEP | Uses `requireAuth`. |
+| 149 | `src/app/api/tournaments/[id]/teams/[teamId]/route.ts` | 34 | API_ROUTE | [x] REFACTOR | Done (Batch 5B): upgraded to `requireTournamentAccess` + tenant check `team.tournamentId === params.id`. |
+| 150 | `src/app/api/tournaments/[id]/teams/[teamId]/status/route.ts` | 81 | API_ROUTE | [x] REFACTOR | Done (Batch 5B): upgraded to `requireTournamentAccess` + tenant check `team.tournamentId === params.id`. |
+| 151 | `src/app/api/tournaments/[id]/teams/[teamId]/withdraw/route.ts` | 58 | API_ROUTE | [x] KEEP | Uses `requireAuth`. |
+| 152 | `src/app/api/tournaments/[id]/telemetry/route.ts` | 44 | API_ROUTE | [x] KEEP | Read-only telemetry endpoint. |
+| 153 | `src/app/api/tournaments/[id]/template/route.ts` | 75 | API_ROUTE | [x] KEEP | Protected by `requireTournamentAccess`. |
+| 154 | `src/app/api/tournaments/__tests__/route.test.ts` | 115 | TEST | [x] KEEP | Verified unit tests (Phase 1 fixed). |
+| 155 | `src/app/api/tournaments/__tests__/security.test.ts` | 126 | TEST | [x] KEEP | Added in Batch 5B: verifies 401 on mutations, PATCH mass-assignment filter, checkout 503. |
+| 156 | `src/app/api/tournaments/active/route.ts` | 40 | API_ROUTE | [x] KEEP | Public read-only active tournaments feed. |
+| 157 | `src/app/api/tournaments/route.ts` | 104 | API_ROUTE | [x] KEEP | Uses `requireAuth`. |
 | 157 | `src/app/api/upload/__tests__/route.test.ts` | 68 | TEST | [x] KEEP | Verified unit tests (Phase 5). |
 | 158 | `src/app/api/upload/route.ts` | 50 | API_ROUTE | [x] KEEP | Role-gated Supabase Storage upload (Phase 5). |
 | 159 | `src/app/api/upsell/route.ts` | 54 | API_ROUTE | [ ] Pending |  |

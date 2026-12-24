@@ -23,6 +23,11 @@ vi.mock('@/lib/auth', () => ({
   verifyToken: vi.fn()
 }));
 
+vi.mock('@/lib/auth/require-auth', () => ({
+  requireTournamentAccess: vi.fn(async () => ({ id: 'host_1', role: 'HOST' })),
+  requireAuth: vi.fn(async () => ({ id: 'host_1', role: 'HOST' })),
+}));
+
 const createRequest = (body?: any, headers?: Record<string, string>) => {
   return new Request('http://localhost', {
     method: body ? 'POST' : 'GET',

@@ -39,10 +39,15 @@ export async function POST(
     // If we don't have a real Stripe Key configured, we will simulate the checkout session return URL
     // so the "Rainmaker" pulse test can still be executed by the developer manually hitting the webhook.
     if (!process.env.STRIPE_SECRET_KEY) {
+      if (process.env.NODE_ENV === 'production') {
+        return NextResponse.json(
+          { error: 'Stripe checkout is not configured' },
+          { status: 503 }
+        );
+      }
       logger.warn('STRIPE_SECRET_KEY is missing. Simulating checkout session generation.');
       return NextResponse.json({
         success: true,
-        // Instead of a real Stripe URL, we redirect to a mock gateway in our sandbox
         url: `${origin}/sandbox/registration/mock-checkout?teamId=${teamId}&tournamentId=${tournamentId}`
       });
     }

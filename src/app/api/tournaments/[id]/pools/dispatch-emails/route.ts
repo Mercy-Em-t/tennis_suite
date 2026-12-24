@@ -1,15 +1,14 @@
 import { prisma } from '@/lib/prisma';
 import { NextResponse } from 'next/server';
-import { requireAuth } from '@/lib/auth/require-auth';
+import { requireTournamentAccess } from '@/lib/auth/require-auth';
 import { logger } from '@/lib/logger';
-import { sendEmail } from '@/lib/email';
+import { sendRawEmail } from '@/lib/mail/dispatch';
 
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
-  const authResult = await requireAuth(['HOST', 'ADMIN']);
-  if (authResult instanceof NextResponse) return authResult;
-
   try {
     const { id } = await params;
+    const authResult = await requireTournamentAccess(id, ['ADMIN']);
+    if (authResult instanceof NextResponse) return authResult;
 
     const tournament = await prisma.tournament.findUnique({
       where: { id }
@@ -25,7 +24,11 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       include: {
         poolTeams: {
           orderBy: { seed: 'asc' },
-          include: { team: true }
+          include: {
+            team: {
+              include: { players: { select: { email: true } } },
+            },
+          },
         }
       },
       orderBy: [
@@ -72,10 +75,19 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
 
     const publicUrl = `${process.env.NEXT_PUBLIC_APP_URL || 'https://sports.tmsavannah.com'}/tournaments/${tournament.slug || id}`;
 
-    await sendEmail({
-      to: 'participants@example.com', // To be wired by user
-      subject: `Official Draw Published: ${tournament.name}`,
-      html: `
+    const recipientSet = new Set<string>();
+    allCommittedPools.forEach((pool) => {
+      pool.poolTeams.forEach((pt: any) => {
+        pt.team?.players?.forEach((p: { email?: string | null }) => {
+          if (p.email) recipientSet.add(p.email);
+        });
+      });
+    });
+    if (recipientSet.size === 0 && tournament.contactEmail) {
+      recipientSet.add(tournament.contactEmail);
+    }
+
+    const html = `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; color: #333;">
           <h1 style="text-align: center;">The Official Draw is Ready!</h1>
           <p style="font-size: 1.1rem; text-align: center; margin-bottom: 32px;">
@@ -90,11 +102,18 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
             </a>
           </div>
         </div>
-      `
-    });
+      `;
 
-    logger.info('Unified whole draw email dispatched', { tournamentId: id });
-    return NextResponse.json({ success: true, message: 'Unified emails dispatched successfully.' });
+    for (const recipient of recipientSet) {
+      sendRawEmail({
+        to: recipient,
+        subject: `Official Draw Published: ${tournament.name}`,
+        html,
+      }).catch((e) => logger.error('[pools/dispatch-emails] Recipient send failed', { recipient }, e));
+    }
+
+    logger.info('Unified whole draw email dispatched', { tournamentId: id, recipients: recipientSet.size });
+    return NextResponse.json({ success: true, message: 'Unified emails dispatched successfully.', recipients: recipientSet.size });
   } catch (error: any) {
     logger.error('[pools/dispatch-emails/POST] Failed', {}, error);
     return NextResponse.json({ error: error.message || 'Dispatch failed' }, { status: 500 });
