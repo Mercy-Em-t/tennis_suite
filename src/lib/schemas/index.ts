@@ -46,7 +46,13 @@ export const TeamStatusSchema = z.enum(['ACTIVE', 'WITHDRAWN', 'DISQUALIFIED']);
 
 export const PaymentStatusSchema = z.enum(['PENDING_PAYMENT', 'REGISTERED']);
 
-export const PoolStatusSchema = z.enum(['ACTIVE', 'LOCKED']);
+export const PoolStatusSchema = z.enum([
+  'AWAITING_APPROVAL',
+  'ACTIVE',
+  'PUBLISHED',
+  'COMMITTED',
+  'LOCKED',
+]);
 
 export const MatchStatusSchema = z.enum([
   'PENDING',

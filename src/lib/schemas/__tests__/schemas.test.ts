@@ -3,6 +3,7 @@ import {
   UserRoleSchema,
   RegistrationPhaseSchema,
   TournamentStageSchema,
+  PoolStatusSchema,
   MatchStatusSchema,
   safeParseScoreState,
   safeParseCategories,
@@ -29,6 +30,11 @@ describe('Canonical Zod Schemas & Safe Parsers', () => {
 
     expect(MatchStatusSchema.safeParse('REQUIRES_INTERVENTION').success).toBe(true);
     expect(MatchStatusSchema.safeParse('READY').success).toBe(false);
+
+    expect(PoolStatusSchema.safeParse('AWAITING_APPROVAL').success).toBe(true);
+    expect(PoolStatusSchema.safeParse('PUBLISHED').success).toBe(true);
+    expect(PoolStatusSchema.safeParse('COMMITTED').success).toBe(true);
+    expect(PoolStatusSchema.safeParse('UNKNOWN').success).toBe(false);
   });
 
   it('safely parses ScoreState JSON without throwing on corrupt payloads', () => {
