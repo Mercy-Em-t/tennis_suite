@@ -1,10 +1,15 @@
 import { prisma } from '@/lib/prisma';
 import { NextResponse } from 'next/server';
-
-
-
+import { sandboxDisabledResponse } from '@/lib/sandbox/gate';
+import { requireAuth } from '@/lib/auth/require-auth';
 
 export async function POST(request: Request) {
+  const disabled = sandboxDisabledResponse();
+  if (disabled) return disabled;
+
+  const authResult = await requireAuth(['ADMIN', 'HOST']);
+  if (authResult instanceof NextResponse) return authResult;
+
   try {
     const { action, payload } = await request.json();
 

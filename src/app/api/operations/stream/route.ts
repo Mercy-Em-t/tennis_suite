@@ -1,9 +1,13 @@
 import { NextResponse } from 'next/server';
+import { requireAuth } from '@/lib/auth/require-auth';
 import { matchEventEmitter } from '@/lib/eventEmitter';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(request: Request) {
+  const authResult = await requireAuth(['ADMIN', 'HOST', 'DIRECTOR', 'MONITOR']);
+  if (authResult instanceof NextResponse) return authResult;
+
   const stream = new ReadableStream({
     start(controller) {
       const encoder = new TextEncoder();

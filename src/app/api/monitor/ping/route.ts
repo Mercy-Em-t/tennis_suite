@@ -1,7 +1,11 @@
 import { NextResponse } from 'next/server';
+import { requireAuth } from '@/lib/auth/require-auth';
 import { telemetryStore } from '@/lib/telemetry';
 
 export async function POST(request: Request) {
+  const authResult = await requireAuth(['REFEREE', 'MARSHALL', 'MONITOR', 'HOST', 'ADMIN', 'BROADCASTER']);
+  if (authResult instanceof NextResponse) return authResult;
+
   try {
     const { courtId, courtName, clientTimestamp } = await request.json();
 

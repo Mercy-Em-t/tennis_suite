@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireTournamentAccess } from "@/lib/auth/require-auth";
 
 const TENNIS_POINTS = ["0", "15", "30", "40", "AD"];
 
@@ -19,6 +20,9 @@ export async function POST(request: NextRequest) {
     if (!match) {
       return NextResponse.json({ error: "Match not found" }, { status: 404 });
     }
+
+    const authResult = await requireTournamentAccess(match.tournamentId, ['REFEREE', 'UMPIRE', 'ADMIN']);
+    if (authResult instanceof NextResponse) return authResult;
 
     // Default starting state
     let score = { setsA: 0, setsB: 0, gamesA: 0, gamesB: 0, pointsA: "0", pointsB: "0", faults: 0, processedEventIds: [] as string[] };

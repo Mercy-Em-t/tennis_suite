@@ -1,7 +1,11 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { requireAuth } from '@/lib/auth/require-auth';
 
 export async function POST(request: Request) {
+  const authResult = await requireAuth(['ADMIN']);
+  if (authResult instanceof NextResponse) return authResult;
+
   try {
     const { tournamentId } = await request.json();
 

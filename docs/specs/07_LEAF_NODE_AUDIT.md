@@ -17,7 +17,7 @@
 
 ## Recommended Traversal Strategy: Hybrid (Top-Level BFS → Per-Domain DFS)
 
-1. ~~Domain 0: Repo Root~~ → 2. ~~`prisma/`~~ → 3. ~~`src/ (root)`~~ → 4. ~~`src/lib/`~~ → 5. ~~`src/hooks/`~~ → **6. `src/app/api/` (Batch 5A & 5B done, 5C next)** → 7. `src/components/` → 8. `src/app/(marketing)/` → 9. `src/app/app/` → 10. `src/app/ (other)` → 11. `scripts/`.
+1. ~~Domain 0: Repo Root~~ → 2. ~~`prisma/`~~ → 3. ~~`src/ (root)`~~ → 4. ~~`src/lib/`~~ → 5. ~~`src/hooks/`~~ → ~~6. `src/app/api/`~~ → **7. `src/components/` (NEXT)** → 8. `src/app/(marketing)/` → 9. `src/app/app/` → 10. `src/app/ (other)` → 11. `scripts/`.
 
 ## Domain Summary
 
@@ -164,15 +164,15 @@
 
 | # | File | Lines | Kind | Status | Notes |
 |---:|---|---:|---|---|---|
-| 1 | `src/app/api/agents/resolution/route.ts` | 61 | API_ROUTE | [ ] Pending |  |
-| 2 | `src/app/api/agents/scheduler/route.ts` | 24 | API_ROUTE | [ ] Pending |  |
-| 3 | `src/app/api/agents/support/route.ts` | 55 | API_ROUTE | [ ] Pending |  |
-| 4 | `src/app/api/ai/agent/query/route.ts` | 65 | API_ROUTE | [ ] Pending |  |
-| 5 | `src/app/api/ai/agent/reschedule/route.ts` | 59 | API_ROUTE | [ ] Pending |  |
-| 6 | `src/app/api/ai/hype-reel/route.ts` | 30 | API_ROUTE | [ ] Pending |  |
-| 7 | `src/app/api/ai/storytelling/route.ts` | 31 | API_ROUTE | [ ] Pending |  |
-| 8 | `src/app/api/archive/match/score/route.ts` | 81 | API_ROUTE | [ ] Pending |  |
-| 9 | `src/app/api/archive/route.ts` | 57 | API_ROUTE | [ ] Pending |  |
+| 1 | `src/app/api/agents/resolution/route.ts` | 61 | API_ROUTE | [x] DELETE | Done (Batch 5C): dead zero-ref prototype route removed. |
+| 2 | `src/app/api/agents/scheduler/route.ts` | 24 | API_ROUTE | [x] DELETE | Done (Batch 5C): dead zero-ref prototype route removed. |
+| 3 | `src/app/api/agents/support/route.ts` | 55 | API_ROUTE | [x] DELETE | Done (Batch 5C): dead zero-ref prototype route removed. |
+| 4 | `src/app/api/ai/agent/query/route.ts` | 65 | API_ROUTE | [x] DELETE | Done (Batch 5C): dead zero-ref prototype route removed. |
+| 5 | `src/app/api/ai/agent/reschedule/route.ts` | 59 | API_ROUTE | [x] DELETE | Done (Batch 5C): dead zero-ref prototype route removed. |
+| 6 | `src/app/api/ai/hype-reel/route.ts` | 30 | API_ROUTE | [x] KEEP | Verified active route in Batch 5C (auth/public/cron/SSE). |
+| 7 | `src/app/api/ai/storytelling/route.ts` | 31 | API_ROUTE | [x] KEEP | Verified active route in Batch 5C (auth/public/cron/SSE). |
+| 8 | `src/app/api/archive/match/score/route.ts` | 81 | API_ROUTE | [x] KEEP | Verified active route in Batch 5C (auth/public/cron/SSE). |
+| 9 | `src/app/api/archive/route.ts` | 57 | API_ROUTE | [x] REFACTOR | Done (Batch 5C): requires `tournamentId` + `requireTournamentAccess(id, ["ADMIN"])`. |
 | 10 | `src/app/api/audit/route.ts` | 48 | API_ROUTE | [x] REFACTOR | Done (Batch 5A): added `apiLimiter` + requires `x-internal-audit-secret` or valid JWT session cookie. |
 | 11 | `src/app/api/auth/__tests__/security.test.ts` | 88 | TEST | [x] KEEP | Added in Batch 5A: verifies `guest-register` 409 takeover block & `token-swap` `status: 'APPROVED'`. |
 | 12 | `src/app/api/auth/guest-register/route.ts` | 121 | API_ROUTE | [x] REFACTOR | Done (Batch 5A): CRITICAL account takeover fixed (returns 409 on existing email), rate limited, uses `signToken`/`hashPassword`/`randomBytes`. |
@@ -182,64 +182,65 @@
 | 16 | `src/app/api/auth/signout/route.ts` | 12 | API_ROUTE | [x] KEEP | Clean cookie clear (`httpOnly`, `sameSite: strict`). |
 | 17 | `src/app/api/auth/sso/club/route.ts` | 23 | API_ROUTE | [x] DELETE | Done (Batch 5A): mock `"Club Member X"` SSO endpoint (0 refs). |
 | 18 | `src/app/api/auth/token-swap/route.ts` | 58 | API_ROUTE | [x] REFACTOR | Done (Batch 5A): validates/uppercases `targetRole` & enforces `status: 'APPROVED'`. |
-| 18 | `src/app/api/broadcast/[matchId]/route.ts` | 58 | API_ROUTE | [ ] Pending |  |
-| 19 | `src/app/api/broadcast/latest/route.ts` | 27 | API_ROUTE | [ ] Pending |  |
-| 20 | `src/app/api/broadcast/sse/route.ts` | 78 | API_ROUTE | [ ] Pending |  |
+| 18 | `src/app/api/broadcast/[matchId]/route.ts` | 58 | API_ROUTE | [x] KEEP | Public read-only broadcast / SSE live feed route. |
+| 19 | `src/app/api/broadcast/latest/route.ts` | 27 | API_ROUTE | [x] KEEP | Public read-only broadcast / SSE live feed route. |
+| 20 | `src/app/api/broadcast/sse/route.ts` | 78 | API_ROUTE | [x] KEEP | Public read-only broadcast / SSE live feed route. |
 | 21 | `src/app/api/checkout/mpesa/callback/route.ts` | 52 | API_ROUTE | [x] REFACTOR | Done (Batch 5A): fail-closed `503` if `GATEWAY_WEBHOOK_SECRET` unset + `source_reference` check. Flagged: legacy Daraja island (with `checkout/process` & `lib/mpesa.ts`). |
 | 22 | `src/app/api/checkout/process/route.ts` | 169 | API_ROUTE | [x] KEEP | Auth-gated legacy Daraja checkout (0 UI refs); candidate for future deletion with `checkout/mpesa/callback` & `lib/mpesa.ts`. |
 | 23 | `src/app/api/checkout/session/route.ts` | 113 | API_ROUTE | [x] KEEP | Auth + `checkoutLimiter` active Stripe checkout endpoint. |
-| 24 | `src/app/api/compliance/archive-and-prune/route.ts` | 44 | API_ROUTE | [ ] Pending |  |
-| 25 | `src/app/api/compliance/isolation-scan/route.ts` | 39 | API_ROUTE | [ ] Pending |  |
-| 26 | `src/app/api/compliance/ledger-verify/route.ts` | 45 | API_ROUTE | [ ] Pending |  |
-| 27 | `src/app/api/compliance/tax-export/route.ts` | 34 | API_ROUTE | [ ] Pending |  |
+| 24 | `src/app/api/compliance/__tests__/security.test.ts` | 97 | TEST | [x] KEEP | Added in Batch 5C: verifies 401 auth gates, validation 404 in prod, staff role allowlist. |
+| 24b | `src/app/api/compliance/archive-and-prune/route.ts` | 44 | API_ROUTE | [x] REFACTOR | Done (Batch 5C): CRITICAL unauthenticated DB wipe closed via `requireAuth(["ADMIN"])`. |
+| 25 | `src/app/api/compliance/isolation-scan/route.ts` | 39 | API_ROUTE | [x] REFACTOR | Done (Batch 5C): added `requireAuth(["ADMIN", "DIRECTOR"])`. |
+| 26 | `src/app/api/compliance/ledger-verify/route.ts` | 45 | API_ROUTE | [x] REFACTOR | Done (Batch 5C): added `requireAuth(["ADMIN", "DIRECTOR", "HOST"])`. |
+| 27 | `src/app/api/compliance/tax-export/route.ts` | 34 | API_ROUTE | [x] REFACTOR | Done (Batch 5C): added `requireAuth(["ADMIN", "DIRECTOR", "HOST"])`. |
 | 28 | `src/app/api/contact/__tests__/route.test.ts` | 60 | TEST | [x] KEEP | Verified unit tests (Phase 5). |
 | 29 | `src/app/api/contact/route.ts` | 49 | API_ROUTE | [x] KEEP | Hardened with `apiLimiter`, Zod, `escapeHtml`, `tms-mail` (Phase 5). |
-| 30 | `src/app/api/crm/webhook/route.ts` | 28 | API_ROUTE | [ ] Pending |  |
-| 31 | `src/app/api/cron/flush-scores/route.ts` | 62 | API_ROUTE | [ ] Pending |  |
-| 32 | `src/app/api/delegate/override/route.ts` | 77 | API_ROUTE | [ ] Pending |  |
-| 33 | `src/app/api/director/archive/route.ts` | 50 | API_ROUTE | [ ] Pending |  |
-| 34 | `src/app/api/director/audit/route.ts` | 33 | API_ROUTE | [ ] Pending |  |
-| 35 | `src/app/api/director/broadcast/route.ts` | 49 | API_ROUTE | [ ] Pending |  |
-| 36 | `src/app/api/director/broadcast-alert/route.ts` | 40 | API_ROUTE | [ ] Pending |  |
-| 37 | `src/app/api/director/broadcast-override/route.ts` | 40 | API_ROUTE | [ ] Pending |  |
-| 38 | `src/app/api/director/disputes/route.ts` | 53 | API_ROUTE | [ ] Pending |  |
-| 39 | `src/app/api/director/disqualify/route.ts` | 65 | API_ROUTE | [ ] Pending |  |
-| 40 | `src/app/api/director/health/route.ts` | 45 | API_ROUTE | [ ] Pending |  |
-| 41 | `src/app/api/director/killswitch/route.ts` | 81 | API_ROUTE | [ ] Pending |  |
-| 42 | `src/app/api/director/ledger/route.ts` | 42 | API_ROUTE | [ ] Pending |  |
-| 43 | `src/app/api/director/override-score/route.ts` | 69 | API_ROUTE | [ ] Pending |  |
-| 44 | `src/app/api/director/payouts/route.ts` | 50 | API_ROUTE | [ ] Pending |  |
-| 45 | `src/app/api/director/reseed-bracket/route.ts` | 82 | API_ROUTE | [ ] Pending |  |
-| 46 | `src/app/api/director/settings/route.ts` | 40 | API_ROUTE | [ ] Pending |  |
-| 47 | `src/app/api/director/staff/route.ts` | 45 | API_ROUTE | [ ] Pending |  |
-| 48 | `src/app/api/disputes/route.ts` | 27 | API_ROUTE | [ ] Pending |  |
-| 49 | `src/app/api/finance/route.ts` | 51 | API_ROUTE | [ ] Pending |  |
-| 50 | `src/app/api/incidents/route.ts` | 32 | API_ROUTE | [ ] Pending |  |
-| 51 | `src/app/api/inventory/route.ts` | 37 | API_ROUTE | [ ] Pending |  |
-| 52 | `src/app/api/iot/scoreboard/route.ts` | 18 | API_ROUTE | [ ] Pending |  |
-| 53 | `src/app/api/leads/route.ts` | 14 | API_ROUTE | [ ] Pending |  |
-| 54 | `src/app/api/leads/webhook/route.ts` | 18 | API_ROUTE | [ ] Pending |  |
-| 55 | `src/app/api/lfg/route.ts` | 21 | API_ROUTE | [ ] Pending |  |
-| 56 | `src/app/api/match/score/route.ts` | 60 | API_ROUTE | [ ] Pending |  |
-| 57 | `src/app/api/match/undo/route.ts` | 53 | API_ROUTE | [ ] Pending |  |
-| 58 | `src/app/api/matches/[matchId]/audit/route.ts` | 25 | API_ROUTE | [ ] Pending |  |
-| 59 | `src/app/api/matches/[matchId]/delegate/route.ts` | 46 | API_ROUTE | [ ] Pending |  |
-| 60 | `src/app/api/matches/[matchId]/finalize/route.ts` | 195 | API_ROUTE | [ ] Pending |  |
-| 61 | `src/app/api/matches/[matchId]/score/route.ts` | 110 | API_ROUTE | [ ] Pending |  |
-| 62 | `src/app/api/matches/[matchId]/stream/route.ts` | 43 | API_ROUTE | [ ] Pending |  |
-| 63 | `src/app/api/monitor/intervene/route.ts` | 28 | API_ROUTE | [ ] Pending |  |
-| 64 | `src/app/api/monitor/ping/route.ts` | 14 | API_ROUTE | [ ] Pending |  |
-| 65 | `src/app/api/monitor/stream/route.ts` | 37 | API_ROUTE | [ ] Pending |  |
-| 66 | `src/app/api/monitor/telemetry/route.ts` | 17 | API_ROUTE | [ ] Pending |  |
-| 67 | `src/app/api/notifications/push/route.ts` | 19 | API_ROUTE | [ ] Pending |  |
-| 68 | `src/app/api/notifications/route.ts` | 20 | API_ROUTE | [ ] Pending |  |
-| 69 | `src/app/api/onboarding/initialize-factory/route.ts` | 73 | API_ROUTE | [ ] Pending |  |
-| 70 | `src/app/api/onboarding/stripe-link/route.ts` | 15 | API_ROUTE | [ ] Pending |  |
-| 71 | `src/app/api/operations/clean-sessions/route.ts` | 38 | API_ROUTE | [ ] Pending |  |
-| 72 | `src/app/api/operations/diagnostics/route.ts` | 48 | API_ROUTE | [ ] Pending |  |
-| 73 | `src/app/api/operations/shift-handover/route.ts` | 34 | API_ROUTE | [ ] Pending |  |
-| 74 | `src/app/api/operations/stream/route.ts` | 36 | API_ROUTE | [ ] Pending |  |
-| 75 | `src/app/api/osi/message/route.ts` | 31 | API_ROUTE | [ ] Pending |  |
+| 30 | `src/app/api/crm/webhook/route.ts` | 28 | API_ROUTE | [x] DELETE | Done (Batch 5C): dead zero-ref prototype route removed. |
+| 31 | `src/app/api/cron/flush-scores/route.ts` | 62 | API_ROUTE | [x] KEEP | Verified active route in Batch 5C (auth/public/cron/SSE). |
+| 32 | `src/app/api/delegate/override/route.ts` | 77 | API_ROUTE | [x] KEEP | Verified active route in Batch 5C (auth/public/cron/SSE). |
+| 33 | `src/app/api/director/archive/route.ts` | 50 | API_ROUTE | [x] KEEP | Cookie + role-checked director route (verified Batch 5C). |
+| 34 | `src/app/api/director/audit/route.ts` | 33 | API_ROUTE | [x] KEEP | Cookie + role-checked director route (verified Batch 5C). |
+| 35 | `src/app/api/director/broadcast/route.ts` | 49 | API_ROUTE | [x] KEEP | Cookie + role-checked director route (verified Batch 5C). |
+| 36 | `src/app/api/director/broadcast-alert/route.ts` | 40 | API_ROUTE | [x] KEEP | Cookie + role-checked director route (verified Batch 5C). |
+| 37 | `src/app/api/director/broadcast-override/route.ts` | 40 | API_ROUTE | [x] KEEP | Cookie + role-checked director route (verified Batch 5C). |
+| 38 | `src/app/api/director/disputes/route.ts` | 53 | API_ROUTE | [x] KEEP | Cookie + role-checked director route (verified Batch 5C). |
+| 39 | `src/app/api/director/disqualify/route.ts` | 65 | API_ROUTE | [x] KEEP | Cookie + role-checked director route (verified Batch 5C). |
+| 40 | `src/app/api/director/health/route.ts` | 45 | API_ROUTE | [x] KEEP | Cookie + role-checked director route (verified Batch 5C). |
+| 41 | `src/app/api/director/killswitch/route.ts` | 81 | API_ROUTE | [x] KEEP | Cookie + role-checked director route (verified Batch 5C). |
+| 42 | `src/app/api/director/ledger/route.ts` | 42 | API_ROUTE | [x] KEEP | Cookie + role-checked director route (verified Batch 5C). |
+| 43 | `src/app/api/director/override-score/route.ts` | 69 | API_ROUTE | [x] KEEP | Cookie + role-checked director route (verified Batch 5C). |
+| 44 | `src/app/api/director/payouts/route.ts` | 50 | API_ROUTE | [x] KEEP | Cookie + role-checked director route (verified Batch 5C). |
+| 45 | `src/app/api/director/reseed-bracket/route.ts` | 82 | API_ROUTE | [x] KEEP | Cookie + role-checked director route (verified Batch 5C). |
+| 46 | `src/app/api/director/settings/route.ts` | 40 | API_ROUTE | [x] KEEP | Cookie + role-checked director route (verified Batch 5C). |
+| 47 | `src/app/api/director/staff/route.ts` | 45 | API_ROUTE | [x] KEEP | Cookie + role-checked director route (verified Batch 5C). |
+| 48 | `src/app/api/disputes/route.ts` | 27 | API_ROUTE | [x] KEEP | Verified active route in Batch 5C (auth/public/cron/SSE). |
+| 49 | `src/app/api/finance/route.ts` | 51 | API_ROUTE | [x] KEEP | Verified active route in Batch 5C (auth/public/cron/SSE). |
+| 50 | `src/app/api/incidents/route.ts` | 32 | API_ROUTE | [x] KEEP | Verified active route in Batch 5C (auth/public/cron/SSE). |
+| 51 | `src/app/api/inventory/route.ts` | 37 | API_ROUTE | [x] DELETE | Done (Batch 5C): dead zero-ref prototype route removed. |
+| 52 | `src/app/api/iot/scoreboard/route.ts` | 18 | API_ROUTE | [x] DELETE | Done (Batch 5C): dead zero-ref prototype route removed. |
+| 53 | `src/app/api/leads/route.ts` | 14 | API_ROUTE | [x] KEEP | Verified active route in Batch 5C (auth/public/cron/SSE). |
+| 54 | `src/app/api/leads/webhook/route.ts` | 18 | API_ROUTE | [x] DELETE | Done (Batch 5C): dead zero-ref prototype route removed. |
+| 55 | `src/app/api/lfg/route.ts` | 21 | API_ROUTE | [x] DELETE | Done (Batch 5C): dead zero-ref prototype route removed. |
+| 56 | `src/app/api/match/score/route.ts` | 60 | API_ROUTE | [x] KEEP | Verified active route in Batch 5C (auth/public/cron/SSE). |
+| 57 | `src/app/api/match/undo/route.ts` | 53 | API_ROUTE | [x] KEEP | Verified active route in Batch 5C (auth/public/cron/SSE). |
+| 58 | `src/app/api/matches/[matchId]/audit/route.ts` | 25 | API_ROUTE | [x] KEEP | Verified active route in Batch 5C (auth/public/cron/SSE). |
+| 59 | `src/app/api/matches/[matchId]/delegate/route.ts` | 46 | API_ROUTE | [x] REFACTOR | Done (Batch 5C): added `requireTournamentAccess(match.tournamentId, ["REFEREE", "ADMIN"])`. |
+| 60 | `src/app/api/matches/[matchId]/finalize/route.ts` | 195 | API_ROUTE | [x] REFACTOR | Done (Batch 5C): added `requireTournamentAccess(match.tournamentId, ["REFEREE", "ADMIN"])` before `$transaction`. |
+| 61 | `src/app/api/matches/[matchId]/score/route.ts` | 110 | API_ROUTE | [x] KEEP | Verified active route in Batch 5C (auth/public/cron/SSE). |
+| 62 | `src/app/api/matches/[matchId]/stream/route.ts` | 43 | API_ROUTE | [x] KEEP | Public read-only broadcast / SSE live feed route. |
+| 63 | `src/app/api/monitor/intervene/route.ts` | 28 | API_ROUTE | [x] KEEP | Verified active route in Batch 5C (auth/public/cron/SSE). |
+| 64 | `src/app/api/monitor/ping/route.ts` | 14 | API_ROUTE | [x] REFACTOR | Done (Batch 5C): added `requireAuth` for ops/referee/broadcaster roles. |
+| 65 | `src/app/api/monitor/stream/route.ts` | 37 | API_ROUTE | [x] KEEP | Public read-only broadcast / SSE live feed route. |
+| 66 | `src/app/api/monitor/telemetry/route.ts` | 17 | API_ROUTE | [x] KEEP | Verified active route in Batch 5C (auth/public/cron/SSE). |
+| 67 | `src/app/api/notifications/push/route.ts` | 19 | API_ROUTE | [x] KEEP | Verified active route in Batch 5C (auth/public/cron/SSE). |
+| 68 | `src/app/api/notifications/route.ts` | 20 | API_ROUTE | [x] KEEP | Verified active route in Batch 5C (auth/public/cron/SSE). |
+| 69 | `src/app/api/onboarding/initialize-factory/route.ts` | 73 | API_ROUTE | [x] KEEP | Verified active route in Batch 5C (auth/public/cron/SSE). |
+| 70 | `src/app/api/onboarding/stripe-link/route.ts` | 15 | API_ROUTE | [x] KEEP | Verified active route in Batch 5C (auth/public/cron/SSE). |
+| 71 | `src/app/api/operations/clean-sessions/route.ts` | 38 | API_ROUTE | [x] REFACTOR | Done (Batch 5C): added `requireAuth(["ADMIN", "HOST", "DIRECTOR", "MONITOR"])`. |
+| 72 | `src/app/api/operations/diagnostics/route.ts` | 48 | API_ROUTE | [x] REFACTOR | Done (Batch 5C): added `requireAuth(["ADMIN", "HOST", "DIRECTOR", "MONITOR"])`. |
+| 73 | `src/app/api/operations/shift-handover/route.ts` | 34 | API_ROUTE | [x] REFACTOR | Done (Batch 5C): added `requireAuth(["ADMIN", "HOST", "DIRECTOR", "MONITOR"])`. |
+| 74 | `src/app/api/operations/stream/route.ts` | 36 | API_ROUTE | [x] REFACTOR | Done (Batch 5C): added `requireAuth(["ADMIN", "HOST", "DIRECTOR", "MONITOR"])`. |
+| 75 | `src/app/api/osi/message/route.ts` | 31 | API_ROUTE | [x] KEEP | Verified active route in Batch 5C (auth/public/cron/SSE). |
 | 76 | `src/app/api/payments/mpesa/callback/__tests__/route.test.ts` | 112 | TEST | [x] KEEP | Verified unit tests (Phase 1). |
 | 77 | `src/app/api/payments/mpesa/callback/route.ts` | 115 | API_ROUTE | [x] KEEP | Fail-closed secret, Zod, atomic idempotent `$transaction` (Phase 1). |
 | 78 | `src/app/api/payments/mpesa/route.ts` | 22 | API_ROUTE | [x] DELETE | Done (Batch 5A): mock STK push (0 refs; real route is `stkpush`). |
@@ -247,23 +248,23 @@
 | 80 | `src/app/api/payments/mpesa/stkpush/__tests__/route.test.ts` | 76 | TEST | [x] KEEP | Verified unit tests (Phase 5). |
 | 81 | `src/app/api/payments/mpesa/stkpush/route.ts` | 75 | API_ROUTE | [x] KEEP | Hardened with `checkoutLimiter`, Zod, fail-closed `503` (Phase 5). |
 | 82 | `src/app/api/payments/stripe/route.ts` | 21 | API_ROUTE | [x] DELETE | Done (Batch 5A): mock Stripe redirect (0 refs; real route is `checkout/session`). |
-| 83 | `src/app/api/player/dashboard/route.ts` | 99 | API_ROUTE | [ ] Pending |  |
-| 84 | `src/app/api/player/history/route.ts` | 72 | API_ROUTE | [ ] Pending |  |
-| 85 | `src/app/api/player/tournaments/[id]/categories/route.ts` | 62 | API_ROUTE | [ ] Pending |  |
-| 86 | `src/app/api/player/tournaments/[id]/checkin/route.ts` | 35 | API_ROUTE | [ ] Pending |  |
-| 87 | `src/app/api/player/tournaments/[id]/route.ts` | 124 | API_ROUTE | [ ] Pending |  |
-| 88 | `src/app/api/player/umpire/claim/route.ts` | 44 | API_ROUTE | [ ] Pending |  |
-| 89 | `src/app/api/players/route.ts` | 36 | API_ROUTE | [ ] Pending |  |
-| 90 | `src/app/api/pools/[poolId]/stream/route.ts` | 46 | API_ROUTE | [ ] Pending |  |
-| 91 | `src/app/api/predictions/route.ts` | 13 | API_ROUTE | [ ] Pending |  |
-| 92 | `src/app/api/public/checkout/finalize/route.ts` | 48 | API_ROUTE | [ ] Pending |  |
-| 93 | `src/app/api/public/leaderboards/route.ts` | 26 | API_ROUTE | [ ] Pending |  |
-| 94 | `src/app/api/public/tournaments/[id]/route.ts` | 36 | API_ROUTE | [ ] Pending |  |
-| 95 | `src/app/api/public/tournaments/[id]/staff/route.ts` | 58 | API_ROUTE | [ ] Pending |  |
-| 96 | `src/app/api/referee/hub/route.ts` | 70 | API_ROUTE | [ ] Pending |  |
-| 97 | `src/app/api/referee/matches/[id]/umpire-pin/route.ts` | 34 | API_ROUTE | [ ] Pending |  |
-| 98 | `src/app/api/revenue/distribute/route.ts` | 32 | API_ROUTE | [ ] Pending |  |
-| 99 | `src/app/api/reviews/route.ts` | 16 | API_ROUTE | [ ] Pending |  |
+| 83 | `src/app/api/player/dashboard/route.ts` | 99 | API_ROUTE | [x] KEEP | Cookie-authenticated player dashboard/tournament route. |
+| 84 | `src/app/api/player/history/route.ts` | 72 | API_ROUTE | [x] KEEP | Cookie-authenticated player dashboard/tournament route. |
+| 85 | `src/app/api/player/tournaments/[id]/categories/route.ts` | 62 | API_ROUTE | [x] KEEP | Cookie-authenticated player dashboard/tournament route. |
+| 86 | `src/app/api/player/tournaments/[id]/checkin/route.ts` | 35 | API_ROUTE | [x] KEEP | Cookie-authenticated player dashboard/tournament route. |
+| 87 | `src/app/api/player/tournaments/[id]/route.ts` | 124 | API_ROUTE | [x] KEEP | Cookie-authenticated player dashboard/tournament route. |
+| 88 | `src/app/api/player/umpire/claim/route.ts` | 44 | API_ROUTE | [x] KEEP | Cookie-authenticated player dashboard/tournament route. |
+| 89 | `src/app/api/players/route.ts` | 36 | API_ROUTE | [x] DELETE | Done (Batch 5C): dead zero-ref prototype route removed. |
+| 90 | `src/app/api/pools/[poolId]/stream/route.ts` | 46 | API_ROUTE | [x] KEEP | Public read-only broadcast / SSE live feed route. |
+| 91 | `src/app/api/predictions/route.ts` | 13 | API_ROUTE | [x] DELETE | Done (Batch 5C): dead zero-ref prototype route removed. |
+| 92 | `src/app/api/public/checkout/finalize/route.ts` | 48 | API_ROUTE | [x] KEEP | Verified active route in Batch 5C (auth/public/cron/SSE). |
+| 93 | `src/app/api/public/leaderboards/route.ts` | 26 | API_ROUTE | [x] KEEP | Verified active route in Batch 5C (auth/public/cron/SSE). |
+| 94 | `src/app/api/public/tournaments/[id]/route.ts` | 36 | API_ROUTE | [x] KEEP | Verified active route in Batch 5C (auth/public/cron/SSE). |
+| 95 | `src/app/api/public/tournaments/[id]/staff/route.ts` | 58 | API_ROUTE | [x] REFACTOR | Done (Batch 5C): added `apiLimiter`, email normalization, `REFEREE`/`MARSHALL` role allowlist, `randomBytes` + `hashPassword`. |
+| 96 | `src/app/api/referee/hub/route.ts` | 70 | API_ROUTE | [x] KEEP | Verified active route in Batch 5C (auth/public/cron/SSE). |
+| 97 | `src/app/api/referee/matches/[id]/umpire-pin/route.ts` | 34 | API_ROUTE | [x] KEEP | Verified active route in Batch 5C (auth/public/cron/SSE). |
+| 98 | `src/app/api/revenue/distribute/route.ts` | 32 | API_ROUTE | [x] DELETE | Done (Batch 5C): dead zero-ref prototype route removed. |
+| 99 | `src/app/api/reviews/route.ts` | 16 | API_ROUTE | [x] DELETE | Done (Batch 5C): dead zero-ref prototype route removed. |
 | 100 | `src/app/api/sandbox/compliance/route.ts` | 99 | API_ROUTE | [x] KEEP | Production-gated via `sandboxDisabledResponse()` (Phase 5). |
 | 101 | `src/app/api/sandbox/delegate/route.ts` | 66 | API_ROUTE | [x] KEEP | Production-gated via `sandboxDisabledResponse()` (Phase 5). |
 | 102 | `src/app/api/sandbox/hardcode/route.ts` | 98 | API_ROUTE | [x] KEEP | Production-gated via `sandboxDisabledResponse()` (Phase 5). |
@@ -271,12 +272,12 @@
 | 104 | `src/app/api/sandbox/play6ump/route.ts` | 60 | API_ROUTE | [x] KEEP | Production-gated via `sandboxDisabledResponse()` (Phase 5). |
 | 105 | `src/app/api/sandbox/score/route.ts` | 42 | API_ROUTE | [x] KEEP | Production-gated via `sandboxDisabledResponse()` (Phase 5). |
 | 106 | `src/app/api/sandbox/treasury/route.ts` | 42 | API_ROUTE | [x] KEEP | Production-gated via `sandboxDisabledResponse()` (Phase 5). |
-| 107 | `src/app/api/schedule/route.ts` | 24 | API_ROUTE | [ ] Pending |  |
-| 108 | `src/app/api/social/publish/route.ts` | 18 | API_ROUTE | [ ] Pending |  |
-| 109 | `src/app/api/sync/offline/route.ts` | 55 | API_ROUTE | [ ] Pending |  |
-| 110 | `src/app/api/system/status/route.ts` | 53 | API_ROUTE | [ ] Pending |  |
-| 111 | `src/app/api/tenant/[clubId]/route.ts` | 24 | API_ROUTE | [ ] Pending |  |
-| 112 | `src/app/api/ticker/sse/route.ts` | 76 | API_ROUTE | [ ] Pending |  |
+| 107 | `src/app/api/schedule/route.ts` | 24 | API_ROUTE | [x] DELETE | Done (Batch 5C): dead zero-ref prototype route removed. |
+| 108 | `src/app/api/social/publish/route.ts` | 18 | API_ROUTE | [x] DELETE | Done (Batch 5C): dead zero-ref prototype route removed. |
+| 109 | `src/app/api/sync/offline/route.ts` | 55 | API_ROUTE | [x] KEEP | Verified active route in Batch 5C (auth/public/cron/SSE). |
+| 110 | `src/app/api/system/status/route.ts` | 53 | API_ROUTE | [x] KEEP | Verified active route in Batch 5C (auth/public/cron/SSE). |
+| 111 | `src/app/api/tenant/[clubId]/route.ts` | 24 | API_ROUTE | [x] KEEP | Verified active route in Batch 5C (auth/public/cron/SSE). |
+| 112 | `src/app/api/ticker/sse/route.ts` | 76 | API_ROUTE | [x] KEEP | Public read-only broadcast / SSE live feed route. |
 | 113 | `src/app/api/tournaments/[id]/bracket/draft/route.ts` | 105 | API_ROUTE | [x] KEEP | Protected by `requireTournamentAccess`. |
 | 114 | `src/app/api/tournaments/[id]/bracket/route.ts` | 96 | API_ROUTE | [x] KEEP | Public read-only bracket view. |
 | 115 | `src/app/api/tournaments/[id]/broadcast/route.ts` | 46 | API_ROUTE | [x] REFACTOR | Done (Batch 5B): replaced role-only cookie check with `requireTournamentAccess(id, ['ADMIN'])`. |
@@ -324,13 +325,13 @@
 | 157 | `src/app/api/tournaments/route.ts` | 104 | API_ROUTE | [x] KEEP | Uses `requireAuth`. |
 | 157 | `src/app/api/upload/__tests__/route.test.ts` | 68 | TEST | [x] KEEP | Verified unit tests (Phase 5). |
 | 158 | `src/app/api/upload/route.ts` | 50 | API_ROUTE | [x] KEEP | Role-gated Supabase Storage upload (Phase 5). |
-| 159 | `src/app/api/upsell/route.ts` | 54 | API_ROUTE | [ ] Pending |  |
-| 160 | `src/app/api/user/delete/route.ts` | 49 | API_ROUTE | [ ] Pending |  |
-| 161 | `src/app/api/validation/execute/route.ts` | 55 | API_ROUTE | [ ] Pending |  |
-| 162 | `src/app/api/video/sync/route.ts` | 15 | API_ROUTE | [ ] Pending |  |
-| 163 | `src/app/api/vip/route.ts` | 17 | API_ROUTE | [ ] Pending |  |
-| 164 | `src/app/api/watch/match/[matchId]/route.ts` | 52 | API_ROUTE | [ ] Pending |  |
-| 165 | `src/app/api/watch/score/route.ts` | 138 | API_ROUTE | [ ] Pending |  |
+| 159 | `src/app/api/upsell/route.ts` | 54 | API_ROUTE | [x] KEEP | Verified active route in Batch 5C (auth/public/cron/SSE). |
+| 160 | `src/app/api/user/delete/route.ts` | 49 | API_ROUTE | [x] KEEP | Verified active route in Batch 5C (auth/public/cron/SSE). |
+| 161 | `src/app/api/validation/execute/route.ts` | 55 | API_ROUTE | [x] REFACTOR | Done (Batch 5C): gated with `sandboxDisabledResponse()` + `requireAuth(["ADMIN", "HOST"])`. |
+| 162 | `src/app/api/video/sync/route.ts` | 15 | API_ROUTE | [x] DELETE | Done (Batch 5C): dead zero-ref prototype route removed. |
+| 163 | `src/app/api/vip/route.ts` | 17 | API_ROUTE | [x] DELETE | Done (Batch 5C): dead zero-ref prototype route removed. |
+| 164 | `src/app/api/watch/match/[matchId]/route.ts` | 52 | API_ROUTE | [x] KEEP | Verified active route in Batch 5C (auth/public/cron/SSE). |
+| 165 | `src/app/api/watch/score/route.ts` | 138 | API_ROUTE | [x] REFACTOR | Done (Batch 5C): added `requireTournamentAccess(match.tournamentId, ["REFEREE", "UMPIRE", "ADMIN"])`. |
 | 166 | `src/app/api/webhooks/stripe/__tests__/route.test.ts` | 38 | TEST | [x] KEEP | Added in Batch 5A: verifies 503 fail-closed secret & 400 missing signature. |
 | 167 | `src/app/api/webhooks/stripe/route.ts` | 133 | API_ROUTE | [x] REFACTOR | Done (Batch 5A): CRITICAL bypass fixed (fail-closed `503` if secret unset outside dev) + idempotent transaction guard. |
 

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { requireTournamentAccess } from '@/lib/auth/require-auth';
 import { matchEventEmitter } from '@/lib/eventEmitter';
 import { logger } from '@/lib/logger';
 
@@ -23,6 +24,9 @@ export async function POST(
     if (!targetMatch) {
       return NextResponse.json({ error: 'Match not found.' }, { status: 404 });
     }
+
+    const authResult = await requireTournamentAccess(targetMatch.tournamentId, ['REFEREE', 'ADMIN']);
+    if (authResult instanceof NextResponse) return authResult;
 
     if (targetMatch.status === 'COMPLETED') {
       return NextResponse.json({ error: 'Cannot delegate a completed match.' }, { status: 400 });

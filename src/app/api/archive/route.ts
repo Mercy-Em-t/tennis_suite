@@ -1,5 +1,6 @@
 import { prisma } from '@/lib/prisma';
 import { NextResponse } from 'next/server';
+import { requireTournamentAccess } from '@/lib/auth/require-auth';
 import fs from 'fs/promises';
 import path from 'path';
 import os from 'os';
@@ -7,6 +8,12 @@ import os from 'os';
 export async function POST(request: Request) {
   try {
     const { tournamentId, championId } = await request.json();
+    if (!tournamentId) {
+      return NextResponse.json({ error: 'tournamentId is required' }, { status: 400 });
+    }
+
+    const authResult = await requireTournamentAccess(tournamentId, ['ADMIN']);
+    if (authResult instanceof NextResponse) return authResult;
 
     // 1. Fetch data to archive
     const matches = await prisma.match.findMany({

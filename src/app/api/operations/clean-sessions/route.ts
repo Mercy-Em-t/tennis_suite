@@ -1,8 +1,12 @@
 import { NextResponse } from 'next/server';
+import { requireAuth } from '@/lib/auth/require-auth';
 import { telemetryStore } from '@/lib/telemetry';
 import { matchEventEmitter } from '@/lib/eventEmitter';
 
 export async function POST() {
+  const authResult = await requireAuth(['ADMIN', 'HOST', 'DIRECTOR', 'MONITOR']);
+  if (authResult instanceof NextResponse) return authResult;
+
   try {
     const TWELVE_HOURS_MS = 12 * 60 * 60 * 1000;
     const now = Date.now();

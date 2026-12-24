@@ -1,8 +1,12 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { requireAuth } from '@/lib/auth/require-auth';
 import { matchEventEmitter } from '@/lib/eventEmitter';
 
 export async function POST(request: Request) {
+  const authResult = await requireAuth(['ADMIN', 'HOST', 'DIRECTOR', 'MONITOR']);
+  if (authResult instanceof NextResponse) return authResult;
+
   try {
     const { currentDirectorId, newDirectorId } = await request.json();
 

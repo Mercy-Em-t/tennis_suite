@@ -21,6 +21,11 @@ vi.mock('fs/promises', () => ({
   }
 }));
 
+vi.mock('@/lib/auth/require-auth', () => ({
+  requireTournamentAccess: vi.fn(async () => ({ id: 'admin_1', role: 'ADMIN' })),
+  requireAuth: vi.fn(async () => ({ id: 'admin_1', role: 'ADMIN' })),
+}));
+
 const createRequest = (body: any) => {
   return new Request('http://localhost/api/archive', {
     method: 'POST',
