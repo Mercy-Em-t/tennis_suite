@@ -7,7 +7,7 @@ export async function getGlobalMetrics() {
     prisma.user.count({ where: { role: 'HOST' } }),
     prisma.user.count({ where: { role: 'REFEREE' } }),
     prisma.user.count({ where: { role: 'MARSHALL' } }),
-    prisma.user.count({ where: { role: 'BROADCAST' } }) // Assuming BROADCAST or BROADCASTER
+    prisma.user.count({ where: { role: { in: ['BROADCASTER', 'BROADCAST', 'NETWORK'] } } })
   ]);
 
   return {

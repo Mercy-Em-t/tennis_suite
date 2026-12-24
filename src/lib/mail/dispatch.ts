@@ -1,21 +1,25 @@
 import * as jose from 'jose';
 
-const MAIL_SERVER_URL = process.env.MAIL_SERVER_URL || 'https://tms-mail.tmsavannah.com';
-const CLIENT_ID = process.env.MAIL_CLIENT_ID || '';
-const CLIENT_SECRET = process.env.MAIL_SECRET || '';
+function getMailConfig() {
+  return {
+    mailServerUrl: process.env.MAIL_SERVER_URL || 'https://tms-mail.tmsavannah.com',
+    clientId: process.env.MAIL_CLIENT_ID || '',
+    clientSecret: process.env.MAIL_SECRET || '',
+  };
+}
 
 /**
  * Generates a short-lived JWT for authenticating with the mail server.
  */
-async function getHighwayToken() {
-  if (!CLIENT_ID || !CLIENT_SECRET) {
+async function getHighwayToken(clientId: string, clientSecret: string) {
+  if (!clientId || !clientSecret) {
     throw new Error('Mail server credentials are not configured.');
   }
 
-  const secret = new TextEncoder().encode(CLIENT_SECRET);
+  const secret = new TextEncoder().encode(clientSecret);
   const alg = 'HS256';
 
-  return await new jose.SignJWT({ client_id: CLIENT_ID, domain: 'sports.tmsavannah.com' })
+  return await new jose.SignJWT({ client_id: clientId, domain: 'sports.tmsavannah.com' })
     .setProtectedHeader({ alg })
     .setIssuedAt()
     .setExpirationTime('5m')
@@ -37,20 +41,22 @@ export async function sendTemplateEmail({
   messageType?: string;
 }) {
   try {
-    const token = await getHighwayToken();
-    const response = await fetch(`${MAIL_SERVER_URL}/api/dispatch`, {
+    const { mailServerUrl, clientId, clientSecret } = getMailConfig();
+    const token = await getHighwayToken(clientId, clientSecret);
+    const response = await fetch(`${mailServerUrl}/api/dispatch`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'x-highway-token': token
       },
       body: JSON.stringify({
-        client_id: CLIENT_ID,
+        client_id: clientId,
         to,
         template,
         variables,
         message_type: messageType
-      })
+      }),
+      signal: AbortSignal.timeout(10000),
     });
 
     if (!response.ok) {
@@ -90,15 +96,16 @@ export async function sendRawEmail({
   isNoReply?: boolean;
 }) {
   try {
-    const token = await getHighwayToken();
-    const response = await fetch(`${MAIL_SERVER_URL}/api/dispatch`, {
+    const { mailServerUrl, clientId, clientSecret } = getMailConfig();
+    const token = await getHighwayToken(clientId, clientSecret);
+    const response = await fetch(`${mailServerUrl}/api/dispatch`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'x-highway-token': token
       },
       body: JSON.stringify({
-        client_id: CLIENT_ID,
+        client_id: clientId,
         to,
         subject,
         html,
@@ -107,7 +114,8 @@ export async function sendRawEmail({
         ...(cc && { cc }),
         ...(replyTo && { replyTo }),
         ...(isNoReply !== undefined && { isNoReply })
-      })
+      }),
+      signal: AbortSignal.timeout(10000),
     });
 
     if (!response.ok) {

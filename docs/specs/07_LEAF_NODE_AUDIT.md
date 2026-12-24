@@ -17,7 +17,7 @@
 
 ## Recommended Traversal Strategy: Hybrid (Top-Level BFS → Per-Domain DFS)
 
-1. ~~Domain 0: Repo Root~~ → 2. ~~`prisma/`~~ → 3. ~~`src/ (root)`~~ → **4. `src/lib/` (NEXT)** → 5. `src/hooks/` → 6. `src/app/api/` → 7. `src/components/` → 8. `src/app/(marketing)/` → 9. `src/app/app/` → 10. `src/app/ (other)` → 11. `scripts/`.
+1. ~~Domain 0: Repo Root~~ → 2. ~~`prisma/`~~ → 3. ~~`src/ (root)`~~ → 4. ~~`src/lib/`~~ → **5. `src/hooks/` (NEXT)** → 6. `src/app/api/` → 7. `src/components/` → 8. `src/app/(marketing)/` → 9. `src/app/app/` → 10. `src/app/ (other)` → 11. `scripts/`.
 
 ## Domain Summary
 
@@ -71,7 +71,7 @@
 | 7 | `src/lib/auth/require-auth.ts` | 103 | MODULE | [x] KEEP | Fail-closed auth guard + `HOST` ownership check on `tournamentId`. |
 | 8 | `src/lib/cache/tournament.ts` | 26 | MODULE | [x] KEEP | Imported by `src/app/(marketing)/(public)/tournaments/[id]/profile/page.tsx:10` (active `unstable_cache` helper). |
 | 9 | `src/lib/context/TournamentContext.tsx` | 21 | COMPONENT | [x] KEEP | Active React context (13 refs). |
-| 10 | `src/lib/email.ts` | 19 | MODULE | [x] KEEP | Stub only imported by `stubs/notification_service.stub.ts`; evaluate consolidation with `src/lib/mail/dispatch.ts` in Batch 3C. |
+| 10 | `src/lib/email.ts` | 19 | MODULE | [x] KEEP | Active stub imported by `api/tournaments/[id]/pools/dispatch-emails` & `pools/move`; consolidate onto `src/lib/mail/dispatch.ts` in Domain 5. |
 | 11 | `src/lib/engine/__tests__/algorithms.integration.test.ts` | 129 | TEST | [x] KEEP | Verified integration test (Phase 1 fixed). |
 | 12 | `src/lib/engine/__tests__/fabric.test.ts` | 17 | TEST | [x] KEEP | Verified unit test for `fabric.ts`. |
 | 13 | `src/lib/engine/__tests__/lfg_drafter.test.ts` | 44 | TEST | [x] KEEP | Verified unit test for `lfg_drafter.ts`. |
@@ -103,7 +103,7 @@
 | 38 | `src/lib/external/twilio.ts` | 14 | MODULE | [x] KEEP | Mock Twilio scaffold imported by `api/director/killswitch`; keep until real Twilio credentials wired. |
 | 39 | `src/lib/i18n/dict.json` | 26 | JSON | [x] DELETE | Done (Batch 3A): zero references across codebase; removed with empty `i18n/` dir. |
 | 40 | `src/lib/logger.ts` | 48 | MODULE | [x] KEEP | Clean structured JSON logger with Sentry forwarding. |
-| 41 | `src/lib/mail/dispatch.ts` | 115 | MODULE | [ ] Pending |  |
+| 41 | `src/lib/mail/dispatch.ts` | 123 | MODULE | [x] REFACTOR | Done (Batch 3C): lazy `getMailConfig()` env reading + 10s `AbortSignal.timeout` on both fetch calls (11 refs). |
 | 42 | `src/lib/monitor/ClientHeartbeatMock.ts` | 20 | MODULE | [x] DELETE | Done (Batch 3B): dead mock generator (0 refs). |
 | 43 | `src/lib/monitor/EmergencyInterventionService.ts` | 31 | MODULE | [x] REFACTOR | Done (Batch 3B): removed unused `systemHealth` import; in-memory prototype noted. |
 | 44 | `src/lib/monitor/SystemHealthService.ts` | 80 | MODULE | [x] KEEP | Active in-memory store; constructor injects 3 mock seed records — replace with real telemetry later. |
@@ -116,8 +116,8 @@
 | 51 | `src/lib/osi/TransportModule.ts` | 50 | MODULE | [x] KEEP | Active client L4 HTTP transport to `/api/osi/message`. |
 | 52 | `src/lib/osi/types.ts` | 46 | MODULE | [x] KEEP | Shared OSI envelope & error code types (7 refs). |
 | 52 | `src/lib/permissions.ts` | 47 | MODULE | [x] DELETE | Done (Batch 3A): zero references across codebase. |
-| 53 | `src/lib/player/__tests__/hubHelpers.test.ts` | 101 | TEST | [ ] Pending |  |
-| 54 | `src/lib/player/hubHelpers.ts` | 142 | MODULE | [ ] Pending |  |
+| 53 | `src/lib/player/__tests__/hubHelpers.test.ts` | 101 | TEST | [x] KEEP | Verified unit tests for player hub helpers (Phase 6). |
+| 54 | `src/lib/player/hubHelpers.ts` | 142 | MODULE | [x] KEEP | Pure extracted player hub domain helpers (6 refs). |
 | 55 | `src/lib/prisma.ts` | 24 | MODULE | [x] KEEP | Clean HMR-safe Prisma singleton with `match.update` emitter extension. |
 | 56 | `src/lib/prisma/__tests__/db-integration.test.ts` | 146 | TEST | [x] KEEP | Live Docker Postgres integration suite (4 tests passing). |
 | 57 | `src/lib/prisma/__tests__/tenantAwarePrisma.test.ts` | 37 | TEST | [x] KEEP | Verifies tenant scoping across models. |
@@ -128,30 +128,30 @@
 | 62 | `src/lib/resilience/OfflineSyncManager.ts` | 144 | MODULE | [x] REFACTOR | Done (Batch 3B): fixed `prefer-const` warning + added bound `online` listener cleanup. |
 | 63 | `src/lib/resilience/StateRehydrationModule.ts` | 95 | MODULE | [x] DELETE | Done (Batch 3B): dead mock event-sourcing class (0 refs). |
 | 64 | `src/lib/resilience/SyncReconciliationModule.ts` | 72 | MODULE | [x] DELETE | Done (Batch 3B): dead outbox class (0 refs). |
-| 65 | `src/lib/sandbox/__tests__/gate.test.ts` | 28 | TEST | [ ] Pending |  |
-| 66 | `src/lib/sandbox/gate.ts` | 10 | MODULE | [ ] Pending |  |
-| 67 | `src/lib/schemas/__tests__/schemas.test.ts` | 95 | TEST | [ ] Pending |  |
-| 68 | `src/lib/schemas/index.ts` | 194 | MODULE | [ ] Pending |  |
-| 69 | `src/lib/services/hostService.ts` | 39 | MODULE | [ ] Pending |  |
-| 70 | `src/lib/services/managerService.ts` | 52 | MODULE | [ ] Pending |  |
+| 65 | `src/lib/sandbox/__tests__/gate.test.ts` | 28 | TEST | [x] KEEP | Verified production sandbox gate unit tests (Phase 5). |
+| 66 | `src/lib/sandbox/gate.ts` | 10 | MODULE | [x] KEEP | Fail-closed sandbox gate across middleware + 7 API routes. |
+| 67 | `src/lib/schemas/__tests__/schemas.test.ts` | 95 | TEST | [x] KEEP | Verified Zod schemas & safe parser unit tests. |
+| 68 | `src/lib/schemas/index.ts` | 194 | MODULE | [x] KEEP | Canonical enums, safe JSON parsers & API request schemas (10 refs). |
+| 69 | `src/lib/services/hostService.ts` | 39 | MODULE | [x] KEEP | Active SWR hook for Host dashboard (sandbox-gated via UI toggle). |
+| 70 | `src/lib/services/managerService.ts` | 52 | MODULE | [x] REFACTOR | Done (Batch 3C): fixed broadcaster role count to include `BROADCASTER`/`BROADCAST`/`NETWORK`. |
 | 71 | `src/lib/slug.ts` | 35 | MODULE | [x] KEEP | Clean `slugify` + `generateUniqueSlug` (tested in `coreUtils.test.ts`). |
-| 72 | `src/lib/storage/upload.ts` | 61 | MODULE | [ ] Pending |  |
-| 73 | `src/lib/stubs/calendar_service.stub.ts` | 124 | MODULE | [ ] Pending |  |
-| 74 | `src/lib/stubs/index.ts` | 56 | MODULE | [ ] Pending |  |
-| 75 | `src/lib/stubs/notification_service.stub.ts` | 175 | MODULE | [ ] Pending |  |
-| 76 | `src/lib/stubs/payment_processor.stub.ts` | 118 | MODULE | [ ] Pending |  |
+| 72 | `src/lib/storage/upload.ts` | 61 | MODULE | [x] KEEP | Hardened Supabase Storage uploader with fail-closed prod behavior (Phase 5). |
+| 73 | `src/lib/stubs/calendar_service.stub.ts` | 124 | MODULE | [x] DELETE | Done (Batch 3C): zero external references; removed with empty `stubs/` dir. |
+| 74 | `src/lib/stubs/index.ts` | 56 | MODULE | [x] DELETE | Done (Batch 3C): zero external references; removed with empty `stubs/` dir. |
+| 75 | `src/lib/stubs/notification_service.stub.ts` | 175 | MODULE | [x] DELETE | Done (Batch 3C): zero external references; removed with empty `stubs/` dir. |
+| 76 | `src/lib/stubs/payment_processor.stub.ts` | 118 | MODULE | [x] DELETE | Done (Batch 3C): zero external references; removed with empty `stubs/` dir. |
 | 77 | `src/lib/telemetry.ts` | 79 | MODULE | [x] REFACTOR | Done (Batch 3A): added `cleanupInterval?.unref?.()` so background timer never hangs Node/Vitest; in-memory Map noted for serverless. |
-| 78 | `src/lib/tournaments/__tests__/factoryValidation.test.ts` | 68 | TEST | [ ] Pending |  |
-| 79 | `src/lib/tournaments/__tests__/playerStats.test.ts` | 70 | TEST | [ ] Pending |  |
-| 80 | `src/lib/tournaments/__tests__/poolsWorkspace.test.ts` | 113 | TEST | [ ] Pending |  |
-| 81 | `src/lib/tournaments/__tests__/rosterImport.test.ts` | 97 | TEST | [ ] Pending |  |
-| 82 | `src/lib/tournaments/__tests__/settingsForm.test.ts` | 119 | TEST | [ ] Pending |  |
-| 83 | `src/lib/tournaments/exportPoolsPdf.ts` | 28 | MODULE | [ ] Pending |  |
-| 84 | `src/lib/tournaments/factoryValidation.ts` | 91 | MODULE | [ ] Pending |  |
-| 85 | `src/lib/tournaments/playerStats.ts` | 62 | MODULE | [ ] Pending |  |
-| 86 | `src/lib/tournaments/poolsWorkspace.ts` | 228 | MODULE | [ ] Pending |  |
-| 87 | `src/lib/tournaments/rosterImport.ts` | 97 | MODULE | [ ] Pending |  |
-| 88 | `src/lib/tournaments/settingsForm.ts` | 120 | MODULE | [ ] Pending |  |
+| 78 | `src/lib/tournaments/__tests__/factoryValidation.test.ts` | 68 | TEST | [x] KEEP | Verified unit tests for Tournament Factory validation (Phase 6). |
+| 79 | `src/lib/tournaments/__tests__/playerStats.test.ts` | 70 | TEST | [x] KEEP | Verified unit tests for player tournament stats (Phase 3). |
+| 80 | `src/lib/tournaments/__tests__/poolsWorkspace.test.ts` | 113 | TEST | [x] KEEP | Verified unit tests for pools workspace helpers (Phase 4). |
+| 81 | `src/lib/tournaments/__tests__/rosterImport.test.ts` | 97 | TEST | [x] KEEP | Verified unit tests for roster CSV import (Phase 2). |
+| 82 | `src/lib/tournaments/__tests__/settingsForm.test.ts` | 119 | TEST | [x] KEEP | Verified unit tests for settings form helpers (Phase 6). |
+| 83 | `src/lib/tournaments/exportPoolsPdf.ts` | 28 | MODULE | [x] KEEP | Active PDF export helper for pools workspace (Phase 4). |
+| 84 | `src/lib/tournaments/factoryValidation.ts` | 91 | MODULE | [x] KEEP | Pure extracted Tournament Factory validation & capacity math (Phase 6). |
+| 85 | `src/lib/tournaments/playerStats.ts` | 62 | MODULE | [x] KEEP | Pure extracted player tournament stat helpers (Phase 3). |
+| 86 | `src/lib/tournaments/poolsWorkspace.ts` | 228 | MODULE | [x] KEEP | Pure extracted pools workspace logic (Phase 4). |
+| 87 | `src/lib/tournaments/rosterImport.ts` | 97 | MODULE | [x] KEEP | Pure extracted roster CSV import logic (Phase 2). |
+| 88 | `src/lib/tournaments/settingsForm.ts` | 120 | MODULE | [x] KEEP | Pure extracted tournament settings form helpers (Phase 6). |
 
 ## `src/hooks/` (2 files)
 
