@@ -3,12 +3,21 @@ import { PrismaClient } from '@prisma/client';
 const prisma = new PrismaClient();
 
 async function main() {
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('Refusing to run destructive seed in production (NODE_ENV=production).');
+  }
+
   console.log('🌱 Seeding Purely Doubles Phase 4 data...');
 
-  // Clean existing data
+  // Clean existing data in FK dependency order
   await prisma.auditLog.deleteMany();
+  await prisma.ledgerEntry.deleteMany();
+  await prisma.poolTeam.deleteMany();
+  await prisma.pool.deleteMany();
+  await prisma.preOrder.deleteMany();
   await prisma.match.deleteMany();
   await prisma.court.deleteMany();
+  await prisma.staff.deleteMany();
   await prisma.team.deleteMany();
   await prisma.user.deleteMany();
   await prisma.tournament.deleteMany();

@@ -4,8 +4,13 @@ import bcrypt from 'bcryptjs';
 const prisma = new PrismaClient();
 
 async function main() {
-  const email = 'REF@TMSAVANNAH.COM'.toLowerCase();
-  const passwordHash = await bcrypt.hash('12345678', 10);
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('Refusing to run referee seed in production (NODE_ENV=production).');
+  }
+
+  const email = (process.env.SEED_REFEREE_EMAIL || 'ref@tmsavannah.com').toLowerCase();
+  const password = process.env.SEED_REFEREE_PASSWORD || '12345678';
+  const passwordHash = await bcrypt.hash(password, 10);
 
   const user = await prisma.user.upsert({
     where: { email },

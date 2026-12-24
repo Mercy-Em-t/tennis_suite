@@ -1,22 +1,31 @@
 # Tennis Suite — Leaf-Node Audit Inventory
 
-> Programmatically generated on 2026-12-24 on branch `work/reconciled-latest`.
-> Covers **every bottom leaf file** in `prisma/`, `src/`, and `scripts/` (including tests, styles, routes, layouts, and modules).
+> Regenerated on 2026-12-24 on branch `audit/leaf-nodes`.
+> Covers **every bottom leaf file** in `prisma/`, `src/`, and `scripts/` plus completed Domain 0 root cleanup.
+
+## Domain 0 — Root Cleanup (Completed)
+
+| Action | Item | Details |
+|---|---|---|
+| `[x] DELETE` | `infrastructure/suite/` | Removed 850 tracked compiled `.next/` build artifacts (12.66 MB). |
+| `[x] DELETE` | `watch-app/.gradle/`, `watch-app/build/` | Removed 19 tracked Gradle cache/report files; preserved 5 Kotlin/Gradle source files. |
+| `[x] DELETE` | `dev.db`, `prisma/dev.db` | Removed 2 legacy tracked SQLite binaries (233 KB); added `*.db` & `prisma/*.db` to `.gitignore`. |
+| `[x] DELETE` | `src/proxy.ts.bak` | Removed obsolete proxy backup superseded by `src/middleware.ts`. |
+| `[x] DELETE` | `unused/`, `scratch/`, `test-api.js`, `test-mail.ts` | Removed 17 dead/ad-hoc scripts & backup; dropped `"unused"` from `tsconfig.json`. |
+| `[x] CONSOLIDATE` | `docs/archive/` | Moved `smartwatch` (as `smartwatch.md`), `walkthroughs/`, `walkthroughs-2026-07-21/`, `integration/`, `infrastructure/*.md`, `DOCS_AND_CLEANUP_SUMMARY.md`, `implementation_plan.md`, `BACKLOG.md`. |
+| `[x] KEEP` | `.gitignore` + `.env.example` | Added `!.env.example`, `*.db`, `prisma/*.db`, `watch-app/.gradle/`, `watch-app/build/`. |
 
 ## Recommended Traversal Strategy: Hybrid (Top-Level BFS → Per-Domain DFS)
 
-- **Why not pure BFS?** Breadth-first across 600+ files jumps between schemas, UI styling, and APIs on every pass, losing domain context.
-- **Why not pure DFS?** Depth-first without top-level ordering can burn sessions on leaf marketing pages before catching foundational schema or auth issues.
-- **Recommended order (Hybrid):** Go **BFS across the top-level architectural layers** below, then **DFS straight to every bottom leaf node** inside each layer before moving on:
-  1. `prisma/` → 2. `src/ (root)` → 3. `src/lib/` → 4. `src/hooks/` & `src/types/` → 5. `src/app/api/` → 6. `src/components/` → 7. `src/app/(marketing)/` → 8. `src/app/app/` → 9. `src/app/ (other)` → 10. `scripts/`.
+1. ~~Domain 0: Repo Root~~ → 2. ~~`prisma/`~~ → 3. ~~`src/ (root)`~~ → **4. `src/lib/` (NEXT)** → 5. `src/hooks/` → 6. `src/app/api/` → 7. `src/components/` → 8. `src/app/(marketing)/` → 9. `src/app/app/` → 10. `src/app/ (other)` → 11. `scripts/`.
 
 ## Domain Summary
 
 | # | Domain | Files | Total Lines | Test Files |
 |---:|---|---:|---:|---:|
-| 1 | `prisma/` | 4 | 884 | 0 |
-| 2 | `src/ (root)` | 2 | 272 | 0 |
-| 3 | `src/lib/` | 86 | 5677 | 20 |
+| 1 | `prisma/` | 3 | 481 | 0 |
+| 2 | `src/ (root)` | 1 | 140 | 0 |
+| 3 | `src/lib/` | 88 | 5806 | 21 |
 | 4 | `src/hooks/` | 2 | 215 | 0 |
 | 5 | `src/types/` | 0 | 0 | 0 |
 | 6 | `src/app/api/` | 166 | 9548 | 5 |
@@ -25,570 +34,570 @@
 | 9 | `src/app/app/` | 110 | 17242 | 0 |
 | 10 | `src/app/ (other)` | 12 | 434 | 3 |
 | 11 | `scripts/` | 13 | 1065 | 0 |
-| | **TOTAL** | **507** | **50763** | **28** |
+| | **TOTAL** | **507** | **50357** | **29** |
 
 ## Status Legend
 
 - `[ ] Pending` — not yet reviewed
 - `[x] KEEP` — verified sound as-is
-- `[x] REFACTOR` — needs cleanup/extraction/hardening
-- `[x] CONSOLIDATE` — merge into another module/route
+- `[x] REFACTOR` — hardened/extracted/cleaned
+- `[x] CONSOLIDATE` — merged/archived
 - `[x] DELETE` — dead/unused/superseded
 
-## `prisma/` (4 files)
+## `prisma/` (3 files)
 
 | # | File | Lines | Kind | Status | Notes |
 |---:|---|---:|---|---|---|
-| 1 | `prisma/dev.db` | 415 | DB | [ ] Pending | |
-| 2 | `prisma/schema.prisma` | 331 | SCHEMA | [ ] Pending | |
-| 3 | `prisma/seed.ts` | 109 | MODULE | [ ] Pending | |
-| 4 | `prisma/seed-referee.ts` | 29 | MODULE | [ ] Pending | |
+| 1 | `prisma/schema.prisma` | 331 | SCHEMA | [x] KEEP | 23 Postgres models verified against live Docker DB; follow-up: align status comments & add `@@index([tournamentId])` on tenant-scoped tables. |
+| 2 | `prisma/seed.ts` | 117 | MODULE | [x] REFACTOR | Done: added `NODE_ENV === "production"` abort guard and full FK-ordered `deleteMany()` cleanup. |
+| 3 | `prisma/seed-referee.ts` | 33 | MODULE | [x] REFACTOR | Done: added `NODE_ENV === "production"` abort guard and `SEED_REFEREE_EMAIL` / `SEED_REFEREE_PASSWORD` env overrides. |
 
-## `src/ (root)` (2 files)
-
-| # | File | Lines | Kind | Status | Notes |
-|---:|---|---:|---|---|---|
-| 1 | `src/middleware.ts` | 168 | MODULE | [ ] Pending | |
-| 2 | `src/proxy.ts.bak` | 104 | BAK | [ ] Pending | |
-
-## `src/lib/` (86 files)
+## `src/ (root)` ( files)
 
 | # | File | Lines | Kind | Status | Notes |
 |---:|---|---:|---|---|---|
-| 1 | `src/lib/auth.ts` | 36 | MODULE | [ ] Pending | |
-| 2 | `src/lib/auth/__tests__/require-auth.test.ts` | 57 | TEST | [ ] Pending | |
-| 3 | `src/lib/auth/password.ts` | 19 | MODULE | [ ] Pending | |
-| 4 | `src/lib/auth/require-auth.ts` | 103 | MODULE | [ ] Pending | |
-| 5 | `src/lib/cache/tournament.ts` | 26 | MODULE | [ ] Pending | |
-| 6 | `src/lib/context/TournamentContext.tsx` | 21 | COMPONENT | [ ] Pending | |
-| 7 | `src/lib/email.ts` | 19 | MODULE | [ ] Pending | |
-| 8 | `src/lib/engine/__tests__/algorithms.integration.test.ts` | 129 | TEST | [ ] Pending | |
-| 9 | `src/lib/engine/__tests__/fabric.test.ts` | 17 | TEST | [ ] Pending | |
-| 10 | `src/lib/engine/__tests__/lfg_drafter.test.ts` | 44 | TEST | [ ] Pending | |
-| 11 | `src/lib/engine/__tests__/loop1_telemetry.test.ts` | 80 | TEST | [ ] Pending | |
-| 12 | `src/lib/engine/__tests__/loop2_treasury.test.ts` | 121 | TEST | [ ] Pending | |
-| 13 | `src/lib/engine/__tests__/loop3_archival.test.ts` | 87 | TEST | [ ] Pending | |
-| 14 | `src/lib/engine/__tests__/outlier_detection.test.ts` | 50 | TEST | [ ] Pending | |
-| 15 | `src/lib/engine/__tests__/scoring.property.test.ts` | 75 | TEST | [ ] Pending | |
-| 16 | `src/lib/engine/__tests__/scoring.test.ts` | 98 | TEST | [ ] Pending | |
-| 17 | `src/lib/engine/analytics.ts` | 49 | MODULE | [ ] Pending | |
-| 18 | `src/lib/engine/bracket.ts` | 22 | MODULE | [ ] Pending | |
-| 19 | `src/lib/engine/cinematic_ai.ts` | 33 | MODULE | [ ] Pending | |
-| 20 | `src/lib/engine/dispute_resolution.ts` | 46 | MODULE | [ ] Pending | |
-| 21 | `src/lib/engine/fabric.ts` | 18 | MODULE | [ ] Pending | |
-| 22 | `src/lib/engine/finance.ts` | 36 | MODULE | [ ] Pending | |
-| 23 | `src/lib/engine/legacy.ts` | 34 | MODULE | [ ] Pending | |
-| 24 | `src/lib/engine/lfg_drafter.ts` | 51 | MODULE | [ ] Pending | |
-| 25 | `src/lib/engine/match-buffer.ts` | 50 | MODULE | [ ] Pending | |
-| 26 | `src/lib/engine/outlier_detection.ts` | 38 | MODULE | [ ] Pending | |
-| 27 | `src/lib/engine/pool.ts` | 36 | MODULE | [ ] Pending | |
-| 28 | `src/lib/engine/progression.ts` | 31 | MODULE | [ ] Pending | |
-| 29 | `src/lib/engine/registration.ts` | 30 | MODULE | [ ] Pending | |
-| 30 | `src/lib/engine/scheduler.ts` | 35 | MODULE | [ ] Pending | |
-| 31 | `src/lib/engine/scoring.ts` | 154 | MODULE | [ ] Pending | |
-| 32 | `src/lib/engine/social_syndication.ts` | 39 | MODULE | [ ] Pending | |
-| 33 | `src/lib/engine/staff_scheduler.ts` | 24 | MODULE | [ ] Pending | |
-| 34 | `src/lib/eventEmitter.ts` | 9 | MODULE | [ ] Pending | |
-| 35 | `src/lib/external/fcm.ts` | 15 | MODULE | [ ] Pending | |
-| 36 | `src/lib/external/twilio.ts` | 14 | MODULE | [ ] Pending | |
-| 37 | `src/lib/i18n/dict.json` | 26 | JSON | [ ] Pending | |
-| 38 | `src/lib/logger.ts` | 48 | MODULE | [ ] Pending | |
-| 39 | `src/lib/mail/dispatch.ts` | 115 | MODULE | [ ] Pending | |
-| 40 | `src/lib/monitor/ClientHeartbeatMock.ts` | 20 | MODULE | [ ] Pending | |
-| 41 | `src/lib/monitor/EmergencyInterventionService.ts` | 33 | MODULE | [ ] Pending | |
-| 42 | `src/lib/monitor/SystemHealthService.ts` | 80 | MODULE | [ ] Pending | |
-| 43 | `src/lib/mpesa.ts` | 75 | MODULE | [ ] Pending | |
-| 44 | `src/lib/osi/ApplicationModule.ts` | 62 | MODULE | [ ] Pending | |
-| 45 | `src/lib/osi/ServerApplicationModule.ts` | 87 | MODULE | [ ] Pending | |
-| 46 | `src/lib/osi/ServerSessionModule.ts` | 43 | MODULE | [ ] Pending | |
-| 47 | `src/lib/osi/SessionModule.ts` | 45 | MODULE | [ ] Pending | |
-| 48 | `src/lib/osi/TransportModule.ts` | 50 | MODULE | [ ] Pending | |
-| 49 | `src/lib/osi/types.ts` | 46 | MODULE | [ ] Pending | |
-| 50 | `src/lib/permissions.ts` | 47 | MODULE | [ ] Pending | |
-| 51 | `src/lib/player/__tests__/hubHelpers.test.ts` | 101 | TEST | [ ] Pending | |
-| 52 | `src/lib/player/hubHelpers.ts` | 142 | MODULE | [ ] Pending | |
-| 53 | `src/lib/prisma.ts` | 24 | MODULE | [ ] Pending | |
-| 54 | `src/lib/prisma/__tests__/db-integration.test.ts` | 146 | TEST | [ ] Pending | |
-| 55 | `src/lib/prisma/__tests__/tenantAwarePrisma.test.ts` | 37 | TEST | [ ] Pending | |
-| 56 | `src/lib/prisma/tenantAwarePrisma.ts` | 106 | MODULE | [ ] Pending | |
-| 57 | `src/lib/rate-limit.ts` | 89 | MODULE | [ ] Pending | |
-| 58 | `src/lib/redis.ts` | 10 | MODULE | [ ] Pending | |
-| 59 | `src/lib/resilience/EdgeClientModule.ts` | 35 | MODULE | [ ] Pending | |
-| 60 | `src/lib/resilience/OfflineSyncManager.ts` | 139 | MODULE | [ ] Pending | |
-| 61 | `src/lib/resilience/StateRehydrationModule.ts` | 95 | MODULE | [ ] Pending | |
-| 62 | `src/lib/resilience/SyncReconciliationModule.ts` | 72 | MODULE | [ ] Pending | |
-| 63 | `src/lib/sandbox/__tests__/gate.test.ts` | 28 | TEST | [ ] Pending | |
-| 64 | `src/lib/sandbox/gate.ts` | 10 | MODULE | [ ] Pending | |
-| 65 | `src/lib/schemas/__tests__/schemas.test.ts` | 95 | TEST | [ ] Pending | |
-| 66 | `src/lib/schemas/index.ts` | 194 | MODULE | [ ] Pending | |
-| 67 | `src/lib/services/hostService.ts` | 39 | MODULE | [ ] Pending | |
-| 68 | `src/lib/services/managerService.ts` | 52 | MODULE | [ ] Pending | |
-| 69 | `src/lib/slug.ts` | 35 | MODULE | [ ] Pending | |
-| 70 | `src/lib/storage/upload.ts` | 61 | MODULE | [ ] Pending | |
-| 71 | `src/lib/stubs/calendar_service.stub.ts` | 124 | MODULE | [ ] Pending | |
-| 72 | `src/lib/stubs/index.ts` | 56 | MODULE | [ ] Pending | |
-| 73 | `src/lib/stubs/notification_service.stub.ts` | 175 | MODULE | [ ] Pending | |
-| 74 | `src/lib/stubs/payment_processor.stub.ts` | 118 | MODULE | [ ] Pending | |
-| 75 | `src/lib/telemetry.ts` | 78 | MODULE | [ ] Pending | |
-| 76 | `src/lib/tournaments/__tests__/factoryValidation.test.ts` | 68 | TEST | [ ] Pending | |
-| 77 | `src/lib/tournaments/__tests__/playerStats.test.ts` | 70 | TEST | [ ] Pending | |
-| 78 | `src/lib/tournaments/__tests__/poolsWorkspace.test.ts` | 113 | TEST | [ ] Pending | |
-| 79 | `src/lib/tournaments/__tests__/rosterImport.test.ts` | 97 | TEST | [ ] Pending | |
-| 80 | `src/lib/tournaments/__tests__/settingsForm.test.ts` | 119 | TEST | [ ] Pending | |
-| 81 | `src/lib/tournaments/exportPoolsPdf.ts` | 28 | MODULE | [ ] Pending | |
-| 82 | `src/lib/tournaments/factoryValidation.ts` | 91 | MODULE | [ ] Pending | |
-| 83 | `src/lib/tournaments/playerStats.ts` | 62 | MODULE | [ ] Pending | |
-| 84 | `src/lib/tournaments/poolsWorkspace.ts` | 228 | MODULE | [ ] Pending | |
-| 85 | `src/lib/tournaments/rosterImport.ts` | 97 | MODULE | [ ] Pending | |
-| 86 | `src/lib/tournaments/settingsForm.ts` | 120 | MODULE | [ ] Pending | |
+| 1 | `src/middleware.ts` | 140 | MODULE | [x] REFACTOR | Done: strict RBAC extracted to `src/lib/auth/rbac.ts` (`player` blocked from `host` & `tournaments`; lowercase default role; `AbortSignal.timeout(1500)` on `/api/audit`). |
+
+## `src/lib/` (88 files)
+
+| # | File | Lines | Kind | Status | Notes |
+|---:|---|---:|---|---|---|
+| 1 | `src/lib/auth.ts` | 36 | MODULE | [ ] Pending |  |
+| 2 | `src/lib/auth/__tests__/rbac.test.ts` | 81 | TEST | [x] KEEP | Added in Domain 2: unit tests covering role normalization, strict RBAC matrix, and fallback routing. |
+| 3 | `src/lib/auth/__tests__/require-auth.test.ts` | 57 | TEST | [ ] Pending |  |
+| 4 | `src/lib/auth/password.ts` | 19 | MODULE | [ ] Pending |  |
+| 5 | `src/lib/auth/rbac.ts` | 48 | MODULE | [x] KEEP | Added in Domain 2: canonical dashboard RBAC allowlist & fallback path helper. |
+| 6 | `src/lib/auth/require-auth.ts` | 103 | MODULE | [ ] Pending |  |
+| 7 | `src/lib/cache/tournament.ts` | 26 | MODULE | [ ] Pending |  |
+| 8 | `src/lib/context/TournamentContext.tsx` | 21 | COMPONENT | [ ] Pending |  |
+| 9 | `src/lib/email.ts` | 19 | MODULE | [ ] Pending |  |
+| 10 | `src/lib/engine/__tests__/algorithms.integration.test.ts` | 129 | TEST | [ ] Pending |  |
+| 11 | `src/lib/engine/__tests__/fabric.test.ts` | 17 | TEST | [ ] Pending |  |
+| 12 | `src/lib/engine/__tests__/lfg_drafter.test.ts` | 44 | TEST | [ ] Pending |  |
+| 13 | `src/lib/engine/__tests__/loop1_telemetry.test.ts` | 80 | TEST | [ ] Pending |  |
+| 14 | `src/lib/engine/__tests__/loop2_treasury.test.ts` | 121 | TEST | [ ] Pending |  |
+| 15 | `src/lib/engine/__tests__/loop3_archival.test.ts` | 87 | TEST | [ ] Pending |  |
+| 16 | `src/lib/engine/__tests__/outlier_detection.test.ts` | 50 | TEST | [ ] Pending |  |
+| 17 | `src/lib/engine/__tests__/scoring.property.test.ts` | 75 | TEST | [ ] Pending |  |
+| 18 | `src/lib/engine/__tests__/scoring.test.ts` | 98 | TEST | [ ] Pending |  |
+| 19 | `src/lib/engine/analytics.ts` | 49 | MODULE | [ ] Pending |  |
+| 20 | `src/lib/engine/bracket.ts` | 22 | MODULE | [ ] Pending |  |
+| 21 | `src/lib/engine/cinematic_ai.ts` | 33 | MODULE | [ ] Pending |  |
+| 22 | `src/lib/engine/dispute_resolution.ts` | 46 | MODULE | [ ] Pending |  |
+| 23 | `src/lib/engine/fabric.ts` | 18 | MODULE | [ ] Pending |  |
+| 24 | `src/lib/engine/finance.ts` | 36 | MODULE | [ ] Pending |  |
+| 25 | `src/lib/engine/legacy.ts` | 34 | MODULE | [ ] Pending |  |
+| 26 | `src/lib/engine/lfg_drafter.ts` | 51 | MODULE | [ ] Pending |  |
+| 27 | `src/lib/engine/match-buffer.ts` | 50 | MODULE | [ ] Pending |  |
+| 28 | `src/lib/engine/outlier_detection.ts` | 38 | MODULE | [ ] Pending |  |
+| 29 | `src/lib/engine/pool.ts` | 36 | MODULE | [ ] Pending |  |
+| 30 | `src/lib/engine/progression.ts` | 31 | MODULE | [ ] Pending |  |
+| 31 | `src/lib/engine/registration.ts` | 30 | MODULE | [ ] Pending |  |
+| 32 | `src/lib/engine/scheduler.ts` | 35 | MODULE | [ ] Pending |  |
+| 33 | `src/lib/engine/scoring.ts` | 154 | MODULE | [ ] Pending |  |
+| 34 | `src/lib/engine/social_syndication.ts` | 39 | MODULE | [ ] Pending |  |
+| 35 | `src/lib/engine/staff_scheduler.ts` | 24 | MODULE | [ ] Pending |  |
+| 36 | `src/lib/eventEmitter.ts` | 9 | MODULE | [ ] Pending |  |
+| 37 | `src/lib/external/fcm.ts` | 15 | MODULE | [ ] Pending |  |
+| 38 | `src/lib/external/twilio.ts` | 14 | MODULE | [ ] Pending |  |
+| 39 | `src/lib/i18n/dict.json` | 26 | JSON | [ ] Pending |  |
+| 40 | `src/lib/logger.ts` | 48 | MODULE | [ ] Pending |  |
+| 41 | `src/lib/mail/dispatch.ts` | 115 | MODULE | [ ] Pending |  |
+| 42 | `src/lib/monitor/ClientHeartbeatMock.ts` | 20 | MODULE | [ ] Pending |  |
+| 43 | `src/lib/monitor/EmergencyInterventionService.ts` | 33 | MODULE | [ ] Pending |  |
+| 44 | `src/lib/monitor/SystemHealthService.ts` | 80 | MODULE | [ ] Pending |  |
+| 45 | `src/lib/mpesa.ts` | 75 | MODULE | [ ] Pending |  |
+| 46 | `src/lib/osi/ApplicationModule.ts` | 62 | MODULE | [ ] Pending |  |
+| 47 | `src/lib/osi/ServerApplicationModule.ts` | 87 | MODULE | [ ] Pending |  |
+| 48 | `src/lib/osi/ServerSessionModule.ts` | 43 | MODULE | [ ] Pending |  |
+| 49 | `src/lib/osi/SessionModule.ts` | 45 | MODULE | [ ] Pending |  |
+| 50 | `src/lib/osi/TransportModule.ts` | 50 | MODULE | [ ] Pending |  |
+| 51 | `src/lib/osi/types.ts` | 46 | MODULE | [ ] Pending |  |
+| 52 | `src/lib/permissions.ts` | 47 | MODULE | [ ] Pending |  |
+| 53 | `src/lib/player/__tests__/hubHelpers.test.ts` | 101 | TEST | [ ] Pending |  |
+| 54 | `src/lib/player/hubHelpers.ts` | 142 | MODULE | [ ] Pending |  |
+| 55 | `src/lib/prisma.ts` | 24 | MODULE | [ ] Pending |  |
+| 56 | `src/lib/prisma/__tests__/db-integration.test.ts` | 146 | TEST | [ ] Pending |  |
+| 57 | `src/lib/prisma/__tests__/tenantAwarePrisma.test.ts` | 37 | TEST | [ ] Pending |  |
+| 58 | `src/lib/prisma/tenantAwarePrisma.ts` | 106 | MODULE | [ ] Pending |  |
+| 59 | `src/lib/rate-limit.ts` | 89 | MODULE | [ ] Pending |  |
+| 60 | `src/lib/redis.ts` | 10 | MODULE | [ ] Pending |  |
+| 61 | `src/lib/resilience/EdgeClientModule.ts` | 35 | MODULE | [ ] Pending |  |
+| 62 | `src/lib/resilience/OfflineSyncManager.ts` | 139 | MODULE | [ ] Pending |  |
+| 63 | `src/lib/resilience/StateRehydrationModule.ts` | 95 | MODULE | [ ] Pending |  |
+| 64 | `src/lib/resilience/SyncReconciliationModule.ts` | 72 | MODULE | [ ] Pending |  |
+| 65 | `src/lib/sandbox/__tests__/gate.test.ts` | 28 | TEST | [ ] Pending |  |
+| 66 | `src/lib/sandbox/gate.ts` | 10 | MODULE | [ ] Pending |  |
+| 67 | `src/lib/schemas/__tests__/schemas.test.ts` | 95 | TEST | [ ] Pending |  |
+| 68 | `src/lib/schemas/index.ts` | 194 | MODULE | [ ] Pending |  |
+| 69 | `src/lib/services/hostService.ts` | 39 | MODULE | [ ] Pending |  |
+| 70 | `src/lib/services/managerService.ts` | 52 | MODULE | [ ] Pending |  |
+| 71 | `src/lib/slug.ts` | 35 | MODULE | [ ] Pending |  |
+| 72 | `src/lib/storage/upload.ts` | 61 | MODULE | [ ] Pending |  |
+| 73 | `src/lib/stubs/calendar_service.stub.ts` | 124 | MODULE | [ ] Pending |  |
+| 74 | `src/lib/stubs/index.ts` | 56 | MODULE | [ ] Pending |  |
+| 75 | `src/lib/stubs/notification_service.stub.ts` | 175 | MODULE | [ ] Pending |  |
+| 76 | `src/lib/stubs/payment_processor.stub.ts` | 118 | MODULE | [ ] Pending |  |
+| 77 | `src/lib/telemetry.ts` | 78 | MODULE | [ ] Pending |  |
+| 78 | `src/lib/tournaments/__tests__/factoryValidation.test.ts` | 68 | TEST | [ ] Pending |  |
+| 79 | `src/lib/tournaments/__tests__/playerStats.test.ts` | 70 | TEST | [ ] Pending |  |
+| 80 | `src/lib/tournaments/__tests__/poolsWorkspace.test.ts` | 113 | TEST | [ ] Pending |  |
+| 81 | `src/lib/tournaments/__tests__/rosterImport.test.ts` | 97 | TEST | [ ] Pending |  |
+| 82 | `src/lib/tournaments/__tests__/settingsForm.test.ts` | 119 | TEST | [ ] Pending |  |
+| 83 | `src/lib/tournaments/exportPoolsPdf.ts` | 28 | MODULE | [ ] Pending |  |
+| 84 | `src/lib/tournaments/factoryValidation.ts` | 91 | MODULE | [ ] Pending |  |
+| 85 | `src/lib/tournaments/playerStats.ts` | 62 | MODULE | [ ] Pending |  |
+| 86 | `src/lib/tournaments/poolsWorkspace.ts` | 228 | MODULE | [ ] Pending |  |
+| 87 | `src/lib/tournaments/rosterImport.ts` | 97 | MODULE | [ ] Pending |  |
+| 88 | `src/lib/tournaments/settingsForm.ts` | 120 | MODULE | [ ] Pending |  |
 
 ## `src/hooks/` (2 files)
 
 | # | File | Lines | Kind | Status | Notes |
 |---:|---|---:|---|---|---|
-| 1 | `src/hooks/useLiveMatch.ts` | 67 | MODULE | [ ] Pending | |
-| 2 | `src/hooks/useOfflineQueue.ts` | 148 | MODULE | [ ] Pending | |
+| 1 | `src/hooks/useLiveMatch.ts` | 67 | MODULE | [ ] Pending |  |
+| 2 | `src/hooks/useOfflineQueue.ts` | 148 | MODULE | [ ] Pending |  |
 
 ## `src/app/api/` (166 files)
 
 | # | File | Lines | Kind | Status | Notes |
 |---:|---|---:|---|---|---|
-| 1 | `src/app/api/agents/resolution/route.ts` | 61 | API_ROUTE | [ ] Pending | |
-| 2 | `src/app/api/agents/scheduler/route.ts` | 24 | API_ROUTE | [ ] Pending | |
-| 3 | `src/app/api/agents/support/route.ts` | 55 | API_ROUTE | [ ] Pending | |
-| 4 | `src/app/api/ai/agent/query/route.ts` | 65 | API_ROUTE | [ ] Pending | |
-| 5 | `src/app/api/ai/agent/reschedule/route.ts` | 59 | API_ROUTE | [ ] Pending | |
-| 6 | `src/app/api/ai/hype-reel/route.ts` | 30 | API_ROUTE | [ ] Pending | |
-| 7 | `src/app/api/ai/storytelling/route.ts` | 31 | API_ROUTE | [ ] Pending | |
-| 8 | `src/app/api/archive/match/score/route.ts` | 81 | API_ROUTE | [ ] Pending | |
-| 9 | `src/app/api/archive/route.ts` | 57 | API_ROUTE | [ ] Pending | |
-| 10 | `src/app/api/audit/route.ts` | 25 | API_ROUTE | [ ] Pending | |
-| 11 | `src/app/api/auth/guest-register/route.ts` | 96 | API_ROUTE | [ ] Pending | |
-| 12 | `src/app/api/auth/login/route.ts` | 93 | API_ROUTE | [ ] Pending | |
-| 13 | `src/app/api/auth/onboard-host/route.ts` | 74 | API_ROUTE | [ ] Pending | |
-| 14 | `src/app/api/auth/register/route.ts` | 94 | API_ROUTE | [ ] Pending | |
-| 15 | `src/app/api/auth/signout/route.ts` | 12 | API_ROUTE | [ ] Pending | |
-| 16 | `src/app/api/auth/sso/club/route.ts` | 23 | API_ROUTE | [ ] Pending | |
-| 17 | `src/app/api/auth/token-swap/route.ts` | 48 | API_ROUTE | [ ] Pending | |
-| 18 | `src/app/api/broadcast/[matchId]/route.ts` | 58 | API_ROUTE | [ ] Pending | |
-| 19 | `src/app/api/broadcast/latest/route.ts` | 27 | API_ROUTE | [ ] Pending | |
-| 20 | `src/app/api/broadcast/sse/route.ts` | 78 | API_ROUTE | [ ] Pending | |
-| 21 | `src/app/api/checkout/mpesa/callback/route.ts` | 40 | API_ROUTE | [ ] Pending | |
-| 22 | `src/app/api/checkout/process/route.ts` | 169 | API_ROUTE | [ ] Pending | |
-| 23 | `src/app/api/checkout/session/route.ts` | 113 | API_ROUTE | [ ] Pending | |
-| 24 | `src/app/api/compliance/archive-and-prune/route.ts` | 44 | API_ROUTE | [ ] Pending | |
-| 25 | `src/app/api/compliance/isolation-scan/route.ts` | 39 | API_ROUTE | [ ] Pending | |
-| 26 | `src/app/api/compliance/ledger-verify/route.ts` | 45 | API_ROUTE | [ ] Pending | |
-| 27 | `src/app/api/compliance/tax-export/route.ts` | 34 | API_ROUTE | [ ] Pending | |
-| 28 | `src/app/api/contact/__tests__/route.test.ts` | 60 | TEST | [ ] Pending | |
-| 29 | `src/app/api/contact/route.ts` | 49 | API_ROUTE | [ ] Pending | |
-| 30 | `src/app/api/crm/webhook/route.ts` | 28 | API_ROUTE | [ ] Pending | |
-| 31 | `src/app/api/cron/flush-scores/route.ts` | 62 | API_ROUTE | [ ] Pending | |
-| 32 | `src/app/api/delegate/override/route.ts` | 77 | API_ROUTE | [ ] Pending | |
-| 33 | `src/app/api/director/archive/route.ts` | 50 | API_ROUTE | [ ] Pending | |
-| 34 | `src/app/api/director/audit/route.ts` | 33 | API_ROUTE | [ ] Pending | |
-| 35 | `src/app/api/director/broadcast/route.ts` | 49 | API_ROUTE | [ ] Pending | |
-| 36 | `src/app/api/director/broadcast-alert/route.ts` | 40 | API_ROUTE | [ ] Pending | |
-| 37 | `src/app/api/director/broadcast-override/route.ts` | 40 | API_ROUTE | [ ] Pending | |
-| 38 | `src/app/api/director/disputes/route.ts` | 53 | API_ROUTE | [ ] Pending | |
-| 39 | `src/app/api/director/disqualify/route.ts` | 65 | API_ROUTE | [ ] Pending | |
-| 40 | `src/app/api/director/health/route.ts` | 45 | API_ROUTE | [ ] Pending | |
-| 41 | `src/app/api/director/killswitch/route.ts` | 81 | API_ROUTE | [ ] Pending | |
-| 42 | `src/app/api/director/ledger/route.ts` | 42 | API_ROUTE | [ ] Pending | |
-| 43 | `src/app/api/director/override-score/route.ts` | 69 | API_ROUTE | [ ] Pending | |
-| 44 | `src/app/api/director/payouts/route.ts` | 50 | API_ROUTE | [ ] Pending | |
-| 45 | `src/app/api/director/reseed-bracket/route.ts` | 82 | API_ROUTE | [ ] Pending | |
-| 46 | `src/app/api/director/settings/route.ts` | 40 | API_ROUTE | [ ] Pending | |
-| 47 | `src/app/api/director/staff/route.ts` | 45 | API_ROUTE | [ ] Pending | |
-| 48 | `src/app/api/disputes/route.ts` | 27 | API_ROUTE | [ ] Pending | |
-| 49 | `src/app/api/finance/route.ts` | 51 | API_ROUTE | [ ] Pending | |
-| 50 | `src/app/api/incidents/route.ts` | 32 | API_ROUTE | [ ] Pending | |
-| 51 | `src/app/api/inventory/route.ts` | 37 | API_ROUTE | [ ] Pending | |
-| 52 | `src/app/api/iot/scoreboard/route.ts` | 18 | API_ROUTE | [ ] Pending | |
-| 53 | `src/app/api/leads/route.ts` | 14 | API_ROUTE | [ ] Pending | |
-| 54 | `src/app/api/leads/webhook/route.ts` | 18 | API_ROUTE | [ ] Pending | |
-| 55 | `src/app/api/lfg/route.ts` | 21 | API_ROUTE | [ ] Pending | |
-| 56 | `src/app/api/match/score/route.ts` | 60 | API_ROUTE | [ ] Pending | |
-| 57 | `src/app/api/match/undo/route.ts` | 53 | API_ROUTE | [ ] Pending | |
-| 58 | `src/app/api/matches/[matchId]/audit/route.ts` | 25 | API_ROUTE | [ ] Pending | |
-| 59 | `src/app/api/matches/[matchId]/delegate/route.ts` | 46 | API_ROUTE | [ ] Pending | |
-| 60 | `src/app/api/matches/[matchId]/finalize/route.ts` | 195 | API_ROUTE | [ ] Pending | |
-| 61 | `src/app/api/matches/[matchId]/score/route.ts` | 110 | API_ROUTE | [ ] Pending | |
-| 62 | `src/app/api/matches/[matchId]/stream/route.ts` | 43 | API_ROUTE | [ ] Pending | |
-| 63 | `src/app/api/monitor/intervene/route.ts` | 28 | API_ROUTE | [ ] Pending | |
-| 64 | `src/app/api/monitor/ping/route.ts` | 14 | API_ROUTE | [ ] Pending | |
-| 65 | `src/app/api/monitor/stream/route.ts` | 37 | API_ROUTE | [ ] Pending | |
-| 66 | `src/app/api/monitor/telemetry/route.ts` | 17 | API_ROUTE | [ ] Pending | |
-| 67 | `src/app/api/notifications/push/route.ts` | 19 | API_ROUTE | [ ] Pending | |
-| 68 | `src/app/api/notifications/route.ts` | 20 | API_ROUTE | [ ] Pending | |
-| 69 | `src/app/api/onboarding/initialize-factory/route.ts` | 73 | API_ROUTE | [ ] Pending | |
-| 70 | `src/app/api/onboarding/stripe-link/route.ts` | 15 | API_ROUTE | [ ] Pending | |
-| 71 | `src/app/api/operations/clean-sessions/route.ts` | 38 | API_ROUTE | [ ] Pending | |
-| 72 | `src/app/api/operations/diagnostics/route.ts` | 48 | API_ROUTE | [ ] Pending | |
-| 73 | `src/app/api/operations/shift-handover/route.ts` | 34 | API_ROUTE | [ ] Pending | |
-| 74 | `src/app/api/operations/stream/route.ts` | 36 | API_ROUTE | [ ] Pending | |
-| 75 | `src/app/api/osi/message/route.ts` | 31 | API_ROUTE | [ ] Pending | |
-| 76 | `src/app/api/payments/mpesa/callback/__tests__/route.test.ts` | 112 | TEST | [ ] Pending | |
-| 77 | `src/app/api/payments/mpesa/callback/route.ts` | 115 | API_ROUTE | [ ] Pending | |
-| 78 | `src/app/api/payments/mpesa/route.ts` | 22 | API_ROUTE | [ ] Pending | |
-| 79 | `src/app/api/payments/mpesa/status/route.ts` | 25 | API_ROUTE | [ ] Pending | |
-| 80 | `src/app/api/payments/mpesa/stkpush/__tests__/route.test.ts` | 76 | TEST | [ ] Pending | |
-| 81 | `src/app/api/payments/mpesa/stkpush/route.ts` | 75 | API_ROUTE | [ ] Pending | |
-| 82 | `src/app/api/payments/stripe/route.ts` | 21 | API_ROUTE | [ ] Pending | |
-| 83 | `src/app/api/player/dashboard/route.ts` | 99 | API_ROUTE | [ ] Pending | |
-| 84 | `src/app/api/player/history/route.ts` | 72 | API_ROUTE | [ ] Pending | |
-| 85 | `src/app/api/player/tournaments/[id]/categories/route.ts` | 62 | API_ROUTE | [ ] Pending | |
-| 86 | `src/app/api/player/tournaments/[id]/checkin/route.ts` | 35 | API_ROUTE | [ ] Pending | |
-| 87 | `src/app/api/player/tournaments/[id]/route.ts` | 124 | API_ROUTE | [ ] Pending | |
-| 88 | `src/app/api/player/umpire/claim/route.ts` | 44 | API_ROUTE | [ ] Pending | |
-| 89 | `src/app/api/players/route.ts` | 36 | API_ROUTE | [ ] Pending | |
-| 90 | `src/app/api/pools/[poolId]/stream/route.ts` | 46 | API_ROUTE | [ ] Pending | |
-| 91 | `src/app/api/predictions/route.ts` | 13 | API_ROUTE | [ ] Pending | |
-| 92 | `src/app/api/public/checkout/finalize/route.ts` | 48 | API_ROUTE | [ ] Pending | |
-| 93 | `src/app/api/public/leaderboards/route.ts` | 26 | API_ROUTE | [ ] Pending | |
-| 94 | `src/app/api/public/tournaments/[id]/route.ts` | 36 | API_ROUTE | [ ] Pending | |
-| 95 | `src/app/api/public/tournaments/[id]/staff/route.ts` | 58 | API_ROUTE | [ ] Pending | |
-| 96 | `src/app/api/referee/hub/route.ts` | 70 | API_ROUTE | [ ] Pending | |
-| 97 | `src/app/api/referee/matches/[id]/umpire-pin/route.ts` | 34 | API_ROUTE | [ ] Pending | |
-| 98 | `src/app/api/revenue/distribute/route.ts` | 32 | API_ROUTE | [ ] Pending | |
-| 99 | `src/app/api/reviews/route.ts` | 16 | API_ROUTE | [ ] Pending | |
-| 100 | `src/app/api/sandbox/compliance/route.ts` | 99 | API_ROUTE | [ ] Pending | |
-| 101 | `src/app/api/sandbox/delegate/route.ts` | 66 | API_ROUTE | [ ] Pending | |
-| 102 | `src/app/api/sandbox/hardcode/route.ts` | 98 | API_ROUTE | [ ] Pending | |
-| 103 | `src/app/api/sandbox/operations/route.ts` | 62 | API_ROUTE | [ ] Pending | |
-| 104 | `src/app/api/sandbox/play6ump/route.ts` | 60 | API_ROUTE | [ ] Pending | |
-| 105 | `src/app/api/sandbox/score/route.ts` | 42 | API_ROUTE | [ ] Pending | |
-| 106 | `src/app/api/sandbox/treasury/route.ts` | 42 | API_ROUTE | [ ] Pending | |
-| 107 | `src/app/api/schedule/route.ts` | 24 | API_ROUTE | [ ] Pending | |
-| 108 | `src/app/api/social/publish/route.ts` | 18 | API_ROUTE | [ ] Pending | |
-| 109 | `src/app/api/sync/offline/route.ts` | 55 | API_ROUTE | [ ] Pending | |
-| 110 | `src/app/api/system/status/route.ts` | 53 | API_ROUTE | [ ] Pending | |
-| 111 | `src/app/api/tenant/[clubId]/route.ts` | 24 | API_ROUTE | [ ] Pending | |
-| 112 | `src/app/api/ticker/sse/route.ts` | 76 | API_ROUTE | [ ] Pending | |
-| 113 | `src/app/api/tournaments/[id]/bracket/draft/route.ts` | 105 | API_ROUTE | [ ] Pending | |
-| 114 | `src/app/api/tournaments/[id]/bracket/route.ts` | 96 | API_ROUTE | [ ] Pending | |
-| 115 | `src/app/api/tournaments/[id]/broadcast/route.ts` | 54 | API_ROUTE | [ ] Pending | |
-| 116 | `src/app/api/tournaments/[id]/calculate-standings/route.ts` | 103 | API_ROUTE | [ ] Pending | |
-| 117 | `src/app/api/tournaments/[id]/checkout/route.ts` | 74 | API_ROUTE | [ ] Pending | |
-| 118 | `src/app/api/tournaments/[id]/courts/[courtId]/staff/route.ts` | 24 | API_ROUTE | [ ] Pending | |
-| 119 | `src/app/api/tournaments/[id]/dispatch/route.ts` | 98 | API_ROUTE | [ ] Pending | |
-| 120 | `src/app/api/tournaments/[id]/generate-bracket/route.ts` | 121 | API_ROUTE | [ ] Pending | |
-| 121 | `src/app/api/tournaments/[id]/import/route.ts` | 106 | API_ROUTE | [ ] Pending | |
-| 122 | `src/app/api/tournaments/[id]/launch/route.ts` | 79 | API_ROUTE | [ ] Pending | |
-| 123 | `src/app/api/tournaments/[id]/matches/[matchId]/auto-dispatch/route.ts` | 66 | API_ROUTE | [ ] Pending | |
-| 124 | `src/app/api/tournaments/[id]/matches/[matchId]/call-referee/route.ts` | 42 | API_ROUTE | [ ] Pending | |
-| 125 | `src/app/api/tournaments/[id]/matches/[matchId]/forfeit/route.ts` | 61 | API_ROUTE | [ ] Pending | |
-| 126 | `src/app/api/tournaments/[id]/matches/[matchId]/incident/route.ts` | 58 | API_ROUTE | [ ] Pending | |
-| 127 | `src/app/api/tournaments/[id]/matches/[matchId]/intervention/route.ts` | 61 | API_ROUTE | [ ] Pending | |
-| 128 | `src/app/api/tournaments/[id]/matches/[matchId]/override/route.ts` | 43 | API_ROUTE | [ ] Pending | |
-| 129 | `src/app/api/tournaments/[id]/matches/[matchId]/score/route.ts` | 167 | API_ROUTE | [ ] Pending | |
-| 130 | `src/app/api/tournaments/[id]/matches/assign/route.ts` | 34 | API_ROUTE | [ ] Pending | |
-| 131 | `src/app/api/tournaments/[id]/matches/generate/route.ts` | 90 | API_ROUTE | [ ] Pending | |
-| 132 | `src/app/api/tournaments/[id]/pools/[poolId]/route.ts` | 42 | API_ROUTE | [ ] Pending | |
-| 133 | `src/app/api/tournaments/[id]/pools/add/route.ts` | 37 | API_ROUTE | [ ] Pending | |
-| 134 | `src/app/api/tournaments/[id]/pools/approve/route.ts` | 36 | API_ROUTE | [ ] Pending | |
-| 135 | `src/app/api/tournaments/[id]/pools/commit/route.ts` | 32 | API_ROUTE | [ ] Pending | |
-| 136 | `src/app/api/tournaments/[id]/pools/dispatch-emails/route.ts` | 91 | API_ROUTE | [ ] Pending | |
-| 137 | `src/app/api/tournaments/[id]/pools/generate-matches/route.ts` | 64 | API_ROUTE | [ ] Pending | |
-| 138 | `src/app/api/tournaments/[id]/pools/move/route.ts` | 143 | API_ROUTE | [ ] Pending | |
-| 139 | `src/app/api/tournaments/[id]/pools/publish/route.ts` | 40 | API_ROUTE | [ ] Pending | |
-| 140 | `src/app/api/tournaments/[id]/pools/reject/route.ts` | 36 | API_ROUTE | [ ] Pending | |
-| 141 | `src/app/api/tournaments/[id]/pools/reorder/route.ts` | 38 | API_ROUTE | [ ] Pending | |
-| 142 | `src/app/api/tournaments/[id]/pools/revert/route.ts` | 32 | API_ROUTE | [ ] Pending | |
-| 143 | `src/app/api/tournaments/[id]/pools/route.ts` | 140 | API_ROUTE | [ ] Pending | |
-| 144 | `src/app/api/tournaments/[id]/pools/submit/route.ts` | 35 | API_ROUTE | [ ] Pending | |
-| 145 | `src/app/api/tournaments/[id]/register/route.ts` | 116 | API_ROUTE | [ ] Pending | |
-| 146 | `src/app/api/tournaments/[id]/registration-stream/route.ts` | 46 | API_ROUTE | [ ] Pending | |
-| 147 | `src/app/api/tournaments/[id]/route.ts` | 123 | API_ROUTE | [ ] Pending | |
-| 148 | `src/app/api/tournaments/[id]/staff/route.ts` | 63 | API_ROUTE | [ ] Pending | |
-| 149 | `src/app/api/tournaments/[id]/teams/[teamId]/route.ts` | 25 | API_ROUTE | [ ] Pending | |
-| 150 | `src/app/api/tournaments/[id]/teams/[teamId]/status/route.ts` | 81 | API_ROUTE | [ ] Pending | |
-| 151 | `src/app/api/tournaments/[id]/teams/[teamId]/withdraw/route.ts` | 58 | API_ROUTE | [ ] Pending | |
-| 152 | `src/app/api/tournaments/[id]/telemetry/route.ts` | 44 | API_ROUTE | [ ] Pending | |
-| 153 | `src/app/api/tournaments/[id]/template/route.ts` | 75 | API_ROUTE | [ ] Pending | |
-| 154 | `src/app/api/tournaments/__tests__/route.test.ts` | 115 | TEST | [ ] Pending | |
-| 155 | `src/app/api/tournaments/active/route.ts` | 40 | API_ROUTE | [ ] Pending | |
-| 156 | `src/app/api/tournaments/route.ts` | 104 | API_ROUTE | [ ] Pending | |
-| 157 | `src/app/api/upload/__tests__/route.test.ts` | 68 | TEST | [ ] Pending | |
-| 158 | `src/app/api/upload/route.ts` | 50 | API_ROUTE | [ ] Pending | |
-| 159 | `src/app/api/upsell/route.ts` | 54 | API_ROUTE | [ ] Pending | |
-| 160 | `src/app/api/user/delete/route.ts` | 49 | API_ROUTE | [ ] Pending | |
-| 161 | `src/app/api/validation/execute/route.ts` | 55 | API_ROUTE | [ ] Pending | |
-| 162 | `src/app/api/video/sync/route.ts` | 15 | API_ROUTE | [ ] Pending | |
-| 163 | `src/app/api/vip/route.ts` | 17 | API_ROUTE | [ ] Pending | |
-| 164 | `src/app/api/watch/match/[matchId]/route.ts` | 52 | API_ROUTE | [ ] Pending | |
-| 165 | `src/app/api/watch/score/route.ts` | 138 | API_ROUTE | [ ] Pending | |
-| 166 | `src/app/api/webhooks/stripe/route.ts` | 101 | API_ROUTE | [ ] Pending | |
+| 1 | `src/app/api/agents/resolution/route.ts` | 61 | API_ROUTE | [ ] Pending |  |
+| 2 | `src/app/api/agents/scheduler/route.ts` | 24 | API_ROUTE | [ ] Pending |  |
+| 3 | `src/app/api/agents/support/route.ts` | 55 | API_ROUTE | [ ] Pending |  |
+| 4 | `src/app/api/ai/agent/query/route.ts` | 65 | API_ROUTE | [ ] Pending |  |
+| 5 | `src/app/api/ai/agent/reschedule/route.ts` | 59 | API_ROUTE | [ ] Pending |  |
+| 6 | `src/app/api/ai/hype-reel/route.ts` | 30 | API_ROUTE | [ ] Pending |  |
+| 7 | `src/app/api/ai/storytelling/route.ts` | 31 | API_ROUTE | [ ] Pending |  |
+| 8 | `src/app/api/archive/match/score/route.ts` | 81 | API_ROUTE | [ ] Pending |  |
+| 9 | `src/app/api/archive/route.ts` | 57 | API_ROUTE | [ ] Pending |  |
+| 10 | `src/app/api/audit/route.ts` | 25 | API_ROUTE | [ ] Pending |  |
+| 11 | `src/app/api/auth/guest-register/route.ts` | 96 | API_ROUTE | [ ] Pending |  |
+| 12 | `src/app/api/auth/login/route.ts` | 93 | API_ROUTE | [ ] Pending |  |
+| 13 | `src/app/api/auth/onboard-host/route.ts` | 74 | API_ROUTE | [ ] Pending |  |
+| 14 | `src/app/api/auth/register/route.ts` | 94 | API_ROUTE | [ ] Pending |  |
+| 15 | `src/app/api/auth/signout/route.ts` | 12 | API_ROUTE | [ ] Pending |  |
+| 16 | `src/app/api/auth/sso/club/route.ts` | 23 | API_ROUTE | [ ] Pending |  |
+| 17 | `src/app/api/auth/token-swap/route.ts` | 48 | API_ROUTE | [ ] Pending |  |
+| 18 | `src/app/api/broadcast/[matchId]/route.ts` | 58 | API_ROUTE | [ ] Pending |  |
+| 19 | `src/app/api/broadcast/latest/route.ts` | 27 | API_ROUTE | [ ] Pending |  |
+| 20 | `src/app/api/broadcast/sse/route.ts` | 78 | API_ROUTE | [ ] Pending |  |
+| 21 | `src/app/api/checkout/mpesa/callback/route.ts` | 40 | API_ROUTE | [ ] Pending |  |
+| 22 | `src/app/api/checkout/process/route.ts` | 169 | API_ROUTE | [ ] Pending |  |
+| 23 | `src/app/api/checkout/session/route.ts` | 113 | API_ROUTE | [ ] Pending |  |
+| 24 | `src/app/api/compliance/archive-and-prune/route.ts` | 44 | API_ROUTE | [ ] Pending |  |
+| 25 | `src/app/api/compliance/isolation-scan/route.ts` | 39 | API_ROUTE | [ ] Pending |  |
+| 26 | `src/app/api/compliance/ledger-verify/route.ts` | 45 | API_ROUTE | [ ] Pending |  |
+| 27 | `src/app/api/compliance/tax-export/route.ts` | 34 | API_ROUTE | [ ] Pending |  |
+| 28 | `src/app/api/contact/__tests__/route.test.ts` | 60 | TEST | [ ] Pending |  |
+| 29 | `src/app/api/contact/route.ts` | 49 | API_ROUTE | [ ] Pending |  |
+| 30 | `src/app/api/crm/webhook/route.ts` | 28 | API_ROUTE | [ ] Pending |  |
+| 31 | `src/app/api/cron/flush-scores/route.ts` | 62 | API_ROUTE | [ ] Pending |  |
+| 32 | `src/app/api/delegate/override/route.ts` | 77 | API_ROUTE | [ ] Pending |  |
+| 33 | `src/app/api/director/archive/route.ts` | 50 | API_ROUTE | [ ] Pending |  |
+| 34 | `src/app/api/director/audit/route.ts` | 33 | API_ROUTE | [ ] Pending |  |
+| 35 | `src/app/api/director/broadcast/route.ts` | 49 | API_ROUTE | [ ] Pending |  |
+| 36 | `src/app/api/director/broadcast-alert/route.ts` | 40 | API_ROUTE | [ ] Pending |  |
+| 37 | `src/app/api/director/broadcast-override/route.ts` | 40 | API_ROUTE | [ ] Pending |  |
+| 38 | `src/app/api/director/disputes/route.ts` | 53 | API_ROUTE | [ ] Pending |  |
+| 39 | `src/app/api/director/disqualify/route.ts` | 65 | API_ROUTE | [ ] Pending |  |
+| 40 | `src/app/api/director/health/route.ts` | 45 | API_ROUTE | [ ] Pending |  |
+| 41 | `src/app/api/director/killswitch/route.ts` | 81 | API_ROUTE | [ ] Pending |  |
+| 42 | `src/app/api/director/ledger/route.ts` | 42 | API_ROUTE | [ ] Pending |  |
+| 43 | `src/app/api/director/override-score/route.ts` | 69 | API_ROUTE | [ ] Pending |  |
+| 44 | `src/app/api/director/payouts/route.ts` | 50 | API_ROUTE | [ ] Pending |  |
+| 45 | `src/app/api/director/reseed-bracket/route.ts` | 82 | API_ROUTE | [ ] Pending |  |
+| 46 | `src/app/api/director/settings/route.ts` | 40 | API_ROUTE | [ ] Pending |  |
+| 47 | `src/app/api/director/staff/route.ts` | 45 | API_ROUTE | [ ] Pending |  |
+| 48 | `src/app/api/disputes/route.ts` | 27 | API_ROUTE | [ ] Pending |  |
+| 49 | `src/app/api/finance/route.ts` | 51 | API_ROUTE | [ ] Pending |  |
+| 50 | `src/app/api/incidents/route.ts` | 32 | API_ROUTE | [ ] Pending |  |
+| 51 | `src/app/api/inventory/route.ts` | 37 | API_ROUTE | [ ] Pending |  |
+| 52 | `src/app/api/iot/scoreboard/route.ts` | 18 | API_ROUTE | [ ] Pending |  |
+| 53 | `src/app/api/leads/route.ts` | 14 | API_ROUTE | [ ] Pending |  |
+| 54 | `src/app/api/leads/webhook/route.ts` | 18 | API_ROUTE | [ ] Pending |  |
+| 55 | `src/app/api/lfg/route.ts` | 21 | API_ROUTE | [ ] Pending |  |
+| 56 | `src/app/api/match/score/route.ts` | 60 | API_ROUTE | [ ] Pending |  |
+| 57 | `src/app/api/match/undo/route.ts` | 53 | API_ROUTE | [ ] Pending |  |
+| 58 | `src/app/api/matches/[matchId]/audit/route.ts` | 25 | API_ROUTE | [ ] Pending |  |
+| 59 | `src/app/api/matches/[matchId]/delegate/route.ts` | 46 | API_ROUTE | [ ] Pending |  |
+| 60 | `src/app/api/matches/[matchId]/finalize/route.ts` | 195 | API_ROUTE | [ ] Pending |  |
+| 61 | `src/app/api/matches/[matchId]/score/route.ts` | 110 | API_ROUTE | [ ] Pending |  |
+| 62 | `src/app/api/matches/[matchId]/stream/route.ts` | 43 | API_ROUTE | [ ] Pending |  |
+| 63 | `src/app/api/monitor/intervene/route.ts` | 28 | API_ROUTE | [ ] Pending |  |
+| 64 | `src/app/api/monitor/ping/route.ts` | 14 | API_ROUTE | [ ] Pending |  |
+| 65 | `src/app/api/monitor/stream/route.ts` | 37 | API_ROUTE | [ ] Pending |  |
+| 66 | `src/app/api/monitor/telemetry/route.ts` | 17 | API_ROUTE | [ ] Pending |  |
+| 67 | `src/app/api/notifications/push/route.ts` | 19 | API_ROUTE | [ ] Pending |  |
+| 68 | `src/app/api/notifications/route.ts` | 20 | API_ROUTE | [ ] Pending |  |
+| 69 | `src/app/api/onboarding/initialize-factory/route.ts` | 73 | API_ROUTE | [ ] Pending |  |
+| 70 | `src/app/api/onboarding/stripe-link/route.ts` | 15 | API_ROUTE | [ ] Pending |  |
+| 71 | `src/app/api/operations/clean-sessions/route.ts` | 38 | API_ROUTE | [ ] Pending |  |
+| 72 | `src/app/api/operations/diagnostics/route.ts` | 48 | API_ROUTE | [ ] Pending |  |
+| 73 | `src/app/api/operations/shift-handover/route.ts` | 34 | API_ROUTE | [ ] Pending |  |
+| 74 | `src/app/api/operations/stream/route.ts` | 36 | API_ROUTE | [ ] Pending |  |
+| 75 | `src/app/api/osi/message/route.ts` | 31 | API_ROUTE | [ ] Pending |  |
+| 76 | `src/app/api/payments/mpesa/callback/__tests__/route.test.ts` | 112 | TEST | [ ] Pending |  |
+| 77 | `src/app/api/payments/mpesa/callback/route.ts` | 115 | API_ROUTE | [ ] Pending |  |
+| 78 | `src/app/api/payments/mpesa/route.ts` | 22 | API_ROUTE | [ ] Pending |  |
+| 79 | `src/app/api/payments/mpesa/status/route.ts` | 25 | API_ROUTE | [ ] Pending |  |
+| 80 | `src/app/api/payments/mpesa/stkpush/__tests__/route.test.ts` | 76 | TEST | [ ] Pending |  |
+| 81 | `src/app/api/payments/mpesa/stkpush/route.ts` | 75 | API_ROUTE | [ ] Pending |  |
+| 82 | `src/app/api/payments/stripe/route.ts` | 21 | API_ROUTE | [ ] Pending |  |
+| 83 | `src/app/api/player/dashboard/route.ts` | 99 | API_ROUTE | [ ] Pending |  |
+| 84 | `src/app/api/player/history/route.ts` | 72 | API_ROUTE | [ ] Pending |  |
+| 85 | `src/app/api/player/tournaments/[id]/categories/route.ts` | 62 | API_ROUTE | [ ] Pending |  |
+| 86 | `src/app/api/player/tournaments/[id]/checkin/route.ts` | 35 | API_ROUTE | [ ] Pending |  |
+| 87 | `src/app/api/player/tournaments/[id]/route.ts` | 124 | API_ROUTE | [ ] Pending |  |
+| 88 | `src/app/api/player/umpire/claim/route.ts` | 44 | API_ROUTE | [ ] Pending |  |
+| 89 | `src/app/api/players/route.ts` | 36 | API_ROUTE | [ ] Pending |  |
+| 90 | `src/app/api/pools/[poolId]/stream/route.ts` | 46 | API_ROUTE | [ ] Pending |  |
+| 91 | `src/app/api/predictions/route.ts` | 13 | API_ROUTE | [ ] Pending |  |
+| 92 | `src/app/api/public/checkout/finalize/route.ts` | 48 | API_ROUTE | [ ] Pending |  |
+| 93 | `src/app/api/public/leaderboards/route.ts` | 26 | API_ROUTE | [ ] Pending |  |
+| 94 | `src/app/api/public/tournaments/[id]/route.ts` | 36 | API_ROUTE | [ ] Pending |  |
+| 95 | `src/app/api/public/tournaments/[id]/staff/route.ts` | 58 | API_ROUTE | [ ] Pending |  |
+| 96 | `src/app/api/referee/hub/route.ts` | 70 | API_ROUTE | [ ] Pending |  |
+| 97 | `src/app/api/referee/matches/[id]/umpire-pin/route.ts` | 34 | API_ROUTE | [ ] Pending |  |
+| 98 | `src/app/api/revenue/distribute/route.ts` | 32 | API_ROUTE | [ ] Pending |  |
+| 99 | `src/app/api/reviews/route.ts` | 16 | API_ROUTE | [ ] Pending |  |
+| 100 | `src/app/api/sandbox/compliance/route.ts` | 99 | API_ROUTE | [ ] Pending |  |
+| 101 | `src/app/api/sandbox/delegate/route.ts` | 66 | API_ROUTE | [ ] Pending |  |
+| 102 | `src/app/api/sandbox/hardcode/route.ts` | 98 | API_ROUTE | [ ] Pending |  |
+| 103 | `src/app/api/sandbox/operations/route.ts` | 62 | API_ROUTE | [ ] Pending |  |
+| 104 | `src/app/api/sandbox/play6ump/route.ts` | 60 | API_ROUTE | [ ] Pending |  |
+| 105 | `src/app/api/sandbox/score/route.ts` | 42 | API_ROUTE | [ ] Pending |  |
+| 106 | `src/app/api/sandbox/treasury/route.ts` | 42 | API_ROUTE | [ ] Pending |  |
+| 107 | `src/app/api/schedule/route.ts` | 24 | API_ROUTE | [ ] Pending |  |
+| 108 | `src/app/api/social/publish/route.ts` | 18 | API_ROUTE | [ ] Pending |  |
+| 109 | `src/app/api/sync/offline/route.ts` | 55 | API_ROUTE | [ ] Pending |  |
+| 110 | `src/app/api/system/status/route.ts` | 53 | API_ROUTE | [ ] Pending |  |
+| 111 | `src/app/api/tenant/[clubId]/route.ts` | 24 | API_ROUTE | [ ] Pending |  |
+| 112 | `src/app/api/ticker/sse/route.ts` | 76 | API_ROUTE | [ ] Pending |  |
+| 113 | `src/app/api/tournaments/[id]/bracket/draft/route.ts` | 105 | API_ROUTE | [ ] Pending |  |
+| 114 | `src/app/api/tournaments/[id]/bracket/route.ts` | 96 | API_ROUTE | [ ] Pending |  |
+| 115 | `src/app/api/tournaments/[id]/broadcast/route.ts` | 54 | API_ROUTE | [ ] Pending |  |
+| 116 | `src/app/api/tournaments/[id]/calculate-standings/route.ts` | 103 | API_ROUTE | [ ] Pending |  |
+| 117 | `src/app/api/tournaments/[id]/checkout/route.ts` | 74 | API_ROUTE | [ ] Pending |  |
+| 118 | `src/app/api/tournaments/[id]/courts/[courtId]/staff/route.ts` | 24 | API_ROUTE | [ ] Pending |  |
+| 119 | `src/app/api/tournaments/[id]/dispatch/route.ts` | 98 | API_ROUTE | [ ] Pending |  |
+| 120 | `src/app/api/tournaments/[id]/generate-bracket/route.ts` | 121 | API_ROUTE | [ ] Pending |  |
+| 121 | `src/app/api/tournaments/[id]/import/route.ts` | 106 | API_ROUTE | [ ] Pending |  |
+| 122 | `src/app/api/tournaments/[id]/launch/route.ts` | 79 | API_ROUTE | [ ] Pending |  |
+| 123 | `src/app/api/tournaments/[id]/matches/[matchId]/auto-dispatch/route.ts` | 66 | API_ROUTE | [ ] Pending |  |
+| 124 | `src/app/api/tournaments/[id]/matches/[matchId]/call-referee/route.ts` | 42 | API_ROUTE | [ ] Pending |  |
+| 125 | `src/app/api/tournaments/[id]/matches/[matchId]/forfeit/route.ts` | 61 | API_ROUTE | [ ] Pending |  |
+| 126 | `src/app/api/tournaments/[id]/matches/[matchId]/incident/route.ts` | 58 | API_ROUTE | [ ] Pending |  |
+| 127 | `src/app/api/tournaments/[id]/matches/[matchId]/intervention/route.ts` | 61 | API_ROUTE | [ ] Pending |  |
+| 128 | `src/app/api/tournaments/[id]/matches/[matchId]/override/route.ts` | 43 | API_ROUTE | [ ] Pending |  |
+| 129 | `src/app/api/tournaments/[id]/matches/[matchId]/score/route.ts` | 167 | API_ROUTE | [ ] Pending |  |
+| 130 | `src/app/api/tournaments/[id]/matches/assign/route.ts` | 34 | API_ROUTE | [ ] Pending |  |
+| 131 | `src/app/api/tournaments/[id]/matches/generate/route.ts` | 90 | API_ROUTE | [ ] Pending |  |
+| 132 | `src/app/api/tournaments/[id]/pools/[poolId]/route.ts` | 42 | API_ROUTE | [ ] Pending |  |
+| 133 | `src/app/api/tournaments/[id]/pools/add/route.ts` | 37 | API_ROUTE | [ ] Pending |  |
+| 134 | `src/app/api/tournaments/[id]/pools/approve/route.ts` | 36 | API_ROUTE | [ ] Pending |  |
+| 135 | `src/app/api/tournaments/[id]/pools/commit/route.ts` | 32 | API_ROUTE | [ ] Pending |  |
+| 136 | `src/app/api/tournaments/[id]/pools/dispatch-emails/route.ts` | 91 | API_ROUTE | [ ] Pending |  |
+| 137 | `src/app/api/tournaments/[id]/pools/generate-matches/route.ts` | 64 | API_ROUTE | [ ] Pending |  |
+| 138 | `src/app/api/tournaments/[id]/pools/move/route.ts` | 143 | API_ROUTE | [ ] Pending |  |
+| 139 | `src/app/api/tournaments/[id]/pools/publish/route.ts` | 40 | API_ROUTE | [ ] Pending |  |
+| 140 | `src/app/api/tournaments/[id]/pools/reject/route.ts` | 36 | API_ROUTE | [ ] Pending |  |
+| 141 | `src/app/api/tournaments/[id]/pools/reorder/route.ts` | 38 | API_ROUTE | [ ] Pending |  |
+| 142 | `src/app/api/tournaments/[id]/pools/revert/route.ts` | 32 | API_ROUTE | [ ] Pending |  |
+| 143 | `src/app/api/tournaments/[id]/pools/route.ts` | 140 | API_ROUTE | [ ] Pending |  |
+| 144 | `src/app/api/tournaments/[id]/pools/submit/route.ts` | 35 | API_ROUTE | [ ] Pending |  |
+| 145 | `src/app/api/tournaments/[id]/register/route.ts` | 116 | API_ROUTE | [ ] Pending |  |
+| 146 | `src/app/api/tournaments/[id]/registration-stream/route.ts` | 46 | API_ROUTE | [ ] Pending |  |
+| 147 | `src/app/api/tournaments/[id]/route.ts` | 123 | API_ROUTE | [ ] Pending |  |
+| 148 | `src/app/api/tournaments/[id]/staff/route.ts` | 63 | API_ROUTE | [ ] Pending |  |
+| 149 | `src/app/api/tournaments/[id]/teams/[teamId]/route.ts` | 25 | API_ROUTE | [ ] Pending |  |
+| 150 | `src/app/api/tournaments/[id]/teams/[teamId]/status/route.ts` | 81 | API_ROUTE | [ ] Pending |  |
+| 151 | `src/app/api/tournaments/[id]/teams/[teamId]/withdraw/route.ts` | 58 | API_ROUTE | [ ] Pending |  |
+| 152 | `src/app/api/tournaments/[id]/telemetry/route.ts` | 44 | API_ROUTE | [ ] Pending |  |
+| 153 | `src/app/api/tournaments/[id]/template/route.ts` | 75 | API_ROUTE | [ ] Pending |  |
+| 154 | `src/app/api/tournaments/__tests__/route.test.ts` | 115 | TEST | [ ] Pending |  |
+| 155 | `src/app/api/tournaments/active/route.ts` | 40 | API_ROUTE | [ ] Pending |  |
+| 156 | `src/app/api/tournaments/route.ts` | 104 | API_ROUTE | [ ] Pending |  |
+| 157 | `src/app/api/upload/__tests__/route.test.ts` | 68 | TEST | [ ] Pending |  |
+| 158 | `src/app/api/upload/route.ts` | 50 | API_ROUTE | [ ] Pending |  |
+| 159 | `src/app/api/upsell/route.ts` | 54 | API_ROUTE | [ ] Pending |  |
+| 160 | `src/app/api/user/delete/route.ts` | 49 | API_ROUTE | [ ] Pending |  |
+| 161 | `src/app/api/validation/execute/route.ts` | 55 | API_ROUTE | [ ] Pending |  |
+| 162 | `src/app/api/video/sync/route.ts` | 15 | API_ROUTE | [ ] Pending |  |
+| 163 | `src/app/api/vip/route.ts` | 17 | API_ROUTE | [ ] Pending |  |
+| 164 | `src/app/api/watch/match/[matchId]/route.ts` | 52 | API_ROUTE | [ ] Pending |  |
+| 165 | `src/app/api/watch/score/route.ts` | 138 | API_ROUTE | [ ] Pending |  |
+| 166 | `src/app/api/webhooks/stripe/route.ts` | 101 | API_ROUTE | [ ] Pending |  |
 
 ## `src/components/` (89 files)
 
 | # | File | Lines | Kind | Status | Notes |
 |---:|---|---:|---|---|---|
-| 1 | `src/components/ai/AgentChat.tsx` | 108 | COMPONENT | [ ] Pending | |
-| 2 | `src/components/broadcast/broadcaster.module.css` | 308 | STYLE | [ ] Pending | |
-| 3 | `src/components/broadcast/BroadcasterOverlay.tsx` | 175 | COMPONENT | [ ] Pending | |
-| 4 | `src/components/broadcast/BroadcastHoldGraphic.tsx` | 40 | COMPONENT | [ ] Pending | |
-| 5 | `src/components/delegate/MatchOverrideTool.tsx` | 114 | COMPONENT | [ ] Pending | |
-| 6 | `src/components/director/BracketReseeder.tsx` | 113 | COMPONENT | [ ] Pending | |
-| 7 | `src/components/director/BroadcastQualityAlert.tsx` | 90 | COMPONENT | [ ] Pending | |
-| 8 | `src/components/director/CommandTile.module.css` | 68 | STYLE | [ ] Pending | |
-| 9 | `src/components/director/CommandTile.tsx` | 43 | COMPONENT | [ ] Pending | |
-| 10 | `src/components/director/DirectorHeader.tsx` | 136 | COMPONENT | [ ] Pending | |
-| 11 | `src/components/director/DirectorSidebar.tsx` | 41 | COMPONENT | [ ] Pending | |
-| 12 | `src/components/director/DisputeQueue.tsx` | 141 | COMPONENT | [ ] Pending | |
-| 13 | `src/components/director/DisqualificationPanel.tsx` | 92 | COMPONENT | [ ] Pending | |
-| 14 | `src/components/director/EmergencyBroadcast.tsx` | 93 | COMPONENT | [ ] Pending | |
-| 15 | `src/components/director/FinancialLedger.tsx` | 117 | COMPONENT | [ ] Pending | |
-| 16 | `src/components/director/KillSwitch.module.css` | 185 | STYLE | [ ] Pending | |
-| 17 | `src/components/director/KillSwitch.tsx` | 176 | COMPONENT | [ ] Pending | |
-| 18 | `src/components/director/MassRefundTrigger.tsx` | 78 | COMPONENT | [ ] Pending | |
-| 19 | `src/components/director/OverrideConfirmationModal.module.css` | 138 | STYLE | [ ] Pending | |
-| 20 | `src/components/director/OverrideConfirmationModal.tsx` | 72 | COMPONENT | [ ] Pending | |
-| 21 | `src/components/director/SponsorVisibilityTracker.tsx` | 97 | COMPONENT | [ ] Pending | |
-| 22 | `src/components/director/StaffRapidSwap.tsx` | 96 | COMPONENT | [ ] Pending | |
-| 23 | `src/components/director/SystemHealthDashboard.tsx` | 55 | COMPONENT | [ ] Pending | |
-| 24 | `src/components/director/TournamentArchive.tsx` | 88 | COMPONENT | [ ] Pending | |
-| 25 | `src/components/host/CrisisMap.tsx` | 48 | COMPONENT | [ ] Pending | |
-| 26 | `src/components/lifecycle/LifecycleVisualizer.tsx` | 60 | COMPONENT | [ ] Pending | |
-| 27 | `src/components/manager/ManagerDashboardClient.tsx` | 198 | COMPONENT | [ ] Pending | |
-| 28 | `src/components/marketing/AnimatedSections.tsx` | 54 | COMPONENT | [ ] Pending | |
-| 29 | `src/components/marketing/MarketingFooter.tsx` | 21 | COMPONENT | [ ] Pending | |
-| 30 | `src/components/marketing/MarketingNavbar.tsx` | 48 | COMPONENT | [ ] Pending | |
-| 31 | `src/components/player/hub/DiscoverTournamentsSection.tsx` | 205 | COMPONENT | [ ] Pending | |
-| 32 | `src/components/player/hub/GamificationCard.tsx` | 148 | COMPONENT | [ ] Pending | |
-| 33 | `src/components/player/hub/MyTournamentsSection.tsx` | 263 | COMPONENT | [ ] Pending | |
-| 34 | `src/components/player/hub/PlayerHubHeader.tsx` | 178 | COMPONENT | [ ] Pending | |
-| 35 | `src/components/player/hub/QuickJoinModal.tsx` | 186 | COMPONENT | [ ] Pending | |
-| 36 | `src/components/player/hub/UmpireClaimCard.tsx` | 99 | COMPONENT | [ ] Pending | |
-| 37 | `src/components/player/tournament/MatchDetailModal.tsx` | 255 | COMPONENT | [ ] Pending | |
-| 38 | `src/components/player/tournament/MatchHubTimeline.tsx` | 274 | COMPONENT | [ ] Pending | |
-| 39 | `src/components/player/tournament/PlayerLiveTournamentView.tsx` | 209 | COMPONENT | [ ] Pending | |
-| 40 | `src/components/player/tournament/PlayerPerformanceSidebar.tsx` | 242 | COMPONENT | [ ] Pending | |
-| 41 | `src/components/player/tournament/PlayerPreTournamentView.tsx` | 363 | COMPONENT | [ ] Pending | |
-| 42 | `src/components/player/tournament/sandboxMocks.ts` | 94 | MODULE | [ ] Pending | |
-| 43 | `src/components/PwaRegistry.tsx` | 24 | COMPONENT | [ ] Pending | |
-| 44 | `src/components/referee/arena/LiveScoringArena.tsx` | 126 | COMPONENT | [ ] Pending | |
-| 45 | `src/components/referee/arena/MatchStateViews.tsx` | 86 | COMPONENT | [ ] Pending | |
-| 46 | `src/components/referee/arena/NetworkStatusPill.tsx` | 38 | COMPONENT | [ ] Pending | |
-| 47 | `src/components/referee/arena/RefereeControlPanelModal.tsx` | 331 | COMPONENT | [ ] Pending | |
-| 48 | `src/components/tennis/DrawViewer.tsx` | 403 | COMPONENT | [ ] Pending | |
-| 49 | `src/components/tennis/factory/CustomCategoryModal.tsx` | 60 | COMPONENT | [ ] Pending | |
-| 50 | `src/components/tennis/factory/FactorySteps.tsx` | 331 | COMPONENT | [ ] Pending | |
-| 51 | `src/components/tennis/factory/FactorySuccessView.tsx` | 64 | COMPONENT | [ ] Pending | |
-| 52 | `src/components/tennis/PlayerPassport.module.css` | 223 | STYLE | [ ] Pending | |
-| 53 | `src/components/tennis/PlayerPassport.tsx` | 209 | COMPONENT | [ ] Pending | |
-| 54 | `src/components/tennis/TournamentFactory.module.css` | 253 | STYLE | [ ] Pending | |
-| 55 | `src/components/tennis/TournamentFactory.tsx` | 248 | COMPONENT | [ ] Pending | |
-| 56 | `src/components/tournaments/pools/PoolsEmptyState.tsx` | 69 | COMPONENT | [ ] Pending | |
-| 57 | `src/components/tournaments/pools/PoolsFilterBar.tsx` | 92 | COMPONENT | [ ] Pending | |
-| 58 | `src/components/tournaments/pools/PoolsKnockoutDraftSection.tsx` | 36 | COMPONENT | [ ] Pending | |
-| 59 | `src/components/tournaments/pools/PoolsWorkspaceHeader.tsx` | 98 | COMPONENT | [ ] Pending | |
-| 60 | `src/components/tournaments/pre-tournament/LaunchStageCard.tsx` | 146 | COMPONENT | [ ] Pending | |
-| 61 | `src/components/tournaments/pre-tournament/PoolsAndScheduleStages.tsx` | 112 | COMPONENT | [ ] Pending | |
-| 62 | `src/components/tournaments/pre-tournament/RegistrationStageCard.tsx` | 245 | COMPONENT | [ ] Pending | |
-| 63 | `src/components/tournaments/pre-tournament/RosterBucket.tsx` | 225 | COMPONENT | [ ] Pending | |
-| 64 | `src/components/tournaments/pre-tournament/RosterBulkImport.tsx` | 303 | COMPONENT | [ ] Pending | |
-| 65 | `src/components/tournaments/pre-tournament/types.ts` | 75 | MODULE | [ ] Pending | |
-| 66 | `src/components/tournaments/settings/BasicInfoSection.tsx` | 97 | COMPONENT | [ ] Pending | |
-| 67 | `src/components/tournaments/settings/BrandingSection.tsx` | 109 | COMPONENT | [ ] Pending | |
-| 68 | `src/components/tournaments/settings/FormatScoringSection.tsx` | 146 | COMPONENT | [ ] Pending | |
-| 69 | `src/components/tournaments/settings/RegistrationCategoriesSection.tsx` | 207 | COMPONENT | [ ] Pending | |
-| 70 | `src/components/tournaments/settings/SettingsPrimitives.tsx` | 112 | COMPONENT | [ ] Pending | |
-| 71 | `src/components/ui/Badge.module.css` | 58 | STYLE | [ ] Pending | |
-| 72 | `src/components/ui/Badge.tsx` | 14 | COMPONENT | [ ] Pending | |
-| 73 | `src/components/ui/Button.module.css` | 78 | STYLE | [ ] Pending | |
-| 74 | `src/components/ui/Button.tsx` | 26 | COMPONENT | [ ] Pending | |
-| 75 | `src/components/ui/Card.module.css` | 21 | STYLE | [ ] Pending | |
-| 76 | `src/components/ui/Card.tsx` | 23 | COMPONENT | [ ] Pending | |
-| 77 | `src/components/ui/DeleteAccountModal.tsx` | 97 | COMPONENT | [ ] Pending | |
-| 78 | `src/components/ui/DynamicButton.module.css` | 67 | STYLE | [ ] Pending | |
-| 79 | `src/components/ui/DynamicButton.tsx` | 29 | COMPONENT | [ ] Pending | |
-| 80 | `src/components/ui/ForbiddenAlert.tsx` | 50 | COMPONENT | [ ] Pending | |
-| 81 | `src/components/ui/GlassCard.module.css` | 33 | STYLE | [ ] Pending | |
-| 82 | `src/components/ui/GlassCard.tsx` | 18 | COMPONENT | [ ] Pending | |
-| 83 | `src/components/ui/GlobalSuspensionOverlay.tsx` | 76 | COMPONENT | [ ] Pending | |
-| 84 | `src/components/ui/LogoutButton.tsx` | 16 | COMPONENT | [ ] Pending | |
-| 85 | `src/components/ui/Sidebar.tsx` | 244 | COMPONENT | [ ] Pending | |
-| 86 | `src/components/ui/StatusBadge.module.css` | 50 | STYLE | [ ] Pending | |
-| 87 | `src/components/ui/StatusBadge.tsx` | 23 | COMPONENT | [ ] Pending | |
-| 88 | `src/components/watch/WatchFrame.tsx` | 20 | COMPONENT | [ ] Pending | |
-| 89 | `src/components/watch/WatchScoringPad.tsx` | 176 | COMPONENT | [ ] Pending | |
+| 1 | `src/components/ai/AgentChat.tsx` | 108 | COMPONENT | [ ] Pending |  |
+| 2 | `src/components/broadcast/broadcaster.module.css` | 308 | STYLE | [ ] Pending |  |
+| 3 | `src/components/broadcast/BroadcasterOverlay.tsx` | 175 | COMPONENT | [ ] Pending |  |
+| 4 | `src/components/broadcast/BroadcastHoldGraphic.tsx` | 40 | COMPONENT | [ ] Pending |  |
+| 5 | `src/components/delegate/MatchOverrideTool.tsx` | 114 | COMPONENT | [ ] Pending |  |
+| 6 | `src/components/director/BracketReseeder.tsx` | 113 | COMPONENT | [ ] Pending |  |
+| 7 | `src/components/director/BroadcastQualityAlert.tsx` | 90 | COMPONENT | [ ] Pending |  |
+| 8 | `src/components/director/CommandTile.module.css` | 68 | STYLE | [ ] Pending |  |
+| 9 | `src/components/director/CommandTile.tsx` | 43 | COMPONENT | [ ] Pending |  |
+| 10 | `src/components/director/DirectorHeader.tsx` | 136 | COMPONENT | [ ] Pending |  |
+| 11 | `src/components/director/DirectorSidebar.tsx` | 41 | COMPONENT | [ ] Pending |  |
+| 12 | `src/components/director/DisputeQueue.tsx` | 141 | COMPONENT | [ ] Pending |  |
+| 13 | `src/components/director/DisqualificationPanel.tsx` | 92 | COMPONENT | [ ] Pending |  |
+| 14 | `src/components/director/EmergencyBroadcast.tsx` | 93 | COMPONENT | [ ] Pending |  |
+| 15 | `src/components/director/FinancialLedger.tsx` | 117 | COMPONENT | [ ] Pending |  |
+| 16 | `src/components/director/KillSwitch.module.css` | 185 | STYLE | [ ] Pending |  |
+| 17 | `src/components/director/KillSwitch.tsx` | 176 | COMPONENT | [ ] Pending |  |
+| 18 | `src/components/director/MassRefundTrigger.tsx` | 78 | COMPONENT | [ ] Pending |  |
+| 19 | `src/components/director/OverrideConfirmationModal.module.css` | 138 | STYLE | [ ] Pending |  |
+| 20 | `src/components/director/OverrideConfirmationModal.tsx` | 72 | COMPONENT | [ ] Pending |  |
+| 21 | `src/components/director/SponsorVisibilityTracker.tsx` | 97 | COMPONENT | [ ] Pending |  |
+| 22 | `src/components/director/StaffRapidSwap.tsx` | 96 | COMPONENT | [ ] Pending |  |
+| 23 | `src/components/director/SystemHealthDashboard.tsx` | 55 | COMPONENT | [ ] Pending |  |
+| 24 | `src/components/director/TournamentArchive.tsx` | 88 | COMPONENT | [ ] Pending |  |
+| 25 | `src/components/host/CrisisMap.tsx` | 48 | COMPONENT | [ ] Pending |  |
+| 26 | `src/components/lifecycle/LifecycleVisualizer.tsx` | 60 | COMPONENT | [ ] Pending |  |
+| 27 | `src/components/manager/ManagerDashboardClient.tsx` | 198 | COMPONENT | [ ] Pending |  |
+| 28 | `src/components/marketing/AnimatedSections.tsx` | 54 | COMPONENT | [ ] Pending |  |
+| 29 | `src/components/marketing/MarketingFooter.tsx` | 21 | COMPONENT | [ ] Pending |  |
+| 30 | `src/components/marketing/MarketingNavbar.tsx` | 48 | COMPONENT | [ ] Pending |  |
+| 31 | `src/components/player/hub/DiscoverTournamentsSection.tsx` | 205 | COMPONENT | [ ] Pending |  |
+| 32 | `src/components/player/hub/GamificationCard.tsx` | 148 | COMPONENT | [ ] Pending |  |
+| 33 | `src/components/player/hub/MyTournamentsSection.tsx` | 263 | COMPONENT | [ ] Pending |  |
+| 34 | `src/components/player/hub/PlayerHubHeader.tsx` | 178 | COMPONENT | [ ] Pending |  |
+| 35 | `src/components/player/hub/QuickJoinModal.tsx` | 186 | COMPONENT | [ ] Pending |  |
+| 36 | `src/components/player/hub/UmpireClaimCard.tsx` | 99 | COMPONENT | [ ] Pending |  |
+| 37 | `src/components/player/tournament/MatchDetailModal.tsx` | 255 | COMPONENT | [ ] Pending |  |
+| 38 | `src/components/player/tournament/MatchHubTimeline.tsx` | 274 | COMPONENT | [ ] Pending |  |
+| 39 | `src/components/player/tournament/PlayerLiveTournamentView.tsx` | 209 | COMPONENT | [ ] Pending |  |
+| 40 | `src/components/player/tournament/PlayerPerformanceSidebar.tsx` | 242 | COMPONENT | [ ] Pending |  |
+| 41 | `src/components/player/tournament/PlayerPreTournamentView.tsx` | 363 | COMPONENT | [ ] Pending |  |
+| 42 | `src/components/player/tournament/sandboxMocks.ts` | 94 | MODULE | [ ] Pending |  |
+| 43 | `src/components/PwaRegistry.tsx` | 24 | COMPONENT | [ ] Pending |  |
+| 44 | `src/components/referee/arena/LiveScoringArena.tsx` | 126 | COMPONENT | [ ] Pending |  |
+| 45 | `src/components/referee/arena/MatchStateViews.tsx` | 86 | COMPONENT | [ ] Pending |  |
+| 46 | `src/components/referee/arena/NetworkStatusPill.tsx` | 38 | COMPONENT | [ ] Pending |  |
+| 47 | `src/components/referee/arena/RefereeControlPanelModal.tsx` | 331 | COMPONENT | [ ] Pending |  |
+| 48 | `src/components/tennis/DrawViewer.tsx` | 403 | COMPONENT | [ ] Pending |  |
+| 49 | `src/components/tennis/factory/CustomCategoryModal.tsx` | 60 | COMPONENT | [ ] Pending |  |
+| 50 | `src/components/tennis/factory/FactorySteps.tsx` | 331 | COMPONENT | [ ] Pending |  |
+| 51 | `src/components/tennis/factory/FactorySuccessView.tsx` | 64 | COMPONENT | [ ] Pending |  |
+| 52 | `src/components/tennis/PlayerPassport.module.css` | 223 | STYLE | [ ] Pending |  |
+| 53 | `src/components/tennis/PlayerPassport.tsx` | 209 | COMPONENT | [ ] Pending |  |
+| 54 | `src/components/tennis/TournamentFactory.module.css` | 253 | STYLE | [ ] Pending |  |
+| 55 | `src/components/tennis/TournamentFactory.tsx` | 248 | COMPONENT | [ ] Pending |  |
+| 56 | `src/components/tournaments/pools/PoolsEmptyState.tsx` | 69 | COMPONENT | [ ] Pending |  |
+| 57 | `src/components/tournaments/pools/PoolsFilterBar.tsx` | 92 | COMPONENT | [ ] Pending |  |
+| 58 | `src/components/tournaments/pools/PoolsKnockoutDraftSection.tsx` | 36 | COMPONENT | [ ] Pending |  |
+| 59 | `src/components/tournaments/pools/PoolsWorkspaceHeader.tsx` | 98 | COMPONENT | [ ] Pending |  |
+| 60 | `src/components/tournaments/pre-tournament/LaunchStageCard.tsx` | 146 | COMPONENT | [ ] Pending |  |
+| 61 | `src/components/tournaments/pre-tournament/PoolsAndScheduleStages.tsx` | 112 | COMPONENT | [ ] Pending |  |
+| 62 | `src/components/tournaments/pre-tournament/RegistrationStageCard.tsx` | 245 | COMPONENT | [ ] Pending |  |
+| 63 | `src/components/tournaments/pre-tournament/RosterBucket.tsx` | 225 | COMPONENT | [ ] Pending |  |
+| 64 | `src/components/tournaments/pre-tournament/RosterBulkImport.tsx` | 303 | COMPONENT | [ ] Pending |  |
+| 65 | `src/components/tournaments/pre-tournament/types.ts` | 75 | MODULE | [ ] Pending |  |
+| 66 | `src/components/tournaments/settings/BasicInfoSection.tsx` | 97 | COMPONENT | [ ] Pending |  |
+| 67 | `src/components/tournaments/settings/BrandingSection.tsx` | 109 | COMPONENT | [ ] Pending |  |
+| 68 | `src/components/tournaments/settings/FormatScoringSection.tsx` | 146 | COMPONENT | [ ] Pending |  |
+| 69 | `src/components/tournaments/settings/RegistrationCategoriesSection.tsx` | 207 | COMPONENT | [ ] Pending |  |
+| 70 | `src/components/tournaments/settings/SettingsPrimitives.tsx` | 112 | COMPONENT | [ ] Pending |  |
+| 71 | `src/components/ui/Badge.module.css` | 58 | STYLE | [ ] Pending |  |
+| 72 | `src/components/ui/Badge.tsx` | 14 | COMPONENT | [ ] Pending |  |
+| 73 | `src/components/ui/Button.module.css` | 78 | STYLE | [ ] Pending |  |
+| 74 | `src/components/ui/Button.tsx` | 26 | COMPONENT | [ ] Pending |  |
+| 75 | `src/components/ui/Card.module.css` | 21 | STYLE | [ ] Pending |  |
+| 76 | `src/components/ui/Card.tsx` | 23 | COMPONENT | [ ] Pending |  |
+| 77 | `src/components/ui/DeleteAccountModal.tsx` | 97 | COMPONENT | [ ] Pending |  |
+| 78 | `src/components/ui/DynamicButton.module.css` | 67 | STYLE | [ ] Pending |  |
+| 79 | `src/components/ui/DynamicButton.tsx` | 29 | COMPONENT | [ ] Pending |  |
+| 80 | `src/components/ui/ForbiddenAlert.tsx` | 50 | COMPONENT | [ ] Pending |  |
+| 81 | `src/components/ui/GlassCard.module.css` | 33 | STYLE | [ ] Pending |  |
+| 82 | `src/components/ui/GlassCard.tsx` | 18 | COMPONENT | [ ] Pending |  |
+| 83 | `src/components/ui/GlobalSuspensionOverlay.tsx` | 76 | COMPONENT | [ ] Pending |  |
+| 84 | `src/components/ui/LogoutButton.tsx` | 16 | COMPONENT | [ ] Pending |  |
+| 85 | `src/components/ui/Sidebar.tsx` | 244 | COMPONENT | [ ] Pending |  |
+| 86 | `src/components/ui/StatusBadge.module.css` | 50 | STYLE | [ ] Pending |  |
+| 87 | `src/components/ui/StatusBadge.tsx` | 23 | COMPONENT | [ ] Pending |  |
+| 88 | `src/components/watch/WatchFrame.tsx` | 20 | COMPONENT | [ ] Pending |  |
+| 89 | `src/components/watch/WatchScoringPad.tsx` | 176 | COMPONENT | [ ] Pending |  |
 
 ## `src/app/(marketing)/` (23 files)
 
 | # | File | Lines | Kind | Status | Notes |
 |---:|---|---:|---|---|---|
-| 1 | `src/app/(marketing)/(public)/checkout/page.tsx` | 193 | PAGE | [ ] Pending | |
-| 2 | `src/app/(marketing)/(public)/features/page.tsx` | 56 | PAGE | [ ] Pending | |
-| 3 | `src/app/(marketing)/(public)/host-onboarding/page.tsx` | 169 | PAGE | [ ] Pending | |
-| 4 | `src/app/(marketing)/(public)/leaderboards/page.tsx` | 95 | PAGE | [ ] Pending | |
-| 5 | `src/app/(marketing)/(public)/live/[id]/page.tsx` | 271 | PAGE | [ ] Pending | |
-| 6 | `src/app/(marketing)/(public)/login/login.module.css` | 119 | STYLE | [ ] Pending | |
-| 7 | `src/app/(marketing)/(public)/login/page.tsx` | 137 | PAGE | [ ] Pending | |
-| 8 | `src/app/(marketing)/(public)/page.backup.tsx` | 67 | COMPONENT | [ ] Pending | |
-| 9 | `src/app/(marketing)/(public)/page.module.css` | 123 | STYLE | [ ] Pending | |
-| 10 | `src/app/(marketing)/(public)/pricing/page.tsx` | 65 | PAGE | [ ] Pending | |
-| 11 | `src/app/(marketing)/(public)/privacy/page.tsx` | 37 | PAGE | [ ] Pending | |
-| 12 | `src/app/(marketing)/(public)/register/page.tsx` | 224 | PAGE | [ ] Pending | |
-| 13 | `src/app/(marketing)/(public)/terms/page.tsx` | 37 | PAGE | [ ] Pending | |
-| 14 | `src/app/(marketing)/(public)/tournaments/[id]/apply/page.tsx` | 73 | PAGE | [ ] Pending | |
-| 15 | `src/app/(marketing)/(public)/tournaments/[id]/profile/page.tsx` | 149 | PAGE | [ ] Pending | |
-| 16 | `src/app/(marketing)/(public)/tournaments/[id]/register/page.tsx` | 266 | PAGE | [ ] Pending | |
-| 17 | `src/app/(marketing)/(public)/tournaments/[id]/staff/apply/page.tsx` | 162 | PAGE | [ ] Pending | |
-| 18 | `src/app/(marketing)/(public)/tournaments/page.tsx` | 100 | PAGE | [ ] Pending | |
-| 19 | `src/app/(marketing)/about/page.tsx` | 70 | PAGE | [ ] Pending | |
-| 20 | `src/app/(marketing)/contact/page.tsx` | 131 | PAGE | [ ] Pending | |
-| 21 | `src/app/(marketing)/gateway.module.css` | 686 | STYLE | [ ] Pending | |
-| 22 | `src/app/(marketing)/landing.module.css` | 787 | STYLE | [ ] Pending | |
-| 23 | `src/app/(marketing)/page.tsx` | 213 | PAGE | [ ] Pending | |
+| 1 | `src/app/(marketing)/(public)/checkout/page.tsx` | 193 | PAGE | [ ] Pending |  |
+| 2 | `src/app/(marketing)/(public)/features/page.tsx` | 56 | PAGE | [ ] Pending |  |
+| 3 | `src/app/(marketing)/(public)/host-onboarding/page.tsx` | 169 | PAGE | [ ] Pending |  |
+| 4 | `src/app/(marketing)/(public)/leaderboards/page.tsx` | 95 | PAGE | [ ] Pending |  |
+| 5 | `src/app/(marketing)/(public)/live/[id]/page.tsx` | 271 | PAGE | [ ] Pending |  |
+| 6 | `src/app/(marketing)/(public)/login/login.module.css` | 119 | STYLE | [ ] Pending |  |
+| 7 | `src/app/(marketing)/(public)/login/page.tsx` | 137 | PAGE | [ ] Pending |  |
+| 8 | `src/app/(marketing)/(public)/page.backup.tsx` | 67 | COMPONENT | [ ] Pending |  |
+| 9 | `src/app/(marketing)/(public)/page.module.css` | 123 | STYLE | [ ] Pending |  |
+| 10 | `src/app/(marketing)/(public)/pricing/page.tsx` | 65 | PAGE | [ ] Pending |  |
+| 11 | `src/app/(marketing)/(public)/privacy/page.tsx` | 37 | PAGE | [ ] Pending |  |
+| 12 | `src/app/(marketing)/(public)/register/page.tsx` | 224 | PAGE | [ ] Pending |  |
+| 13 | `src/app/(marketing)/(public)/terms/page.tsx` | 37 | PAGE | [ ] Pending |  |
+| 14 | `src/app/(marketing)/(public)/tournaments/[id]/apply/page.tsx` | 73 | PAGE | [ ] Pending |  |
+| 15 | `src/app/(marketing)/(public)/tournaments/[id]/profile/page.tsx` | 149 | PAGE | [ ] Pending |  |
+| 16 | `src/app/(marketing)/(public)/tournaments/[id]/register/page.tsx` | 266 | PAGE | [ ] Pending |  |
+| 17 | `src/app/(marketing)/(public)/tournaments/[id]/staff/apply/page.tsx` | 162 | PAGE | [ ] Pending |  |
+| 18 | `src/app/(marketing)/(public)/tournaments/page.tsx` | 100 | PAGE | [ ] Pending |  |
+| 19 | `src/app/(marketing)/about/page.tsx` | 70 | PAGE | [ ] Pending |  |
+| 20 | `src/app/(marketing)/contact/page.tsx` | 131 | PAGE | [ ] Pending |  |
+| 21 | `src/app/(marketing)/gateway.module.css` | 686 | STYLE | [ ] Pending |  |
+| 22 | `src/app/(marketing)/landing.module.css` | 787 | STYLE | [ ] Pending |  |
+| 23 | `src/app/(marketing)/page.tsx` | 213 | PAGE | [ ] Pending |  |
 
 ## `src/app/app/` (110 files)
 
 | # | File | Lines | Kind | Status | Notes |
 |---:|---|---:|---|---|---|
-| 1 | `src/app/app/dashboards/broadcast/broadcast.module.css` | 105 | STYLE | [ ] Pending | |
-| 2 | `src/app/app/dashboards/broadcast/page.tsx` | 9 | PAGE | [ ] Pending | |
-| 3 | `src/app/app/dashboards/broadcaster/output/page.tsx` | 161 | PAGE | [ ] Pending | |
-| 4 | `src/app/app/dashboards/broadcaster/output/v2/page.tsx` | 210 | PAGE | [ ] Pending | |
-| 5 | `src/app/app/dashboards/broadcaster/page.tsx` | 166 | PAGE | [ ] Pending | |
-| 6 | `src/app/app/dashboards/broadcaster/useBroadcasterState.ts` | 160 | MODULE | [ ] Pending | |
-| 7 | `src/app/app/dashboards/delegate/[tournamentId]/page.tsx` | 111 | PAGE | [ ] Pending | |
-| 8 | `src/app/app/dashboards/delegate/audit/page.module.css` | 105 | STYLE | [ ] Pending | |
-| 9 | `src/app/app/dashboards/delegate/audit/page.tsx` | 77 | PAGE | [ ] Pending | |
-| 10 | `src/app/app/dashboards/delegate/compliance/page.tsx` | 22 | PAGE | [ ] Pending | |
-| 11 | `src/app/app/dashboards/delegate/crisis/page.tsx` | 32 | PAGE | [ ] Pending | |
-| 12 | `src/app/app/dashboards/delegate/financials/page.tsx` | 28 | PAGE | [ ] Pending | |
-| 13 | `src/app/app/dashboards/delegate/layout.tsx` | 22 | LAYOUT | [ ] Pending | |
-| 14 | `src/app/app/dashboards/delegate/ledger/page.tsx` | 24 | PAGE | [ ] Pending | |
-| 15 | `src/app/app/dashboards/delegate/operations/page.tsx` | 31 | PAGE | [ ] Pending | |
-| 16 | `src/app/app/dashboards/delegate/page.module.css` | 177 | STYLE | [ ] Pending | |
-| 17 | `src/app/app/dashboards/delegate/page.tsx` | 4 | PAGE | [ ] Pending | |
-| 18 | `src/app/app/dashboards/delegate/settings/page.tsx` | 73 | PAGE | [ ] Pending | |
-| 19 | `src/app/app/dashboards/host/admin.module.css` | 321 | STYLE | [ ] Pending | |
-| 20 | `src/app/app/dashboards/host/lifecycle/page.tsx` | 19 | PAGE | [ ] Pending | |
-| 21 | `src/app/app/dashboards/host/page.tsx` | 176 | PAGE | [ ] Pending | |
-| 22 | `src/app/app/dashboards/host/profile/page.tsx` | 28 | PAGE | [ ] Pending | |
-| 23 | `src/app/app/dashboards/layout.module.css` | 57 | STYLE | [ ] Pending | |
-| 24 | `src/app/app/dashboards/layout.tsx` | 80 | LAYOUT | [ ] Pending | |
-| 25 | `src/app/app/dashboards/manager/page.tsx` | 28 | PAGE | [ ] Pending | |
-| 26 | `src/app/app/dashboards/marshal/[tournamentId]/MarshalClient.tsx` | 141 | COMPONENT | [ ] Pending | |
-| 27 | `src/app/app/dashboards/marshal/[tournamentId]/page.tsx` | 42 | PAGE | [ ] Pending | |
-| 28 | `src/app/app/dashboards/marshall/page.tsx` | 21 | PAGE | [ ] Pending | |
-| 29 | `src/app/app/dashboards/network/page.tsx` | 13 | PAGE | [ ] Pending | |
-| 30 | `src/app/app/dashboards/player/page.tsx` | 150 | PAGE | [ ] Pending | |
-| 31 | `src/app/app/dashboards/player/profile/page.tsx` | 167 | PAGE | [ ] Pending | |
-| 32 | `src/app/app/dashboards/player/team.module.css` | 305 | STYLE | [ ] Pending | |
-| 33 | `src/app/app/dashboards/player/tournaments/[id]/page.tsx` | 93 | PAGE | [ ] Pending | |
-| 34 | `src/app/app/dashboards/player/tournaments/history/page.tsx` | 110 | PAGE | [ ] Pending | |
-| 35 | `src/app/app/dashboards/player/umpire/[tournamentId]/[matchId]/page.tsx` | 299 | PAGE | [ ] Pending | |
-| 36 | `src/app/app/dashboards/player/umpire/[tournamentId]/[matchId]/umpire.module.css` | 290 | STYLE | [ ] Pending | |
-| 37 | `src/app/app/dashboards/player/umpire/page.tsx` | 112 | PAGE | [ ] Pending | |
-| 38 | `src/app/app/dashboards/referee/matches/[tournamentId]/[matchId]/page.tsx` | 390 | PAGE | [ ] Pending | |
-| 39 | `src/app/app/dashboards/referee/page.tsx` | 143 | PAGE | [ ] Pending | |
-| 40 | `src/app/app/dashboards/referee/referee.module.css` | 368 | STYLE | [ ] Pending | |
-| 41 | `src/app/app/dashboards/referee/tournaments/[tournamentId]/page.tsx` | 299 | PAGE | [ ] Pending | |
-| 42 | `src/app/app/dashboards/referee/tournaments/[tournamentId]/RefereeDispatcherView.tsx` | 170 | COMPONENT | [ ] Pending | |
-| 43 | `src/app/app/dashboards/referee/tournaments/[tournamentId]/RefereePoolsView.tsx` | 366 | COMPONENT | [ ] Pending | |
-| 44 | `src/app/app/dashboards/tournaments/[id]/bracket/page.tsx` | 203 | PAGE | [ ] Pending | |
-| 45 | `src/app/app/dashboards/tournaments/[id]/dispatcher/dispatcher-components.tsx` | 194 | COMPONENT | [ ] Pending | |
-| 46 | `src/app/app/dashboards/tournaments/[id]/dispatcher/page.tsx` | 160 | PAGE | [ ] Pending | |
-| 47 | `src/app/app/dashboards/tournaments/[id]/DuringTournamentView.tsx` | 204 | COMPONENT | [ ] Pending | |
-| 48 | `src/app/app/dashboards/tournaments/[id]/financials/page.tsx` | 263 | PAGE | [ ] Pending | |
-| 49 | `src/app/app/dashboards/tournaments/[id]/matches/[matchId]/override/page.tsx` | 143 | PAGE | [ ] Pending | |
-| 50 | `src/app/app/dashboards/tournaments/[id]/matches/[matchId]/score/page.tsx` | 139 | PAGE | [ ] Pending | |
-| 51 | `src/app/app/dashboards/tournaments/[id]/operations/page.tsx` | 196 | PAGE | [ ] Pending | |
-| 52 | `src/app/app/dashboards/tournaments/[id]/page.tsx` | 179 | PAGE | [ ] Pending | |
-| 53 | `src/app/app/dashboards/tournaments/[id]/pools/dnd-components.tsx` | 133 | COMPONENT | [ ] Pending | |
-| 54 | `src/app/app/dashboards/tournaments/[id]/pools/page.tsx` | 367 | PAGE | [ ] Pending | |
-| 55 | `src/app/app/dashboards/tournaments/[id]/PostTournamentView.tsx` | 142 | COMPONENT | [ ] Pending | |
-| 56 | `src/app/app/dashboards/tournaments/[id]/preTournament.module.css` | 36 | STYLE | [ ] Pending | |
-| 57 | `src/app/app/dashboards/tournaments/[id]/PreTournamentView.tsx` | 112 | COMPONENT | [ ] Pending | |
-| 58 | `src/app/app/dashboards/tournaments/[id]/settings/page.tsx` | 227 | PAGE | [ ] Pending | |
-| 59 | `src/app/app/dashboards/tournaments/[id]/staff/page.tsx` | 166 | PAGE | [ ] Pending | |
-| 60 | `src/app/app/dashboards/tournaments/create/page.tsx` | 316 | PAGE | [ ] Pending | |
-| 61 | `src/app/app/dashboards/tournaments/marshall/marshall.module.css` | 335 | STYLE | [ ] Pending | |
-| 62 | `src/app/app/dashboards/tournaments/marshall/page.tsx` | 297 | PAGE | [ ] Pending | |
-| 63 | `src/app/app/dashboards/validation/page.tsx` | 181 | PAGE | [ ] Pending | |
-| 64 | `src/app/app/dashboards/validation/validation.module.css` | 118 | STYLE | [ ] Pending | |
-| 65 | `src/app/app/error.tsx` | 34 | COMPONENT | [ ] Pending | |
-| 66 | `src/app/app/guides/csv-import/page.tsx` | 95 | PAGE | [ ] Pending | |
-| 67 | `src/app/app/monitor/page.tsx` | 96 | PAGE | [ ] Pending | |
-| 68 | `src/app/app/onboarding/page.tsx` | 139 | PAGE | [ ] Pending | |
-| 69 | `src/app/app/page.tsx` | 45 | PAGE | [ ] Pending | |
-| 70 | `src/app/app/roles/page.tsx` | 133 | PAGE | [ ] Pending | |
-| 71 | `src/app/app/sandbox/automaton/page.tsx` | 269 | PAGE | [ ] Pending | |
-| 72 | `src/app/app/sandbox/broadcaster/output/page.tsx` | 220 | PAGE | [ ] Pending | |
-| 73 | `src/app/app/sandbox/broadcaster/page.tsx` | 194 | PAGE | [ ] Pending | |
-| 74 | `src/app/app/sandbox/broadcaster/useBroadcasterState.ts` | 135 | MODULE | [ ] Pending | |
-| 75 | `src/app/app/sandbox/compliance/page.tsx` | 197 | PAGE | [ ] Pending | |
-| 76 | `src/app/app/sandbox/delegate/page.tsx` | 259 | PAGE | [ ] Pending | |
-| 77 | `src/app/app/sandbox/delegate/tournament/[id]/page.tsx` | 218 | PAGE | [ ] Pending | |
-| 78 | `src/app/app/sandbox/delegate/useDelegateState.ts` | 126 | MODULE | [ ] Pending | |
-| 79 | `src/app/app/sandbox/director/page.tsx` | 163 | PAGE | [ ] Pending | |
-| 80 | `src/app/app/sandbox/draws/page.tsx` | 183 | PAGE | [ ] Pending | |
-| 81 | `src/app/app/sandbox/draws/useDrawState.ts` | 147 | MODULE | [ ] Pending | |
-| 82 | `src/app/app/sandbox/host/page.tsx` | 99 | PAGE | [ ] Pending | |
-| 83 | `src/app/app/sandbox/host/tournament/[id]/dispatcher/page.tsx` | 214 | PAGE | [ ] Pending | |
-| 84 | `src/app/app/sandbox/host/tournament/[id]/DuringTournamentView.tsx` | 187 | COMPONENT | [ ] Pending | |
-| 85 | `src/app/app/sandbox/host/tournament/[id]/invite/page.tsx` | 78 | PAGE | [ ] Pending | |
-| 86 | `src/app/app/sandbox/host/tournament/[id]/page.tsx` | 66 | PAGE | [ ] Pending | |
-| 87 | `src/app/app/sandbox/host/tournament/[id]/pools/page.tsx` | 201 | PAGE | [ ] Pending | |
-| 88 | `src/app/app/sandbox/host/tournament/[id]/PostTournamentView.tsx` | 149 | COMPONENT | [ ] Pending | |
-| 89 | `src/app/app/sandbox/host/tournament/[id]/PreTournamentView.tsx` | 373 | COMPONENT | [ ] Pending | |
-| 90 | `src/app/app/sandbox/host/useSandboxState.ts` | 212 | MODULE | [ ] Pending | |
-| 91 | `src/app/app/sandbox/layout.tsx` | 266 | LAYOUT | [ ] Pending | |
-| 92 | `src/app/app/sandbox/marshall/page.tsx` | 133 | PAGE | [ ] Pending | |
-| 93 | `src/app/app/sandbox/marshall/tournament/[id]/page.tsx` | 259 | PAGE | [ ] Pending | |
-| 94 | `src/app/app/sandbox/marshall/useMarshallState.ts` | 148 | MODULE | [ ] Pending | |
-| 95 | `src/app/app/sandbox/monitor/court/page.tsx` | 116 | PAGE | [ ] Pending | |
-| 96 | `src/app/app/sandbox/monitor/dashboard/page.tsx` | 130 | PAGE | [ ] Pending | |
-| 97 | `src/app/app/sandbox/network/page.tsx` | 224 | PAGE | [ ] Pending | |
-| 98 | `src/app/app/sandbox/network/useNetworkState.ts` | 125 | MODULE | [ ] Pending | |
-| 99 | `src/app/app/sandbox/operations/page.tsx` | 201 | PAGE | [ ] Pending | |
-| 100 | `src/app/app/sandbox/page.tsx` | 257 | PAGE | [ ] Pending | |
-| 101 | `src/app/app/sandbox/play6ump/player/page.tsx` | 243 | PAGE | [ ] Pending | |
-| 102 | `src/app/app/sandbox/play6ump/referee/page.tsx` | 148 | PAGE | [ ] Pending | |
-| 103 | `src/app/app/sandbox/registration/mock-checkout/route.ts` | 53 | API_ROUTE | [ ] Pending | |
-| 104 | `src/app/app/sandbox/registration/page.tsx` | 148 | PAGE | [ ] Pending | |
-| 105 | `src/app/app/sandbox/team/page.tsx` | 159 | PAGE | [ ] Pending | |
-| 106 | `src/app/app/sandbox/team/tournaments/[id]/page.tsx` | 235 | PAGE | [ ] Pending | |
-| 107 | `src/app/app/sandbox/tournament/page.tsx` | 169 | PAGE | [ ] Pending | |
-| 108 | `src/app/app/sandbox/tournament/useTournamentState.ts` | 142 | MODULE | [ ] Pending | |
-| 109 | `src/app/app/team/profile/page.tsx` | 30 | PAGE | [ ] Pending | |
-| 110 | `src/app/app/team/profile/profile.module.css` | 8 | STYLE | [ ] Pending | |
+| 1 | `src/app/app/dashboards/broadcast/broadcast.module.css` | 105 | STYLE | [ ] Pending |  |
+| 2 | `src/app/app/dashboards/broadcast/page.tsx` | 9 | PAGE | [ ] Pending |  |
+| 3 | `src/app/app/dashboards/broadcaster/output/page.tsx` | 161 | PAGE | [ ] Pending |  |
+| 4 | `src/app/app/dashboards/broadcaster/output/v2/page.tsx` | 210 | PAGE | [ ] Pending |  |
+| 5 | `src/app/app/dashboards/broadcaster/page.tsx` | 166 | PAGE | [ ] Pending |  |
+| 6 | `src/app/app/dashboards/broadcaster/useBroadcasterState.ts` | 160 | MODULE | [ ] Pending |  |
+| 7 | `src/app/app/dashboards/delegate/[tournamentId]/page.tsx` | 111 | PAGE | [ ] Pending |  |
+| 8 | `src/app/app/dashboards/delegate/audit/page.module.css` | 105 | STYLE | [ ] Pending |  |
+| 9 | `src/app/app/dashboards/delegate/audit/page.tsx` | 77 | PAGE | [ ] Pending |  |
+| 10 | `src/app/app/dashboards/delegate/compliance/page.tsx` | 22 | PAGE | [ ] Pending |  |
+| 11 | `src/app/app/dashboards/delegate/crisis/page.tsx` | 32 | PAGE | [ ] Pending |  |
+| 12 | `src/app/app/dashboards/delegate/financials/page.tsx` | 28 | PAGE | [ ] Pending |  |
+| 13 | `src/app/app/dashboards/delegate/layout.tsx` | 22 | LAYOUT | [ ] Pending |  |
+| 14 | `src/app/app/dashboards/delegate/ledger/page.tsx` | 24 | PAGE | [ ] Pending |  |
+| 15 | `src/app/app/dashboards/delegate/operations/page.tsx` | 31 | PAGE | [ ] Pending |  |
+| 16 | `src/app/app/dashboards/delegate/page.module.css` | 177 | STYLE | [ ] Pending |  |
+| 17 | `src/app/app/dashboards/delegate/page.tsx` | 4 | PAGE | [ ] Pending |  |
+| 18 | `src/app/app/dashboards/delegate/settings/page.tsx` | 73 | PAGE | [ ] Pending |  |
+| 19 | `src/app/app/dashboards/host/admin.module.css` | 321 | STYLE | [ ] Pending |  |
+| 20 | `src/app/app/dashboards/host/lifecycle/page.tsx` | 19 | PAGE | [ ] Pending |  |
+| 21 | `src/app/app/dashboards/host/page.tsx` | 176 | PAGE | [ ] Pending |  |
+| 22 | `src/app/app/dashboards/host/profile/page.tsx` | 28 | PAGE | [ ] Pending |  |
+| 23 | `src/app/app/dashboards/layout.module.css` | 57 | STYLE | [ ] Pending |  |
+| 24 | `src/app/app/dashboards/layout.tsx` | 80 | LAYOUT | [ ] Pending |  |
+| 25 | `src/app/app/dashboards/manager/page.tsx` | 28 | PAGE | [ ] Pending |  |
+| 26 | `src/app/app/dashboards/marshal/[tournamentId]/MarshalClient.tsx` | 141 | COMPONENT | [ ] Pending |  |
+| 27 | `src/app/app/dashboards/marshal/[tournamentId]/page.tsx` | 42 | PAGE | [ ] Pending |  |
+| 28 | `src/app/app/dashboards/marshall/page.tsx` | 21 | PAGE | [ ] Pending |  |
+| 29 | `src/app/app/dashboards/network/page.tsx` | 13 | PAGE | [ ] Pending |  |
+| 30 | `src/app/app/dashboards/player/page.tsx` | 150 | PAGE | [ ] Pending |  |
+| 31 | `src/app/app/dashboards/player/profile/page.tsx` | 167 | PAGE | [ ] Pending |  |
+| 32 | `src/app/app/dashboards/player/team.module.css` | 305 | STYLE | [ ] Pending |  |
+| 33 | `src/app/app/dashboards/player/tournaments/[id]/page.tsx` | 93 | PAGE | [ ] Pending |  |
+| 34 | `src/app/app/dashboards/player/tournaments/history/page.tsx` | 110 | PAGE | [ ] Pending |  |
+| 35 | `src/app/app/dashboards/player/umpire/[tournamentId]/[matchId]/page.tsx` | 299 | PAGE | [ ] Pending |  |
+| 36 | `src/app/app/dashboards/player/umpire/[tournamentId]/[matchId]/umpire.module.css` | 290 | STYLE | [ ] Pending |  |
+| 37 | `src/app/app/dashboards/player/umpire/page.tsx` | 112 | PAGE | [ ] Pending |  |
+| 38 | `src/app/app/dashboards/referee/matches/[tournamentId]/[matchId]/page.tsx` | 390 | PAGE | [ ] Pending |  |
+| 39 | `src/app/app/dashboards/referee/page.tsx` | 143 | PAGE | [ ] Pending |  |
+| 40 | `src/app/app/dashboards/referee/referee.module.css` | 368 | STYLE | [ ] Pending |  |
+| 41 | `src/app/app/dashboards/referee/tournaments/[tournamentId]/page.tsx` | 299 | PAGE | [ ] Pending |  |
+| 42 | `src/app/app/dashboards/referee/tournaments/[tournamentId]/RefereeDispatcherView.tsx` | 170 | COMPONENT | [ ] Pending |  |
+| 43 | `src/app/app/dashboards/referee/tournaments/[tournamentId]/RefereePoolsView.tsx` | 366 | COMPONENT | [ ] Pending |  |
+| 44 | `src/app/app/dashboards/tournaments/[id]/bracket/page.tsx` | 203 | PAGE | [ ] Pending |  |
+| 45 | `src/app/app/dashboards/tournaments/[id]/dispatcher/dispatcher-components.tsx` | 194 | COMPONENT | [ ] Pending |  |
+| 46 | `src/app/app/dashboards/tournaments/[id]/dispatcher/page.tsx` | 160 | PAGE | [ ] Pending |  |
+| 47 | `src/app/app/dashboards/tournaments/[id]/DuringTournamentView.tsx` | 204 | COMPONENT | [ ] Pending |  |
+| 48 | `src/app/app/dashboards/tournaments/[id]/financials/page.tsx` | 263 | PAGE | [ ] Pending |  |
+| 49 | `src/app/app/dashboards/tournaments/[id]/matches/[matchId]/override/page.tsx` | 143 | PAGE | [ ] Pending |  |
+| 50 | `src/app/app/dashboards/tournaments/[id]/matches/[matchId]/score/page.tsx` | 139 | PAGE | [ ] Pending |  |
+| 51 | `src/app/app/dashboards/tournaments/[id]/operations/page.tsx` | 196 | PAGE | [ ] Pending |  |
+| 52 | `src/app/app/dashboards/tournaments/[id]/page.tsx` | 179 | PAGE | [ ] Pending |  |
+| 53 | `src/app/app/dashboards/tournaments/[id]/pools/dnd-components.tsx` | 133 | COMPONENT | [ ] Pending |  |
+| 54 | `src/app/app/dashboards/tournaments/[id]/pools/page.tsx` | 367 | PAGE | [ ] Pending |  |
+| 55 | `src/app/app/dashboards/tournaments/[id]/PostTournamentView.tsx` | 142 | COMPONENT | [ ] Pending |  |
+| 56 | `src/app/app/dashboards/tournaments/[id]/preTournament.module.css` | 36 | STYLE | [ ] Pending |  |
+| 57 | `src/app/app/dashboards/tournaments/[id]/PreTournamentView.tsx` | 112 | COMPONENT | [ ] Pending |  |
+| 58 | `src/app/app/dashboards/tournaments/[id]/settings/page.tsx` | 227 | PAGE | [ ] Pending |  |
+| 59 | `src/app/app/dashboards/tournaments/[id]/staff/page.tsx` | 166 | PAGE | [ ] Pending |  |
+| 60 | `src/app/app/dashboards/tournaments/create/page.tsx` | 316 | PAGE | [ ] Pending |  |
+| 61 | `src/app/app/dashboards/tournaments/marshall/marshall.module.css` | 335 | STYLE | [ ] Pending |  |
+| 62 | `src/app/app/dashboards/tournaments/marshall/page.tsx` | 297 | PAGE | [ ] Pending |  |
+| 63 | `src/app/app/dashboards/validation/page.tsx` | 181 | PAGE | [ ] Pending |  |
+| 64 | `src/app/app/dashboards/validation/validation.module.css` | 118 | STYLE | [ ] Pending |  |
+| 65 | `src/app/app/error.tsx` | 34 | COMPONENT | [ ] Pending |  |
+| 66 | `src/app/app/guides/csv-import/page.tsx` | 95 | PAGE | [ ] Pending |  |
+| 67 | `src/app/app/monitor/page.tsx` | 96 | PAGE | [ ] Pending |  |
+| 68 | `src/app/app/onboarding/page.tsx` | 139 | PAGE | [ ] Pending |  |
+| 69 | `src/app/app/page.tsx` | 45 | PAGE | [ ] Pending |  |
+| 70 | `src/app/app/roles/page.tsx` | 133 | PAGE | [ ] Pending |  |
+| 71 | `src/app/app/sandbox/automaton/page.tsx` | 269 | PAGE | [ ] Pending |  |
+| 72 | `src/app/app/sandbox/broadcaster/output/page.tsx` | 220 | PAGE | [ ] Pending |  |
+| 73 | `src/app/app/sandbox/broadcaster/page.tsx` | 194 | PAGE | [ ] Pending |  |
+| 74 | `src/app/app/sandbox/broadcaster/useBroadcasterState.ts` | 135 | MODULE | [ ] Pending |  |
+| 75 | `src/app/app/sandbox/compliance/page.tsx` | 197 | PAGE | [ ] Pending |  |
+| 76 | `src/app/app/sandbox/delegate/page.tsx` | 259 | PAGE | [ ] Pending |  |
+| 77 | `src/app/app/sandbox/delegate/tournament/[id]/page.tsx` | 218 | PAGE | [ ] Pending |  |
+| 78 | `src/app/app/sandbox/delegate/useDelegateState.ts` | 126 | MODULE | [ ] Pending |  |
+| 79 | `src/app/app/sandbox/director/page.tsx` | 163 | PAGE | [ ] Pending |  |
+| 80 | `src/app/app/sandbox/draws/page.tsx` | 183 | PAGE | [ ] Pending |  |
+| 81 | `src/app/app/sandbox/draws/useDrawState.ts` | 147 | MODULE | [ ] Pending |  |
+| 82 | `src/app/app/sandbox/host/page.tsx` | 99 | PAGE | [ ] Pending |  |
+| 83 | `src/app/app/sandbox/host/tournament/[id]/dispatcher/page.tsx` | 214 | PAGE | [ ] Pending |  |
+| 84 | `src/app/app/sandbox/host/tournament/[id]/DuringTournamentView.tsx` | 187 | COMPONENT | [ ] Pending |  |
+| 85 | `src/app/app/sandbox/host/tournament/[id]/invite/page.tsx` | 78 | PAGE | [ ] Pending |  |
+| 86 | `src/app/app/sandbox/host/tournament/[id]/page.tsx` | 66 | PAGE | [ ] Pending |  |
+| 87 | `src/app/app/sandbox/host/tournament/[id]/pools/page.tsx` | 201 | PAGE | [ ] Pending |  |
+| 88 | `src/app/app/sandbox/host/tournament/[id]/PostTournamentView.tsx` | 149 | COMPONENT | [ ] Pending |  |
+| 89 | `src/app/app/sandbox/host/tournament/[id]/PreTournamentView.tsx` | 373 | COMPONENT | [ ] Pending |  |
+| 90 | `src/app/app/sandbox/host/useSandboxState.ts` | 212 | MODULE | [ ] Pending |  |
+| 91 | `src/app/app/sandbox/layout.tsx` | 266 | LAYOUT | [ ] Pending |  |
+| 92 | `src/app/app/sandbox/marshall/page.tsx` | 133 | PAGE | [ ] Pending |  |
+| 93 | `src/app/app/sandbox/marshall/tournament/[id]/page.tsx` | 259 | PAGE | [ ] Pending |  |
+| 94 | `src/app/app/sandbox/marshall/useMarshallState.ts` | 148 | MODULE | [ ] Pending |  |
+| 95 | `src/app/app/sandbox/monitor/court/page.tsx` | 116 | PAGE | [ ] Pending |  |
+| 96 | `src/app/app/sandbox/monitor/dashboard/page.tsx` | 130 | PAGE | [ ] Pending |  |
+| 97 | `src/app/app/sandbox/network/page.tsx` | 224 | PAGE | [ ] Pending |  |
+| 98 | `src/app/app/sandbox/network/useNetworkState.ts` | 125 | MODULE | [ ] Pending |  |
+| 99 | `src/app/app/sandbox/operations/page.tsx` | 201 | PAGE | [ ] Pending |  |
+| 100 | `src/app/app/sandbox/page.tsx` | 257 | PAGE | [ ] Pending |  |
+| 101 | `src/app/app/sandbox/play6ump/player/page.tsx` | 243 | PAGE | [ ] Pending |  |
+| 102 | `src/app/app/sandbox/play6ump/referee/page.tsx` | 148 | PAGE | [ ] Pending |  |
+| 103 | `src/app/app/sandbox/registration/mock-checkout/route.ts` | 53 | API_ROUTE | [ ] Pending |  |
+| 104 | `src/app/app/sandbox/registration/page.tsx` | 148 | PAGE | [ ] Pending |  |
+| 105 | `src/app/app/sandbox/team/page.tsx` | 159 | PAGE | [ ] Pending |  |
+| 106 | `src/app/app/sandbox/team/tournaments/[id]/page.tsx` | 235 | PAGE | [ ] Pending |  |
+| 107 | `src/app/app/sandbox/tournament/page.tsx` | 169 | PAGE | [ ] Pending |  |
+| 108 | `src/app/app/sandbox/tournament/useTournamentState.ts` | 142 | MODULE | [ ] Pending |  |
+| 109 | `src/app/app/team/profile/page.tsx` | 30 | PAGE | [ ] Pending |  |
+| 110 | `src/app/app/team/profile/profile.module.css` | 8 | STYLE | [ ] Pending |  |
 
 ## `src/app/ (other)` (12 files)
 
 | # | File | Lines | Kind | Status | Notes |
 |---:|---|---:|---|---|---|
-| 1 | `src/app/favicon.ico` | 77 | ICO | [ ] Pending | |
-| 2 | `src/app/global-error.tsx` | 38 | COMPONENT | [ ] Pending | |
-| 3 | `src/app/globals.css` | 81 | STYLE | [ ] Pending | |
-| 4 | `src/app/layout.tsx` | 52 | LAYOUT | [ ] Pending | |
-| 5 | `src/app/manifest.ts` | 20 | MODULE | [ ] Pending | |
-| 6 | `src/app/watch/layout.tsx` | 8 | LAYOUT | [ ] Pending | |
-| 7 | `src/app/watch/page.tsx` | 47 | PAGE | [ ] Pending | |
-| 8 | `src/app/watch/score/[matchId]/page.tsx` | 9 | PAGE | [ ] Pending | |
-| 9 | `src/app/watch/status/page.tsx` | 22 | PAGE | [ ] Pending | |
-| 10 | `src/tests/loops/loop1_telemetry.test.ts` | 32 | TEST | [ ] Pending | |
-| 11 | `src/tests/loops/loop2_treasury.test.ts` | 25 | TEST | [ ] Pending | |
-| 12 | `src/tests/loops/loop3_archival.test.ts` | 23 | TEST | [ ] Pending | |
+| 1 | `src/app/favicon.ico` | 77 | ICO | [ ] Pending |  |
+| 2 | `src/app/global-error.tsx` | 38 | COMPONENT | [ ] Pending |  |
+| 3 | `src/app/globals.css` | 81 | STYLE | [ ] Pending |  |
+| 4 | `src/app/layout.tsx` | 52 | LAYOUT | [ ] Pending |  |
+| 5 | `src/app/manifest.ts` | 20 | MODULE | [ ] Pending |  |
+| 6 | `src/app/watch/layout.tsx` | 8 | LAYOUT | [ ] Pending |  |
+| 7 | `src/app/watch/page.tsx` | 47 | PAGE | [ ] Pending |  |
+| 8 | `src/app/watch/score/[matchId]/page.tsx` | 9 | PAGE | [ ] Pending |  |
+| 9 | `src/app/watch/status/page.tsx` | 22 | PAGE | [ ] Pending |  |
+| 10 | `src/tests/loops/loop1_telemetry.test.ts` | 32 | TEST | [ ] Pending |  |
+| 11 | `src/tests/loops/loop2_treasury.test.ts` | 25 | TEST | [ ] Pending |  |
+| 12 | `src/tests/loops/loop3_archival.test.ts` | 23 | TEST | [ ] Pending |  |
 
 ## `scripts/` (13 files)
 
 | # | File | Lines | Kind | Status | Notes |
 |---:|---|---:|---|---|---|
-| 1 | `scripts/audit_tenant_isolation.js` | 63 | MODULE | [ ] Pending | |
-| 2 | `scripts/backfill-slugs.ts` | 47 | MODULE | [ ] Pending | |
-| 3 | `scripts/check_case_sensitivity.js` | 67 | MODULE | [ ] Pending | |
-| 4 | `scripts/eslint-plugin-tennis.mjs` | 66 | MODULE | [ ] Pending | |
-| 5 | `scripts/list-tournaments.ts` | 27 | MODULE | [ ] Pending | |
-| 6 | `scripts/seed-broadcaster.ts` | 30 | MODULE | [ ] Pending | |
-| 7 | `scripts/seed-extra-roles.ts` | 35 | MODULE | [ ] Pending | |
-| 8 | `scripts/seed-manager.ts` | 34 | MODULE | [ ] Pending | |
-| 9 | `scripts/simulate-knockout-only.ts` | 108 | MODULE | [ ] Pending | |
-| 10 | `scripts/simulate-live-actors.ts` | 198 | MODULE | [ ] Pending | |
-| 11 | `scripts/simulate-multi-category.ts` | 136 | MODULE | [ ] Pending | |
-| 12 | `scripts/simulate-tournament.ts` | 228 | MODULE | [ ] Pending | |
-| 13 | `scripts/test-api.ts` | 26 | MODULE | [ ] Pending | |
+| 1 | `scripts/audit_tenant_isolation.js` | 63 | MODULE | [ ] Pending |  |
+| 2 | `scripts/backfill-slugs.ts` | 47 | MODULE | [ ] Pending |  |
+| 3 | `scripts/check_case_sensitivity.js` | 67 | MODULE | [ ] Pending |  |
+| 4 | `scripts/eslint-plugin-tennis.mjs` | 66 | MODULE | [ ] Pending |  |
+| 5 | `scripts/list-tournaments.ts` | 27 | MODULE | [ ] Pending |  |
+| 6 | `scripts/seed-broadcaster.ts` | 30 | MODULE | [ ] Pending |  |
+| 7 | `scripts/seed-extra-roles.ts` | 35 | MODULE | [ ] Pending |  |
+| 8 | `scripts/seed-manager.ts` | 34 | MODULE | [ ] Pending |  |
+| 9 | `scripts/simulate-knockout-only.ts` | 108 | MODULE | [ ] Pending |  |
+| 10 | `scripts/simulate-live-actors.ts` | 198 | MODULE | [ ] Pending |  |
+| 11 | `scripts/simulate-multi-category.ts` | 136 | MODULE | [ ] Pending |  |
+| 12 | `scripts/simulate-tournament.ts` | 228 | MODULE | [ ] Pending |  |
+| 13 | `scripts/test-api.ts` | 26 | MODULE | [ ] Pending |  |
 

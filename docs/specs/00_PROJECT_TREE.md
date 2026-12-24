@@ -1,7 +1,7 @@
 # Tennis Suite — Project Tree
 
-> Regenerated on 2026-12-24 on branch `work/reconciled-latest` (excludes `node_modules/`, `.next/`, `.git/`, and local `.env` files).
-> Total: **494 directories**, **884 files**.
+> Regenerated on 2026-12-24 on branch `audit/leaf-nodes` (excludes `node_modules/`, `.next/`, `.git/`, and local `.env` files).
+> Total: **476 directories**, **847 files**.
 
 ```text
 tennis-suite/
@@ -9,6 +9,50 @@ tennis-suite/
 │   └── workflows/
 │       └── ci.yml
 ├── docs/
+│   ├── archive/
+│   │   ├── infrastructure/
+│   │   │   ├── documentation.md
+│   │   │   ├── log.md
+│   │   │   └── task_list.md
+│   │   ├── integration/
+│   │   │   ├── host_onboarding_factory_notes.md
+│   │   │   ├── README.md
+│   │   │   ├── sorting_hat_pipeline_notes.md
+│   │   │   ├── stage_10_notes.md
+│   │   │   ├── stage_11_notes.md
+│   │   │   ├── stage_12_notes.md
+│   │   │   ├── stage_13_notes.md
+│   │   │   ├── stage_15_notes.md
+│   │   │   ├── stage_2_notes.md
+│   │   │   ├── stage_3_notes.md
+│   │   │   ├── stage_4_notes.md
+│   │   │   ├── stage_5_notes.md
+│   │   │   ├── stage_6_notes.md
+│   │   │   ├── stage_7_notes.md
+│   │   │   ├── stage_8_notes.md
+│   │   │   ├── stage_9_notes.md
+│   │   │   ├── subdomain_architecture.md
+│   │   │   └── tasks.md
+│   │   ├── walkthroughs/
+│   │   │   └── 2026-08-05/
+│   │   │       ├── frontend_integration_fixes.md
+│   │   │       └── walkthrough-settings-player-management.md
+│   │   ├── walkthroughs-2026-07-21/
+│   │   │   ├── advanced_registration_lifecycle_and_pooling.md
+│   │   │   ├── caching_and_write_buffering.md
+│   │   │   ├── CSV_Import_Walkthrough.md
+│   │   │   ├── dynamic_pool_management_and_knockout_drafting.md
+│   │   │   ├── match_dispatcher_calendar.md
+│   │   │   ├── match_generation_iteration_loop.md
+│   │   │   ├── Revenue_Auditing_Walkthrough.md
+│   │   │   ├── Scalable_Batch_Ingestion_Walkthrough.md
+│   │   │   ├── sideways_scenarios.md
+│   │   │   ├── tournament_factory_and_registration_fixes.md
+│   │   │   └── tournament_pre_management_flow_and_staffing.md
+│   │   ├── BACKLOG.md
+│   │   ├── DOCS_AND_CLEANUP_SUMMARY.md
+│   │   ├── implementation_plan.md
+│   │   └── smartwatch.md
 │   ├── blog/
 │   │   ├── 2021-08-26-welcome/
 │   │   │   ├── docusaurus-plushie-banner.jpeg
@@ -336,32 +380,7 @@ tennis-suite/
 │   ├── README.md
 │   ├── sidebars.ts
 │   └── tsconfig.json
-├── infrastructure/
-│   ├── suite/
-│   ├── documentation.md
-│   ├── log.md
-│   └── task_list.md
-├── integration/
-│   ├── host_onboarding_factory_notes.md
-│   ├── README.md
-│   ├── sorting_hat_pipeline_notes.md
-│   ├── stage_10_notes.md
-│   ├── stage_11_notes.md
-│   ├── stage_12_notes.md
-│   ├── stage_13_notes.md
-│   ├── stage_15_notes.md
-│   ├── stage_2_notes.md
-│   ├── stage_3_notes.md
-│   ├── stage_4_notes.md
-│   ├── stage_5_notes.md
-│   ├── stage_6_notes.md
-│   ├── stage_7_notes.md
-│   ├── stage_8_notes.md
-│   ├── stage_9_notes.md
-│   ├── subdomain_architecture.md
-│   └── tasks.md
 ├── prisma/
-│   ├── dev.db
 │   ├── schema.prisma
 │   ├── seed.ts
 │   └── seed-referee.ts
@@ -382,8 +401,6 @@ tennis-suite/
 │   ├── sw.js
 │   ├── vercel.svg
 │   └── window.svg
-├── scratch/
-│   └── create-referee.js
 ├── scripts/
 │   ├── audit_tenant_isolation.js
 │   ├── backfill-slugs.ts
@@ -1163,8 +1180,10 @@ tennis-suite/
 │   ├── lib/
 │   │   ├── auth/
 │   │   │   ├── __tests__/
+│   │   │   │   ├── rbac.test.ts
 │   │   │   │   └── require-auth.test.ts
 │   │   │   ├── password.ts
+│   │   │   ├── rbac.ts
 │   │   │   └── require-auth.ts
 │   │   ├── cache/
 │   │   │   └── tournament.ts
@@ -1277,71 +1296,8 @@ tennis-suite/
 │   │       ├── loop1_telemetry.test.ts
 │   │       ├── loop2_treasury.test.ts
 │   │       └── loop3_archival.test.ts
-│   ├── middleware.ts
-│   └── proxy.ts.bak
-├── unused/
-│   ├── assign_player.ts
-│   ├── create_test_users.ts
-│   ├── fix_offline_version.ts
-│   ├── generate_token.ts
-│   ├── get_users.ts
-│   ├── golden_loop_test.mjs
-│   ├── layer_check.ts
-│   ├── page.backup.tsx
-│   ├── promote_match.ts
-│   ├── refactor_prisma.js
-│   ├── seed.ts
-│   ├── seed_test_data.js
-│   ├── set_pwd.ts
-│   └── write_host_page.py
-├── walkthroughs/
-│   └── 2026-08-05/
-│       ├── frontend_integration_fixes.md
-│       └── walkthrough-settings-player-management.md
-├── walkthroughs-2026-07-21/
-│   ├── advanced_registration_lifecycle_and_pooling.md
-│   ├── caching_and_write_buffering.md
-│   ├── CSV_Import_Walkthrough.md
-│   ├── dynamic_pool_management_and_knockout_drafting.md
-│   ├── match_dispatcher_calendar.md
-│   ├── match_generation_iteration_loop.md
-│   ├── Revenue_Auditing_Walkthrough.md
-│   ├── Scalable_Batch_Ingestion_Walkthrough.md
-│   ├── sideways_scenarios.md
-│   ├── tournament_factory_and_registration_fixes.md
-│   └── tournament_pre_management_flow_and_staffing.md
+│   └── middleware.ts
 ├── watch-app/
-│   ├── .gradle/
-│   │   ├── 8.9/
-│   │   │   ├── checksums/
-│   │   │   │   ├── checksums.lock
-│   │   │   │   ├── md5-checksums.bin
-│   │   │   │   └── sha1-checksums.bin
-│   │   │   ├── dependencies-accessors/
-│   │   │   │   └── gc.properties
-│   │   │   ├── executionHistory/
-│   │   │   │   └── executionHistory.lock
-│   │   │   ├── fileChanges/
-│   │   │   │   └── last-build.bin
-│   │   │   ├── fileHashes/
-│   │   │   │   └── fileHashes.lock
-│   │   │   └── gc.properties
-│   │   ├── 9.2.0/
-│   │   │   ├── checksums/
-│   │   │   │   ├── checksums.lock
-│   │   │   │   ├── md5-checksums.bin
-│   │   │   │   └── sha1-checksums.bin
-│   │   │   ├── fileChanges/
-│   │   │   │   └── last-build.bin
-│   │   │   ├── fileHashes/
-│   │   │   │   ├── fileHashes.bin
-│   │   │   │   └── fileHashes.lock
-│   │   │   └── gc.properties
-│   │   ├── buildOutputCleanup/
-│   │   │   ├── buildOutputCleanup.lock
-│   │   │   └── cache.properties
-│   │   └── vcs-1/
-│   │       └── gc.properties
 │   ├── app/
 │   │   ├── src/
 │   │   │   └── main/
@@ -1352,22 +1308,14 @@ tennis-suite/
 │   │   │       │               └── MainActivity.kt
 │   │   │       └── AndroidManifest.xml
 │   │   └── build.gradle.kts
-│   ├── build/
-│   │   └── reports/
-│   │       └── problems/
-│   │           └── problems-report.html
 │   ├── build.gradle.kts
 │   └── settings.gradle.kts
 ├── .env.example
 ├── .gitignore
 ├── AGENTS.md
-├── BACKLOG.md
 ├── CLAUDE.md
-├── dev.db
 ├── docker-compose.yml
-├── DOCS_AND_CLEANUP_SUMMARY.md
 ├── eslint.config.mjs
-├── implementation_plan.md
 ├── next.config.ts
 ├── next-env.d.ts
 ├── package.json
@@ -1376,9 +1324,6 @@ tennis-suite/
 ├── README.md
 ├── sentry.client.config.ts
 ├── sentry.server.config.ts
-├── smartwatch
-├── test-api.js
-├── test-mail.ts
 ├── tsconfig.json
 ├── tsconfig.tsbuildinfo
 ├── vercel.json

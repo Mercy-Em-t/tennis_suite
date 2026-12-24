@@ -1,3 +1,0 @@
-{
-  "/api/tournaments/[id]/calculate-standings/route": "app/api/tournaments/[id]/calculate-standings/route.js"
-}

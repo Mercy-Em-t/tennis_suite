@@ -1,6 +1,11 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { verifyToken } from '@/lib/auth';
+import {
+  isDashboardAllowed,
+  normalizeRole,
+  resolveFallbackPath,
+} from '@/lib/auth/rbac';
 import { isSandboxEnabled } from '@/lib/sandbox/gate';
 
 // Helper to record audit logs via the edge-compatible API route
@@ -21,6 +26,7 @@ async function logUnauthorizedAccess(req: NextRequest, role: string, sub: string
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(auditPayload),
+      signal: AbortSignal.timeout(1500),
     });
   } catch (error) {
     console.warn('[Middleware] Failed to log unauthorized access:', error);
@@ -96,13 +102,10 @@ export async function middleware(req: NextRequest) {
       return NextResponse.redirect(loginUrl, { status: 303 });
     }
 
-    // Determine Role
-    let role = 'PLAYER';
-    if (payload.context?.activeRole) {
-      role = payload.context.activeRole.toLowerCase();
-    } else if (payload.roles && payload.roles.length > 0) {
-      role = payload.roles[0].toLowerCase();
-    }
+    // Determine normalized Role
+    const role = normalizeRole(
+      payload.context?.activeRole || payload.roles?.[0]
+    );
     
     // RBAC Routing Checks
     let requestedDashboard = '';
@@ -115,45 +118,12 @@ export async function middleware(req: NextRequest) {
       requestedDashboard = 'referee';
     }
 
-    if (requestedDashboard) {
-      let isAllowed = false;
-
-      if (requestedDashboard === 'tournaments') {
-        isAllowed = true;
-      } else if (role === 'admin') {
-        isAllowed = true;
-      } else if (role === 'host') {
-        if (requestedDashboard === 'host' || requestedDashboard === 'player') isAllowed = true;
-      } else if (role === 'player') {
-        if (requestedDashboard === 'player' || requestedDashboard === 'host') isAllowed = true;
-      } else if (role === 'referee' || role === 'umpire') {
-        if (requestedDashboard === 'referee' || requestedDashboard === 'player' || requestedDashboard === 'umpire') isAllowed = true;
-      } else if (role === 'marshall') {
-        if (requestedDashboard === 'marshall' || requestedDashboard === 'player') isAllowed = true;
-      } else if (role === 'director' || role === 'delegate') {
-        if (requestedDashboard === 'director' || requestedDashboard === 'player' || requestedDashboard === 'delegate') isAllowed = true;
-      } else if (role === 'broadcast' || role === 'broadcaster' || role === 'network') {
-        if (requestedDashboard === 'broadcast' || requestedDashboard === 'broadcaster' || requestedDashboard === 'network' || requestedDashboard === 'player') isAllowed = true;
-      } else if (role === 'monitor') {
-        if (requestedDashboard === 'monitor' || requestedDashboard === 'player') isAllowed = true;
-      } else if (role === 'manager') {
-        if (requestedDashboard === 'manager') isAllowed = true;
-      }
-
-      if (!isAllowed) {
-        await logUnauthorizedAccess(req, role, payload.sub);
-        // Special redirect for referee due to Gate 2 policy
-        let fallbackPath = `/app/dashboards/${role}`;
-        if (role === 'referee') {
-          fallbackPath = '/referee';
-        } else if (role === 'broadcast' || role === 'network') {
-          fallbackPath = '/app/dashboards/broadcaster';
-        }
-        
-        const fallbackUrl = new URL(fallbackPath, req.url);
-        fallbackUrl.searchParams.set('error', 'forbidden');
-        return NextResponse.redirect(fallbackUrl, { status: 303 });
-      }
+    if (requestedDashboard && !isDashboardAllowed(role, requestedDashboard)) {
+      await logUnauthorizedAccess(req, role, payload.sub);
+      const fallbackPath = resolveFallbackPath(role);
+      const fallbackUrl = new URL(fallbackPath, req.url);
+      fallbackUrl.searchParams.set('error', 'forbidden');
+      return NextResponse.redirect(fallbackUrl, { status: 303 });
     }
   }
 
