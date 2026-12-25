@@ -23,7 +23,7 @@ export default function GlobalError({
             <div style={{ fontSize: '3rem', marginBottom: '16px' }}>💥</div>
             <h1 style={{ color: '#fff', fontSize: '1.5rem', marginBottom: '16px' }}>Something went wrong!</h1>
             <p style={{ color: '#8b949e', marginBottom: '32px', lineHeight: 1.5 }}>
-              A critical error occurred while rendering this page. We've logged this incident. 
+              A critical error occurred while rendering this page. We&apos;ve logged this incident. 
             </p>
             <div style={{ display: 'flex', gap: '16px', justifyContent: 'center' }}>
               <Button variant="primary" onClick={() => reset()}>

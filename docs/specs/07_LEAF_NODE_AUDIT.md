@@ -578,14 +578,14 @@
 | # | File | Lines | Kind | Status | Notes |
 |---:|---|---:|---|---|---|
 | 1 | `src/app/favicon.ico` | 77 | ICO | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 2 | `src/app/global-error.tsx` | 38 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 2 | `src/app/global-error.tsx` | 38 | COMPONENT | [x] REFACTOR | Done (Domain 9): escaped `We&apos;ve` entity; 0 lint warnings. |
 | 3 | `src/app/globals.css` | 81 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 4 | `src/app/layout.tsx` | 52 | LAYOUT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 5 | `src/app/manifest.ts` | 20 | MODULE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 6 | `src/app/watch/layout.tsx` | 8 | LAYOUT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 7 | `src/app/watch/page.tsx` | 47 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 5 | `src/app/manifest.ts` | 20 | MODULE | [x] REFACTOR | Done (Domain 9): updated branding to Tennis Suite, fixed `start_url` → `/app/dashboards/referee`, fixed missing icon → `/icons/icon.svg`. |
+| 6 | `src/app/watch/layout.tsx` | 8 | LAYOUT | [x] REFACTOR | Done (Domain 9): added server-side `auth_token` & official-role gate protecting all `/watch/*` routes. |
+| 7 | `src/app/watch/page.tsx` | 47 | PAGE | [x] REFACTOR | Done (Domain 9): added `force-dynamic`, removed `any` where-clause, prefers active/scheduled matches. |
 | 8 | `src/app/watch/score/[matchId]/page.tsx` | 9 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 9 | `src/app/watch/status/page.tsx` | 22 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 9 | `src/app/watch/status/page.tsx` | 22 | PAGE | [x] REFACTOR | Done (Domain 9): replaced hardcoded mock `"8 matches active"` with live `prisma.match.count` telemetry + `force-dynamic`. |
 | 10 | `src/tests/loops/loop1_telemetry.test.ts` | 32 | TEST | [x] DELETE | Done (Domain 10): hard-coded stub duplicate removed; canonical test lives in `src/lib/engine/__tests__/`. |
 | 11 | `src/tests/loops/loop2_treasury.test.ts` | 25 | TEST | [x] DELETE | Done (Domain 10): hard-coded stub duplicate removed; canonical test lives in `src/lib/engine/__tests__/`. |
 | 12 | `src/tests/loops/loop3_archival.test.ts` | 23 | TEST | [x] DELETE | Done (Domain 10): hard-coded stub duplicate removed; canonical test lives in `src/lib/engine/__tests__/`. |

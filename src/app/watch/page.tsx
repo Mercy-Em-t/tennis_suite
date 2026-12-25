@@ -1,19 +1,27 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 
+export const dynamic = "force-dynamic";
+
 export default async function WatchHome(props: { searchParams: Promise<{ tournamentId?: string }> }) {
   const searchParams = await props.searchParams;
   const tournamentId = searchParams.tournamentId;
 
-  const whereClause: any = {};
+  const whereClause: { tournamentId?: string } = {};
   if (tournamentId) whereClause.tournamentId = tournamentId;
 
-  // Fetch a match to score for the demo
-  const match = await prisma.match.findFirst({
-    where: whereClause,
-    orderBy: { createdAt: "desc" },
-    include: { teamA: true, teamB: true }
-  });
+  // Prefer active/scheduled matches, falling back to the latest match
+  const match =
+    (await prisma.match.findFirst({
+      where: { ...whereClause, status: { in: ["IN_PROGRESS", "SCHEDULED"] } },
+      orderBy: { createdAt: "desc" },
+      include: { teamA: true, teamB: true },
+    })) ??
+    (await prisma.match.findFirst({
+      where: whereClause,
+      orderBy: { createdAt: "desc" },
+      include: { teamA: true, teamB: true },
+    }));
 
   return (
     <div className="flex flex-col items-center justify-center space-y-4 w-full h-full text-center">
