@@ -2,6 +2,7 @@ import { prisma } from '@/lib/prisma';
 import { NextResponse } from 'next/server';
 
 import { verifyToken } from '@/lib/auth';
+import { isSandboxEnabled } from '@/lib/sandbox/gate';
 
 
 
@@ -17,7 +18,7 @@ export async function GET(request: Request, props: { params: Promise<{ id: strin
     const payload = await verifyToken(token);
     if (!payload || !payload.sub) return NextResponse.json({ error: 'Invalid Token' }, { status: 401 });
 
-    if (params.id.startsWith('mock-sandbox-')) {
+    if (params.id.startsWith('mock-sandbox-') && isSandboxEnabled()) {
       const mockType = params.id.replace('mock-sandbox-', '');
       const scheduleMap: Record<string, any[]> = {
         'pools': [

@@ -1,7 +1,9 @@
+import { cookies } from 'next/headers';
 import { prisma } from '@/lib/prisma';
 import { NextResponse } from 'next/server';
-
-import { requireAuth, requireTournamentAccess } from '@/lib/auth/require-auth';
+import { verifyToken } from '@/lib/auth';
+import { parseJsonBody } from '@/lib/http/parse-json';
+import { MatchStatusSchema } from '@/lib/schemas';
 import { logger } from '@/lib/logger';
 
 
@@ -9,15 +11,25 @@ import { logger } from '@/lib/logger';
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string, matchId: string }> }) {
   try {
     const { id, matchId } = await params;
-    
-    const { status, winnerId, scoreState } = await request.json();
 
-    // Custom RBAC Logic to allow PLAYER_UMP
-    const cookieStore = await require('next/headers').cookies();
+    // Custom RBAC Logic to allow PLAYER_UMP (static ESM imports)
+    const cookieStore = await cookies();
     const token = cookieStore.get('auth_token')?.value;
     if (!token) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    const payload = await require('@/lib/auth').verifyToken(token);
+    const payload = await verifyToken(token);
     if (!payload) return NextResponse.json({ error: 'Invalid Token' }, { status: 401 });
+
+    const bodyResult = await parseJsonBody<Record<string, any>>(request);
+    if (!bodyResult.ok) return bodyResult.response;
+    const { status, winnerId, scoreState } =
+      bodyResult.data && typeof bodyResult.data === 'object' ? bodyResult.data : {};
+
+    if (status !== undefined) {
+      const parsedStatus = MatchStatusSchema.safeParse(status);
+      if (!parsedStatus.success) {
+        return NextResponse.json({ error: 'Invalid match status.' }, { status: 400 });
+      }
+    }
 
     const matchToVerify = await prisma.match.findFirst({
       where: { id: matchId, tournamentId: id }
@@ -25,20 +37,45 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
 
     if (!matchToVerify) return NextResponse.json({ error: 'Match not found' }, { status: 404 });
 
-    // Authorization Matrix
+    // Contextual Authorization Matrix (tenant-scoped)
     let authorized = false;
-    if (payload.roles.includes('HOST') || payload.roles.includes('REFEREE')) {
-      // Could still verify tournament access for extra safety, but skipping for brevity
-      authorized = true; 
-    } else if (payload.roles.includes('PLAYER')) {
+    if (payload.roles.includes('ADMIN')) {
+      authorized = true;
+    } else if (payload.roles.includes('HOST')) {
+      const owned = await prisma.tournament.findFirst({
+        where: { id, hostId: payload.sub },
+        select: { id: true },
+      });
+      if (owned) authorized = true;
+    }
+    if (!authorized && (payload.roles.includes('REFEREE') || payload.roles.includes('ADMIN'))) {
+      const staff = await prisma.staff.findFirst({
+        where: {
+          userId: payload.sub,
+          tournamentId: id,
+          status: 'APPROVED',
+          role: { in: ['REFEREE', 'ADMIN'] },
+        },
+        select: { id: true },
+      });
+      if (staff) authorized = true;
+    }
+    if (!authorized && matchToVerify.umpireId === payload.sub) {
       // The Player-Ump Security Bridge
-      if (matchToVerify.umpireId === payload.sub) {
-        authorized = true;
-      }
+      authorized = true;
     }
 
     if (!authorized) {
-      return NextResponse.json({ error: 'Forbidden. Not the designated umpire.' }, { status: 403 });
+      return NextResponse.json({ error: 'Forbidden. Not authorized to score this match.' }, { status: 403 });
+    }
+
+    if (winnerId !== undefined && winnerId !== null) {
+      if (winnerId !== matchToVerify.teamAId && winnerId !== matchToVerify.teamBId) {
+        return NextResponse.json(
+          { error: 'winnerId must match one of the teams in this match.' },
+          { status: 400 }
+        );
+      }
     }
 
     await prisma.$transaction(async (tx) => {
@@ -66,8 +103,8 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
         }
       });
 
-      // 1.5 Give XP if match just completed
-      if (status === 'COMPLETED' && winnerId) {
+      // 1.5 Give XP strictly on the first transition into COMPLETED (no infinite XP farming)
+      if (status === 'COMPLETED' && matchToVerify.status !== 'COMPLETED' && winnerId) {
         // Winner gets +10 XP, Loser gets +2 XP
         const loserId = winnerId === updatedMatch.teamAId ? updatedMatch.teamBId : updatedMatch.teamAId;
         
@@ -104,7 +141,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
         if (pool) {
           // Check if all matches in this pool are completed
           const poolMatches = await tx.match.findMany({
-            where: { poolId: updatedMatch.poolId }
+            where: { poolId: updatedMatch.poolId, tournamentId: id }
           });
 
           const allCompleted = poolMatches.every(m => m.status === 'COMPLETED');

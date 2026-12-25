@@ -2,6 +2,7 @@ import { prisma } from '@/lib/prisma';
 import { NextResponse } from 'next/server';
 import { verifyToken } from '@/lib/auth';
 import { generateUniqueSlug } from '@/lib/slug';
+import { parseJsonBody } from '@/lib/http/parse-json';
 
 export async function GET(request: Request, props: { params: Promise<{ id: string }> }) {
   try {
@@ -40,7 +41,11 @@ export async function GET(request: Request, props: { params: Promise<{ id: strin
           include: { referee: true, marshall: true }
         },
         staff: {
-          include: { user: true }
+          include: {
+            user: {
+              select: { id: true, name: true, email: true, role: true, avatarUrl: true },
+            },
+          },
         },
         pools: {
           include: { poolTeams: { include: { team: true } } }
@@ -101,7 +106,9 @@ export async function PATCH(request: Request, props: { params: Promise<{ id: str
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const body = await request.json();
+    const bodyResult = await parseJsonBody<Record<string, any>>(request);
+    if (!bodyResult.ok) return bodyResult.response;
+    const body = bodyResult.data && typeof bodyResult.data === 'object' ? bodyResult.data : {};
 
     // Resolve tournament by slug or cuid
     const existing = await prisma.tournament.findFirst({
@@ -122,7 +129,10 @@ export async function PATCH(request: Request, props: { params: Promise<{ id: str
     }
 
     // Freeze mutations if archived (unless an ADMIN is explicitly unlocking it)
-    if (existing.lifecyclePhase === 'ARCHIVED' && body.lifecyclePhase !== 'POST_TOURNAMENT') {
+    if (
+      existing.lifecyclePhase === 'ARCHIVED' &&
+      !(isGlobalAdmin && body.lifecyclePhase === 'POST_TOURNAMENT')
+    ) {
       return NextResponse.json({ error: 'This tournament is archived and read-only.' }, { status: 403 });
     }
 

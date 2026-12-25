@@ -99,7 +99,7 @@ describe('Algorithm Processing Engine Integration Tests', () => {
         const tx = {
           court: { findUnique: vi.fn().mockResolvedValue({ id: 'C1', tournamentId: 'tourney1', status: 'AVAILABLE' }) },
           match: { 
-            findUnique: vi.fn().mockResolvedValue({ id: 'M1', status: 'SCHEDULED', teamAId: 'T1', teamBId: 'T2' }),
+            findUnique: vi.fn().mockResolvedValue({ id: 'M1', tournamentId: 'tourney1', status: 'SCHEDULED', teamAId: 'T1', teamBId: 'T2' }),
             findMany: vi.fn().mockResolvedValue([{ id: 'M2', status: 'IN_PROGRESS' }]) 
           },
           team: {

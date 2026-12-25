@@ -3,8 +3,10 @@ import { NextResponse } from 'next/server';
 import { signToken } from '@/lib/auth';
 
 const mockRequireTournamentAccess = vi.fn();
+const mockRequireAuth = vi.fn();
 vi.mock('@/lib/auth/require-auth', () => ({
   requireTournamentAccess: (...args: any[]) => mockRequireTournamentAccess(...args),
+  requireAuth: (...args: any[]) => mockRequireAuth(...args),
 }));
 
 vi.mock('@/lib/prisma', () => ({
@@ -44,6 +46,7 @@ describe('tournament API security hardening (Batch 5B)', () => {
     mockRequireTournamentAccess.mockResolvedValue(
       NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     );
+    mockRequireAuth.mockResolvedValue({ id: 'player-1', role: 'PLAYER' });
   });
 
   afterEach(() => {
@@ -124,12 +127,17 @@ describe('tournament API security hardening (Batch 5B)', () => {
     delete process.env.STRIPE_SECRET_KEY;
     (process.env as Record<string, string>).NODE_ENV = 'production';
 
-    (prisma.tournament.findUnique as any).mockResolvedValue({ id: 'tour-1', name: 'Open' });
+    (prisma.tournament.findUnique as any).mockResolvedValue({
+      id: 'tour-1',
+      name: 'Open',
+      registrationFee: 50,
+    });
     (prisma.team.findUnique as any).mockResolvedValue({
       id: 'team-1',
       tournamentId: 'tour-1',
       franchiseName: 'Alpha',
       paymentStatus: 'PENDING_PAYMENT',
+      players: [{ id: 'player-1' }],
     });
 
     const req = new Request('http://localhost/api/tournaments/tour-1/checkout', {

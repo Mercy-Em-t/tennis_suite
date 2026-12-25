@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 import { requireTournamentAccess } from '@/lib/auth/require-auth';
 import { matchEventEmitter } from '@/lib/eventEmitter';
 import { logger } from '@/lib/logger';
+import { parseJsonBody } from '@/lib/http/parse-json';
 
 export async function POST(request: Request, props: { params: Promise<{ id: string }> }) {
   try {
@@ -10,7 +11,10 @@ export async function POST(request: Request, props: { params: Promise<{ id: stri
     const authResult = await requireTournamentAccess(params.id, ['MARSHALL', 'REFEREE', 'ADMIN']);
     if (authResult instanceof NextResponse) return authResult;
 
-    const { matchId, courtId } = await request.json();
+    const bodyResult = await parseJsonBody<Record<string, any>>(request);
+    if (!bodyResult.ok) return bodyResult.response;
+    const { matchId, courtId } =
+      bodyResult.data && typeof bodyResult.data === 'object' ? bodyResult.data : {};
 
     if (!matchId || !courtId) {
       return NextResponse.json({ error: 'Missing matchId or courtId' }, { status: 400 });
@@ -36,7 +40,11 @@ export async function POST(request: Request, props: { params: Promise<{ id: stri
         where: { id: matchId }
       });
 
-      if (!targetMatch || !['SCHEDULED', 'PENDING'].includes(targetMatch.status)) {
+      if (!targetMatch || targetMatch.tournamentId !== params.id) {
+        throw new Error('Invalid match for this tournament');
+      }
+
+      if (!['SCHEDULED', 'PENDING'].includes(targetMatch.status)) {
         throw new Error('Target match must be in PENDING or SCHEDULED state to be dispatched.');
       }
 
@@ -91,9 +99,9 @@ export async function POST(request: Request, props: { params: Promise<{ id: stri
       _court_status: result.court.status
     });
 
-    // Fire Phase 4.3 Automated Alert for Referee PWA
-    const origin = request.headers.get('origin') || 'https://sports.tmsavannah.com';
-    fetch(`${origin}/api/notifications/push`, {
+    // Fire Phase 4.3 Automated Alert for Referee PWA (trusted server origin, prevents SSRF)
+    const appBaseUrl = (process.env.NEXT_PUBLIC_APP_URL || 'https://sports.tmsavannah.com').replace(/\/+$/, '');
+    fetch(`${appBaseUrl}/api/notifications/push`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

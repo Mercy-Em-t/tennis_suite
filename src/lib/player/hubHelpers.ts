@@ -53,9 +53,12 @@ export function getXpLevel(xp: number) {
       break;
     }
   }
-  const progress = Math.min(
-    ((xp - prevThreshold) / (nextThreshold - prevThreshold)) * 100,
-    100
+  const progress = Math.max(
+    0,
+    Math.min(
+      ((xp - prevThreshold) / (nextThreshold - prevThreshold)) * 100,
+      100
+    )
   );
   return { level, nextThreshold, prevThreshold, progress };
 }
@@ -121,25 +124,31 @@ export function filterDiscoverTournaments(
   filters: DiscoverFilters,
   now: Date = new Date()
 ): UpcomingTournamentItem[] {
+  const categoryFilter = filters.category.trim().toLowerCase();
+  const locationFilter = filters.location.trim().toLowerCase();
+  const dateFilter = filters.date.trim();
+
   return tournaments.filter((t) => {
-    if (filters.category && t.categories) {
-      if (!t.categories.toLowerCase().includes(filters.category.toLowerCase())) {
+    if (categoryFilter) {
+      if (!t.categories || !t.categories.toLowerCase().includes(categoryFilter)) {
         return false;
       }
     }
-    if (filters.location && t.location) {
-      if (!t.location.toLowerCase().includes(filters.location.toLowerCase())) {
+    if (locationFilter) {
+      if (!t.location || !t.location.toLowerCase().includes(locationFilter)) {
         return false;
       }
     }
-    if (filters.date && t.startDate) {
+    if (dateFilter) {
+      if (!t.startDate) return false;
       const tournamentDate = new Date(t.startDate);
-      if (filters.date === 'today') {
-        if (tournamentDate.toDateString() !== now.toDateString()) return false;
-      } else if (filters.date === 'this_week') {
+      if (Number.isNaN(tournamentDate.getTime())) return false;
+      if (dateFilter === 'today') {
+        if (tournamentDate.toISOString().slice(0, 10) !== now.toISOString().slice(0, 10)) return false;
+      } else if (dateFilter === 'this_week') {
         const diffTime = tournamentDate.getTime() - now.getTime();
         if (diffTime < 0 || diffTime > 7 * 24 * 60 * 60 * 1000) return false;
-      } else if (filters.date === 'this_month') {
+      } else if (dateFilter === 'this_month') {
         if (
           tournamentDate.getMonth() !== now.getMonth() ||
           tournamentDate.getFullYear() !== now.getFullYear()

@@ -2,6 +2,7 @@ import { prisma } from '@/lib/prisma';
 import { NextResponse } from 'next/server';
 import { requireTournamentAccess } from '@/lib/auth/require-auth';
 import { sendRawEmail } from '@/lib/mail/dispatch';
+import { escapeHtml } from '@/lib/schemas';
 
 export async function POST(request: Request, props: { params: Promise<{ id: string }> }) {
   try {
@@ -47,20 +48,24 @@ export async function POST(request: Request, props: { params: Promise<{ id: stri
     });
 
     // Send real email to host
-    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://sports.tmsavannah.com';
+    const origin = (process.env.NEXT_PUBLIC_APP_URL || 'https://sports.tmsavannah.com').replace(/\/+$/, '');
     const registerLink = `${origin}/tournaments/${tournament.slug || tournament.id}/register`;
-    const staffLink = `${origin}/tournaments/${tournament.slug || tournament.id}/apply-staff`;
+    const staffLink = `${origin}/tournaments/${tournament.slug || tournament.id}/staff/apply`;
 
     const hostEmail = tournament.contactEmail || tournament.host?.email;
     if (hostEmail) {
+      const safeName = escapeHtml(tournament.name);
+      const safeLocation = escapeHtml(tournament.location || '');
+      const safeFormat = escapeHtml(tournament.formatType || '');
+      const safeSubjectName = tournament.name.replace(/[\r\n]+/g, ' ');
       const html = `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; color: #333;">
-          <h2 style="color: #2e7d32;">🚀 Tournament Launched: ${tournament.name}</h2>
-          <p>Congratulations! Your tournament <strong>"${tournament.name}"</strong> is now LIVE.</p>
+          <h2 style="color: #2e7d32;">🚀 Tournament Launched: ${safeName}</h2>
+          <p>Congratulations! Your tournament <strong>"${safeName}"</strong> is now LIVE.</p>
           <ul>
-            <li><strong>Location:</strong> ${tournament.location}</li>
+            <li><strong>Location:</strong> ${safeLocation}</li>
             <li><strong>Dates:</strong> ${tournament.startDate?.toISOString().split('T')[0]} to ${tournament.endDate?.toISOString().split('T')[0]}</li>
-            <li><strong>Format:</strong> ${tournament.formatType}</li>
+            <li><strong>Format:</strong> ${safeFormat}</li>
           </ul>
           <hr style="border: 1px solid #eee; margin: 20px 0;" />
           <p><strong>Share this Magic Link with players to register:</strong></p>
@@ -73,7 +78,7 @@ export async function POST(request: Request, props: { params: Promise<{ id: stri
 
       sendRawEmail({
         to: hostEmail,
-        subject: `🚀 Tournament Launched: ${tournament.name}`,
+        subject: `🚀 Tournament Launched: ${safeSubjectName}`,
         html
       }).catch(e => console.error('Failed to send launch email', e));
     }

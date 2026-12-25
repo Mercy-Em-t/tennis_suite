@@ -2,6 +2,7 @@ import { prisma } from '@/lib/prisma';
 import { NextResponse } from 'next/server';
 
 import { verifyToken } from '@/lib/auth';
+import { safeParseBadges } from '@/lib/schemas';
 
 
 
@@ -99,7 +100,7 @@ export async function GET(request: Request) {
         name: user.name,
         avatarUrl: user.avatarUrl,
         globalXp: user.globalXp,
-        badges: JSON.parse(user.badges || '[]')
+        badges: safeParseBadges(user.badges)
       },
       myTournaments,
       upcomingTournaments

@@ -12,7 +12,7 @@ export function computePlayerWinRate(schedule: any[] = [], teamId?: string): num
   if (!schedule.length || !teamId) return 0;
   const completed = schedule.filter((m) => m.status === 'COMPLETED');
   if (completed.length === 0) return 0;
-  const wins = schedule.filter((m) => m.winnerId === teamId).length;
+  const wins = completed.filter((m) => m.winnerId === teamId).length;
   return Math.round((wins / completed.length) * 100);
 }
 

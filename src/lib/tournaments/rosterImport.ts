@@ -99,10 +99,11 @@ export function getMissingLaunchFields(tournament: {
   location?: string | null;
   contactEmail?: string | null;
 }): string[] {
+  const isBlank = (v: unknown) => (typeof v === 'string' ? !v.trim() : !v);
   const missing: string[] = [];
-  if (!tournament.startDate) missing.push('Start Date');
-  if (!tournament.endDate) missing.push('End Date');
-  if (!tournament.location) missing.push('Location');
-  if (!tournament.contactEmail) missing.push('Contact Email');
+  if (isBlank(tournament.startDate)) missing.push('Start Date');
+  if (isBlank(tournament.endDate)) missing.push('End Date');
+  if (isBlank(tournament.location)) missing.push('Location');
+  if (isBlank(tournament.contactEmail)) missing.push('Contact Email');
   return missing;
 }

@@ -50,7 +50,11 @@ export function validateFactoryStep(
     if (!formData.startDate) newErrors.startDate = 'Start date is required';
     if (!formData.endDate) newErrors.endDate = 'End date is required';
     if (!formData.location.trim()) newErrors.location = 'Location/Venue is required';
-    if (!formData.contactEmail.trim()) newErrors.contactEmail = 'Contact email is required';
+    if (!formData.contactEmail.trim()) {
+      newErrors.contactEmail = 'Contact email is required';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.contactEmail.trim())) {
+      newErrors.contactEmail = 'Please enter a valid contact email';
+    }
     if (!formData.contactPhone.trim()) newErrors.contactPhone = 'Contact phone is required';
     if (
       formData.startDate &&
@@ -62,7 +66,7 @@ export function validateFactoryStep(
   }
 
   if (currentStep === 2) {
-    if (!formData.formatType) newErrors.formatType = 'Format type is required';
+    if (!formData.formatType.trim()) newErrors.formatType = 'Format type is required';
     if (selectedCategories.length === 0) {
       newErrors.categories = 'At least one category is required';
     }
@@ -80,7 +84,7 @@ export function validateFactoryStep(
     if (isNaN(courts) || courts <= 0) {
       newErrors.numCourts = 'Number of courts must be at least 1';
     }
-    if (!formData.surfaceType) newErrors.surfaceType = 'Surface type is required';
+    if (!formData.surfaceType.trim()) newErrors.surfaceType = 'Surface type is required';
   }
 
   return newErrors;

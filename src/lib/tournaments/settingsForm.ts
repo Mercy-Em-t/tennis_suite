@@ -79,15 +79,15 @@ export function buildInitialSettingsForm(
     registrationStart: formatDateForInput(t.registrationStart),
     registrationEnd: formatDateForInput(t.registrationEnd),
     formatType: t.formatType ?? '',
-    matchDuration: t.matchDuration ? String(t.matchDuration) : '',
+    matchDuration: t.matchDuration != null ? String(t.matchDuration) : '',
     surfaceType: t.surfaceType ?? '',
-    maxTeams: t.maxTeams ? String(t.maxTeams) : '',
+    maxTeams: t.maxTeams != null ? String(t.maxTeams) : '',
     allowMultiCategory: t.allowMultiCategory ? 'true' : 'false',
     logoUrl: t.logoUrl ?? '',
     sponsorUrl: t.sponsorUrl ?? '',
     contactEmail: t.contactEmail ?? '',
     contactPhone: t.contactPhone ?? '',
-    registrationFee: t.registrationFee ? String(t.registrationFee) : '',
+    registrationFee: t.registrationFee != null ? String(t.registrationFee) : '',
   };
 }
 
@@ -105,6 +105,14 @@ function parseOptionalDate(d: string | undefined): string | null {
   return isNaN(dt.getTime()) ? null : dt.toISOString();
 }
 
+function parseOptionalInt(value: string | undefined): number | undefined {
+  if (value === undefined || value === null) return undefined;
+  const trimmed = String(value).trim();
+  if (!trimmed) return undefined;
+  const parsed = parseInt(trimmed, 10);
+  return Number.isNaN(parsed) ? undefined : parsed;
+}
+
 export function buildSettingsPatchPayload({
   form,
   contactEmailType,
@@ -115,9 +123,9 @@ export function buildSettingsPatchPayload({
   return {
     ...form,
     allowMultiCategory: form.allowMultiCategory === 'true',
-    maxTeams: form.maxTeams ? parseInt(form.maxTeams, 10) : undefined,
-    matchDuration: form.matchDuration ? parseInt(form.matchDuration, 10) : undefined,
-    registrationFee: form.registrationFee ? parseInt(form.registrationFee, 10) : undefined,
+    maxTeams: parseOptionalInt(form.maxTeams),
+    matchDuration: parseOptionalInt(form.matchDuration),
+    registrationFee: parseOptionalInt(form.registrationFee),
     startDate: parseOptionalDate(form.startDate),
     endDate: parseOptionalDate(form.endDate),
     registrationStart: parseOptionalDate(form.registrationStart),
