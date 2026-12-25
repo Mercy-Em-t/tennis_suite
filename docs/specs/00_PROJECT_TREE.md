@@ -1,7 +1,7 @@
 # Tennis Suite — Project Tree
 
 > Regenerated on 2026-12-25 on branch `audit/leaf-nodes` (excludes `node_modules/`, `.next/`, `.git/`, and local `.env` files).
-> Total: **446 directories**, **805 files**.
+> Total: **446 directories**, **804 files**.
 
 ```text
 tennis-suite/
@@ -412,8 +412,7 @@ tennis-suite/
 │   ├── simulate-knockout-only.ts
 │   ├── simulate-live-actors.ts
 │   ├── simulate-multi-category.ts
-│   ├── simulate-tournament.ts
-│   └── test-api.ts
+│   └── simulate-tournament.ts
 ├── src/
 │   ├── app/
 │   │   ├── (marketing)/

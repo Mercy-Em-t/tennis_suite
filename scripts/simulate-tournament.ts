@@ -11,6 +11,10 @@ function generateRandomScore() {
 }
 
 async function main() {
+  if (process.env.NODE_ENV === 'production') {
+    console.error('[SIMULATE] Refusing to run simulation script against production database.');
+    process.exit(1);
+  }
   console.log('🎾 Starting End-to-End Tournament Simulation...');
 
   // 1. Create Tournament
@@ -134,7 +138,7 @@ async function main() {
     data: { currentStage: 'KNOCKOUTS' }
   });
 
-  let reportLines = [
+  const reportLines = [
     `# Tournament Report: ${tournament.name}`,
     `\n## Participants`,
     `Total Teams: 24`,
@@ -237,11 +241,13 @@ async function main() {
   reportLines.push(`Tournament archived successfully. Champion ID: ${championId}`);
 
   const reportContent = reportLines.join('\n');
-  const brainDir = path.resolve('C:\\Users\\LIZBETH\\.gemini\\antigravity\\brain\\46bb118d-4b2a-4134-81d8-e0f633ce6336');
+  const reportDir = process.env.SIMULATION_REPORT_DIR
+    ? path.resolve(process.env.SIMULATION_REPORT_DIR)
+    : null;
   
-  if (fs.existsSync(brainDir)) {
-    fs.writeFileSync(path.join(brainDir, 'tournament-report.md'), reportContent);
-    console.log(`📄 Report generated at ${path.join(brainDir, 'tournament-report.md')}`);
+  if (reportDir && fs.existsSync(reportDir)) {
+    fs.writeFileSync(path.join(reportDir, 'tournament-report.md'), reportContent);
+    console.log(`📄 Report generated at ${path.join(reportDir, 'tournament-report.md')}`);
   } else {
     fs.writeFileSync('tournament-report.md', reportContent);
     console.log(`📄 Report generated at local tournament-report.md`);

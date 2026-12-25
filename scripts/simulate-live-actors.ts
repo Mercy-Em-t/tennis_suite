@@ -11,8 +11,12 @@ function generateRandomScore() {
 }
 
 async function main() {
+  if (process.env.NODE_ENV === 'production') {
+    console.error('[SIMULATE] Refusing to run simulation script against production database.');
+    process.exit(1);
+  }
   console.log('🎾 Starting Live Multi-Actor Tournament Simulation...');
-  let reportLines = [`# Live Multi-Actor Simulation Report`, `\nChronological timeline of actor events:\n`];
+  const reportLines = [`# Live Multi-Actor Simulation Report`, `\nChronological timeline of actor events:\n`];
   
   const logEvent = (actor: string, action: string) => {
     const time = new Date().toLocaleTimeString();
@@ -210,10 +214,12 @@ async function main() {
 
   // Write report
   const reportContent = reportLines.join('\n');
-  const brainDir = path.resolve('C:\\Users\\LIZBETH\\.gemini\\antigravity\\brain\\46bb118d-4b2a-4134-81d8-e0f633ce6336');
-  if (fs.existsSync(brainDir)) {
-    fs.writeFileSync(path.join(brainDir, 'live-simulation-report.md'), reportContent);
-    console.log(`📄 Live Actor Report generated at ${path.join(brainDir, 'live-simulation-report.md')}`);
+  const reportDir = process.env.SIMULATION_REPORT_DIR
+    ? path.resolve(process.env.SIMULATION_REPORT_DIR)
+    : null;
+  if (reportDir && fs.existsSync(reportDir)) {
+    fs.writeFileSync(path.join(reportDir, 'live-simulation-report.md'), reportContent);
+    console.log(`📄 Live Actor Report generated at ${path.join(reportDir, 'live-simulation-report.md')}`);
   }
 
   console.log('✅ Live Multi-Actor Simulation Complete.');

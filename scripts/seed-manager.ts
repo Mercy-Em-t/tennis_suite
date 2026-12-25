@@ -4,8 +4,13 @@ import bcrypt from 'bcryptjs';
 const prisma = new PrismaClient();
 
 async function main() {
+  if (process.env.NODE_ENV === 'production') {
+    console.error('[SEED] Refusing to run seed-manager in production.');
+    process.exit(1);
+  }
   const email = 'manager@tmsavannah.com';
-  const plainPassword = '12345678';
+  const plainPassword =
+    process.env.SEED_MANAGER_PASSWORD || process.env.SEED_DEFAULT_PASSWORD || '12345678';
   
   // Hash the password
   const salt = await bcrypt.genSalt(10);

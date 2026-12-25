@@ -595,16 +595,16 @@
 | # | File | Lines | Kind | Status | Notes |
 |---:|---|---:|---|---|---|
 | 1 | `scripts/audit_tenant_isolation.js` | 63 | MODULE | [x] KEEP | Standalone CLI/dev script (run via tsx/node, not imported). |
-| 2 | `scripts/backfill-slugs.ts` | 47 | MODULE | [x] KEEP | Standalone CLI/dev script (run via tsx/node, not imported). |
-| 3 | `scripts/check_case_sensitivity.js` | 67 | MODULE | [x] KEEP | Standalone CLI/dev script (run via tsx/node, not imported). |
-| 4 | `scripts/eslint-plugin-tennis.mjs` | 66 | MODULE | [x] KEEP | Standalone CLI/dev script (run via tsx/node, not imported). |
-| 5 | `scripts/list-tournaments.ts` | 27 | MODULE | [x] KEEP | Standalone CLI/dev script (run via tsx/node, not imported). |
-| 6 | `scripts/seed-broadcaster.ts` | 30 | MODULE | [x] KEEP | Standalone CLI/dev script (run via tsx/node, not imported). |
-| 7 | `scripts/seed-extra-roles.ts` | 35 | MODULE | [x] KEEP | Standalone CLI/dev script (run via tsx/node, not imported). |
-| 8 | `scripts/seed-manager.ts` | 34 | MODULE | [x] KEEP | Standalone CLI/dev script (run via tsx/node, not imported). |
-| 9 | `scripts/simulate-knockout-only.ts` | 108 | MODULE | [x] KEEP | Standalone CLI/dev script (run via tsx/node, not imported). |
-| 10 | `scripts/simulate-live-actors.ts` | 198 | MODULE | [x] KEEP | Standalone CLI/dev script (run via tsx/node, not imported). |
-| 11 | `scripts/simulate-multi-category.ts` | 136 | MODULE | [x] KEEP | Standalone CLI/dev script (run via tsx/node, not imported). |
-| 12 | `scripts/simulate-tournament.ts` | 228 | MODULE | [x] KEEP | Standalone CLI/dev script (run via tsx/node, not imported). |
-| 13 | `scripts/test-api.ts` | 26 | MODULE | [x] KEEP | Standalone CLI/dev script (run via tsx/node, not imported). |
+| 2 | `scripts/backfill-slugs.ts` | 47 | MODULE | [x] REFACTOR | Done (Domain 10): fixed `prefer-const`; standalone slug backfill CLI. |
+| 3 | `scripts/check_case_sensitivity.js` | 67 | MODULE | [x] REFACTOR | Done (Domain 10): fixed 2 `prefer-const` warnings; Windows import case checker. |
+| 4 | `scripts/eslint-plugin-tennis.mjs` | 66 | MODULE | [x] REFACTOR | Done (Domain 10): named default export; active custom ESLint plugin imported in `eslint.config.mjs`. |
+| 5 | `scripts/list-tournaments.ts` | 27 | MODULE | [x] KEEP | Standalone CLI/dev diagnostic script (run via tsx, not imported). |
+| 6 | `scripts/seed-broadcaster.ts` | 30 | MODULE | [x] REFACTOR | Done (Domain 10): added `NODE_ENV === 'production'` abort guard + `SEED_DEFAULT_PASSWORD` override. |
+| 7 | `scripts/seed-extra-roles.ts` | 35 | MODULE | [x] REFACTOR | Done (Domain 10): added `NODE_ENV === 'production'` abort guard + `SEED_DEFAULT_PASSWORD` override. |
+| 8 | `scripts/seed-manager.ts` | 34 | MODULE | [x] REFACTOR | Done (Domain 10): added `NODE_ENV === 'production'` abort guard + `SEED_MANAGER_PASSWORD`/`SEED_DEFAULT_PASSWORD` override. |
+| 9 | `scripts/simulate-knockout-only.ts` | 108 | MODULE | [x] REFACTOR | Done (Domain 10): added prod abort guard, removed hardcoded local user path via `SIMULATION_REPORT_DIR`, fixed `prefer-const`. |
+| 10 | `scripts/simulate-live-actors.ts` | 198 | MODULE | [x] REFACTOR | Done (Domain 10): added prod abort guard, removed hardcoded local user path via `SIMULATION_REPORT_DIR`, fixed `prefer-const`. |
+| 11 | `scripts/simulate-multi-category.ts` | 136 | MODULE | [x] REFACTOR | Done (Domain 10): added prod abort guard, removed hardcoded local user path via `SIMULATION_REPORT_DIR`, fixed `prefer-const`. |
+| 12 | `scripts/simulate-tournament.ts` | 228 | MODULE | [x] REFACTOR | Done (Domain 10): added prod abort guard, removed hardcoded local user path via `SIMULATION_REPORT_DIR`, fixed `prefer-const`. |
+| 13 | `scripts/test-api.ts` | 26 | MODULE | [x] DELETE | Done (Domain 10): obsolete one-off diagnostic with hardcoded DB ID; superseded by `list-tournaments.ts`. |
 

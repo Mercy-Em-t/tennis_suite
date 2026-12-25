@@ -4,6 +4,11 @@ import * as bcrypt from 'bcryptjs';
 const prisma = new PrismaClient();
 
 async function main() {
+  if (process.env.NODE_ENV === 'production') {
+    console.error('[SEED] Refusing to run seed-extra-roles in production.');
+    process.exit(1);
+  }
+  const plainPassword = process.env.SEED_DEFAULT_PASSWORD || '12345678';
   const users = [
     { email: 'network@tmsavannah.com', name: 'Network Admin', role: 'NETWORK' },
     { email: 'delegate@tmsavannah.com', name: 'Tournament Delegate', role: 'DELEGATE' },
@@ -17,7 +22,7 @@ async function main() {
         data: {
           name: user.name,
           email: user.email,
-          passwordHash: bcrypt.hashSync('12345678', 10),
+          passwordHash: bcrypt.hashSync(plainPassword, 10),
           role: user.role as any
         }
       });

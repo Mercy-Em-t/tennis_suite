@@ -65,6 +65,8 @@ export const rules = {
   'enforce-tenant-gating': enforceTenantGating,
 };
 
-export default {
-  rules
+const tennisPlugin = {
+  rules,
 };
+
+export default tennisPlugin;

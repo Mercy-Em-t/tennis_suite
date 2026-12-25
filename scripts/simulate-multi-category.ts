@@ -102,6 +102,10 @@ async function simulateCategory(tournamentId: string, categoryName: string, cour
 }
 
 async function main() {
+  if (process.env.NODE_ENV === 'production') {
+    console.error('[SIMULATE] Refusing to run simulation script against production database.');
+    process.exit(1);
+  }
   console.log('🎾 Starting Multi-Category Tournament Simulation...');
 
   const tournament = await prisma.tournament.create({
@@ -134,7 +138,7 @@ async function main() {
     womenTeams.push(team);
   }
 
-  let reportLines = [`# Multi-Category Tournament Report`, `Tournament ID: ${tournament.id}`];
+  const reportLines = [`# Multi-Category Tournament Report`, `Tournament ID: ${tournament.id}`];
 
   await simulateCategory(tournament.id, "Men's Singles", courts, menTeams, reportLines);
   await simulateCategory(tournament.id, "Women's Singles", courts, womenTeams, reportLines);
@@ -145,10 +149,12 @@ async function main() {
   });
 
   const reportContent = reportLines.join('\n');
-  const brainDir = path.resolve('C:\\Users\\LIZBETH\\.gemini\\antigravity\\brain\\46bb118d-4b2a-4134-81d8-e0f633ce6336');
+  const reportDir = process.env.SIMULATION_REPORT_DIR
+    ? path.resolve(process.env.SIMULATION_REPORT_DIR)
+    : null;
   
-  if (fs.existsSync(brainDir)) {
-    fs.appendFileSync(path.join(brainDir, 'tournament-report.md'), '\n\n' + reportContent);
+  if (reportDir && fs.existsSync(reportDir)) {
+    fs.appendFileSync(path.join(reportDir, 'tournament-report.md'), '\n\n' + reportContent);
     console.log(`📄 Report appended to brain tournament-report.md`);
   }
 

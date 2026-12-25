@@ -27,14 +27,14 @@ function checkPathCase(targetPath) {
 function resolveImport(currentFile, importPath) {
   if (!importPath.startsWith('.')) return true; // skip external modules
   
-  let targetPath = path.resolve(path.dirname(currentFile), importPath);
+  const targetPath = path.resolve(path.dirname(currentFile), importPath);
   
   // Try adding extensions
   const extensions = ['.ts', '.tsx', '.js', '.jsx', '/index.ts', '/index.tsx'];
   for (const ext of [''].concat(extensions)) {
       if (fs.existsSync(targetPath + ext)) {
           // If it exists, check case
-          let toCheck = targetPath + ext;
+          const toCheck = targetPath + ext;
           if (toCheck.endsWith('/index.ts') || toCheck.endsWith('/index.tsx')) {
               if (checkPathCase(path.dirname(toCheck)) && checkPathCase(toCheck)) return true;
           } else {

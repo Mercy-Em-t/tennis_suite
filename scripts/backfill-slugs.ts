@@ -25,7 +25,7 @@ async function main() {
   console.log(`Found ${tournaments.length} tournament(s) without a slug.`);
 
   for (const t of tournaments) {
-    let base = slugify(t.name);
+    const base = slugify(t.name);
     let candidate = base;
     let counter = 2;
 
