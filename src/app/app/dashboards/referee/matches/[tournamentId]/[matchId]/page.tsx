@@ -33,7 +33,7 @@ export default function RefereeArena() {
   const matchId = params.matchId as string;
   const tournamentId = params.tournamentId as string;
 
-  const { data, mutate } = useSWR(
+  const { data, error, mutate } = useSWR(
     `/api/tournaments/${tournamentId}/matches/${matchId}`,
     fetcher,
     { refreshInterval: 5000 }
@@ -268,6 +268,46 @@ export default function RefereeArena() {
     }
   };
 
+  if (error || (data && !data.success) || (data && !data.match)) {
+    return (
+      <div
+        style={{
+          padding: '48px 24px',
+          color: '#f0f6fc',
+          background: '#0d1117',
+          minHeight: '100vh',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: '16px',
+          textAlign: 'center',
+        }}
+      >
+        <h1 style={{ fontSize: '1.5rem', fontWeight: 800, margin: 0, color: '#f85149' }}>
+          Unable to Load Match Arena
+        </h1>
+        <p style={{ color: '#8b949e', margin: 0, maxWidth: '420px' }}>
+          {data?.error || 'This match could not be found or you do not have permission to view it.'}
+        </p>
+        <button
+          onClick={() => router.push('/app/dashboards/referee')}
+          style={{
+            background: '#1f6feb',
+            color: '#fff',
+            border: 'none',
+            padding: '10px 20px',
+            borderRadius: '8px',
+            fontWeight: 600,
+            cursor: 'pointer',
+          }}
+        >
+          ← Return to Referee Hub
+        </button>
+      </div>
+    );
+  }
+
   if (!matchData) {
     return (
       <div
@@ -302,7 +342,7 @@ export default function RefereeArena() {
       <div className={styles.statusBar}>
         <span
           className={styles.courtLabel}
-          onClick={() => router.push('/referee')}
+          onClick={() => router.push(`/app/dashboards/referee/tournaments/${tournamentId}`)}
           style={{
             cursor: 'pointer',
             display: 'flex',
@@ -329,7 +369,7 @@ export default function RefereeArena() {
         </div>
       </div>
 
-      {matchStatus === 'SCHEDULED' && (
+      {(matchStatus === 'SCHEDULED' || matchStatus === 'PENDING') && (
         <ScheduledMatchView
           isOnline={isOnline}
           isUpdating={isUpdating}
@@ -366,7 +406,7 @@ export default function RefereeArena() {
         <CompletedMatchView
           setsA={scoreState.setsA}
           setsB={scoreState.setsB}
-          onReturnToHub={() => router.push('/referee')}
+          onReturnToHub={() => router.push('/app/dashboards/referee')}
         />
       )}
 

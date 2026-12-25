@@ -5,10 +5,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useLiveMatch } from '@/hooks/useLiveMatch';
 import { useBroadcasterState } from '../../useBroadcasterState';
 
-// Helper for Real-time Clock
+// Helper for Real-time Clock (hydration-safe)
 function LiveClock() {
-  const [time, setTime] = useState(new Date());
+  const [time, setTime] = useState<Date | null>(null);
   useEffect(() => {
+    setTime(new Date());
     const timer = setInterval(() => setTime(new Date()), 1000);
     return () => clearInterval(timer);
   }, []);
@@ -16,10 +17,10 @@ function LiveClock() {
   return (
     <div style={{ textAlign: 'right', display: 'flex', flexDirection: 'column' }}>
       <span style={{ fontSize: '1.4rem', fontWeight: 800, letterSpacing: '2px', color: '#fff' }}>
-        {time.toLocaleTimeString('en-US', { hour12: false })}
+        {time ? time.toLocaleTimeString('en-US', { hour12: false }) : '--:--:--'}
       </span>
       <span style={{ fontSize: '0.8rem', color: '#8b949e', textTransform: 'uppercase', fontWeight: 600 }}>
-        {time.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}
+        {time ? time.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) : '---'}
       </span>
     </div>
   );
@@ -31,7 +32,7 @@ function MarqueeText({ text }: { text: string }) {
     <div className="marquee-container" style={{ overflow: 'hidden', whiteSpace: 'nowrap', width: '100%', display: 'flex', alignItems: 'center', height: '40px', background: '#e3242b', color: '#fff', fontSize: '1rem', fontWeight: 600, letterSpacing: '1px' }}>
       <style>{`
         @keyframes scroll {
-          0% { transform: translateX(100vw); }
+          0% { transform: translateX(100%); }
           100% { transform: translateX(-100%); }
         }
         .marquee-content {
@@ -67,7 +68,7 @@ export default function V2PublicBroadcastScreen() {
     return () => clearInterval(reminderTimer);
   }, [reminders.length]);
 
-  if (!loaded) return <div style={{ background: '#000', width: '100vw', height: '100vh' }}></div>;
+  if (!loaded) return <div style={{ background: '#000', width: '100%', minHeight: '100vh' }}></div>;
 
   const isSandbox = graphics.isSandbox;
   let teamAName = 'TEAM A', teamBName = 'TEAM B';
@@ -92,18 +93,18 @@ export default function V2PublicBroadcastScreen() {
   // Force Sponsor Takeover Mode
   if (graphics.showSponsorOverlay) {
     return (
-      <div style={{ width: '100vw', height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#fff', color: '#000' }}>
+      <div style={{ width: '100%', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#fff', color: '#000' }}>
         <h1 style={{ fontSize: '5rem', fontWeight: 900, textTransform: 'uppercase' }}>{sponsors[sponsorIdx]}</h1>
       </div>
     );
   }
 
   return (
-    <div className="tv-layout" style={{ width: '100vw', height: '100vh', background: '#0d1117', color: '#fff', fontFamily: 'Inter, system-ui, sans-serif', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+    <div className="tv-layout" style={{ width: '100%', minHeight: '100vh', background: '#0d1117', color: '#fff', fontFamily: 'Inter, system-ui, sans-serif', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
       <style>{`
         /* Responsive Grid System */
         .tv-main { display: grid; grid-template-columns: 1fr 380px; gap: 24px; flex: 1; padding: 24px; overflow: hidden; }
-        .sidebar { display: flex; flexDirection: column; gap: 20px; overflow-y: auto; }
+        .sidebar { display: flex; flex-direction: column; gap: 20px; overflow-y: auto; }
         .corner-ad { position: absolute; top: 120px; left: 24px; width: 150px; height: 150px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; z-index: 20; color: #8b949e; text-align: center; padding: 8px; font-size: 0.8rem; box-shadow: 0 10px 30px rgba(0,0,0,0.5); backdrop-filter: blur(10px); }
         .stage-badge { position: absolute; top: 24px; left: 24px; background: #e3242b; color: #fff; padding: 6px 16px; border-radius: 20px; font-weight: 800; font-size: 0.85rem; letter-spacing: 1px; z-index: 20; text-transform: uppercase; box-shadow: 0 4px 12px rgba(227,36,43,0.4); }
         
@@ -137,12 +138,25 @@ export default function V2PublicBroadcastScreen() {
           <div className="stage-badge">{matchStage}</div>
           <div className="corner-ad">CORNER AD<br/>(Grid Placement)</div>
           
-          {/* Mock Video Stream */}
-          <video 
-            autoPlay loop muted playsInline 
-            style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.7 }}
-            src="https://www.w3schools.com/html/mov_bbb.mp4"
-          />
+          {/* Court Camera Feed Placeholder (zero external media dependency) */}
+          <div
+            style={{
+              width: '100%',
+              height: '100%',
+              minHeight: '420px',
+              background:
+                'radial-gradient(circle at 50% 45%, rgba(88,166,255,0.12) 0%, rgba(13,17,23,0.96) 60%, #06090e 100%), linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)',
+              backgroundSize: '100% 100%, 48px 48px, 48px 48px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <div style={{ textAlign: 'center', color: '#8b949e', letterSpacing: '0.14em', fontSize: '0.85rem', fontWeight: 700, textTransform: 'uppercase' }}>
+              <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: connected ? '#3fb950' : '#d29922', margin: '0 auto 12px auto', boxShadow: connected ? '0 0 12px #3fb950' : 'none' }} />
+              LIVE COURT CAMERA FEED (STANDBY)
+            </div>
+          </div>
 
           {/* Scorebug */}
           {graphics.showScoreBug && (

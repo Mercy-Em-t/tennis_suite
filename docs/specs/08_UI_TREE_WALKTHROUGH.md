@@ -71,16 +71,16 @@
 | 43 | C2 | `/app/dashboards/tournaments/[id]/operations` | `src/app/app/dashboards/tournaments/[id]/operations/page.tsx` | GREEN | `e2e/06-host-command.spec.ts` | HTTP `200` (clean after ENOSPC cleanup); SSE stream connected, 4 KPIs & 3 court cards evenly spaced, back link present. |
 | 44 | C2 | `/app/dashboards/tournaments/[id]/matches/[matchId]/score` | `src/app/app/dashboards/tournaments/[id]/matches/[matchId]/score/page.tsx` | REFACTOR | `e2e/06-host-command.spec.ts` | Added `← Back to Command Center` link and fixed black-on-dark contrast on winner buttons (`color: '#f0f6fc', fontWeight: 700`). |
 | 45 | C2 | `/app/dashboards/tournaments/[id]/matches/[matchId]/override` | `src/app/app/dashboards/tournaments/[id]/matches/[matchId]/override/page.tsx` | GREEN | `e2e/06-host-command.spec.ts` | HTTP `200` (clean after ENOSPC cleanup); withdrawal-status guard with legible `Go Back` button. |
-| 46 | C3 | `/app/dashboards/referee` | `src/app/app/dashboards/referee/page.tsx` | Pending | | |
-| 47 | C3 | `/app/dashboards/referee/tournaments/[tournamentId]` | `src/app/app/dashboards/referee/tournaments/[tournamentId]/page.tsx` | Pending | | |
-| 48 | C3 | `/app/dashboards/referee/matches/[tournamentId]/[matchId]` | `src/app/app/dashboards/referee/matches/[tournamentId]/[matchId]/page.tsx` | Pending | | |
-| 49 | C4 | `/app/dashboards/marshal` | `src/app/app/dashboards/marshal/page.tsx` | Pending | | |
-| 50 | C4 | `/app/dashboards/marshal/[tournamentId]` | `src/app/app/dashboards/marshal/[tournamentId]/page.tsx` | Pending | | |
-| 51 | C5 | `/app/dashboards/broadcaster` | `src/app/app/dashboards/broadcaster/page.tsx` | Pending | | |
-| 52 | C5 | `/app/dashboards/broadcaster/output` | `src/app/app/dashboards/broadcaster/output/page.tsx` | Pending | | |
-| 53 | C5 | `/app/dashboards/broadcaster/output/v2` | `src/app/app/dashboards/broadcaster/output/v2/page.tsx` | Pending | | |
-| 54 | C5 | `/app/dashboards/broadcast` | `src/app/app/dashboards/broadcast/page.tsx` | Pending | | |
-| 55 | C5 | `/app/dashboards/network` | `src/app/app/dashboards/network/page.tsx` | Pending | | |
+| 46 | C3 | `/app/dashboards/referee` | `src/app/app/dashboards/referee/page.tsx` | GREEN | `e2e/07-ops-and-broadcast.spec.ts` | Verified HTTP `200` as `ref@tmsavannah.com` (seeded `APPROVED` staff row); shows `Purely Doubles Inaugural` & sandbox toggle cleanly. |
+| 47 | C3 | `/app/dashboards/referee/tournaments/[tournamentId]` | `src/app/app/dashboards/referee/tournaments/[tournamentId]/page.tsx` | GREEN | `e2e/07-ops-and-broadcast.spec.ts` | Verified HTTP `200`, `← Back to Hub`, `Match Queue & Scoring` tab renders live courts & matches cleanly. |
+| 48 | C3 | `/app/dashboards/referee/matches/[tournamentId]/[matchId]` | `src/app/app/dashboards/referee/matches/[tournamentId]/[matchId]/page.tsx` | REFACTOR | `e2e/07-ops-and-broadcast.spec.ts` | Fixed dead `/referee` redirects → `/app/dashboards/referee...`, added error/not-found fallback, handled `PENDING` match status cleanly. |
+| 49 | C4 | `/app/dashboards/marshal` | `src/app/app/dashboards/marshal/page.tsx` | REFACTOR | `e2e/07-ops-and-broadcast.spec.ts` | Matched `MARSHALL`/`MARSHAL` role spelling and upgraded bare list to styled dark tournament assignment cards. |
+| 50 | C4 | `/app/dashboards/marshal/[tournamentId]` | `src/app/app/dashboards/marshal/[tournamentId]/page.tsx` | REFACTOR | `e2e/07-ops-and-broadcast.spec.ts` | Replaced broken Tailwind utility markup in `MarshalClient.tsx` with dark-theme `marshal.module.css` + added `← Back to Court Marshal Hub` link. |
+| 51 | C5 | `/app/dashboards/broadcaster` | `src/app/app/dashboards/broadcaster/page.tsx` | REFACTOR | `e2e/07-ops-and-broadcast.spec.ts` | Replaced external DiceBear avatar URL with local `BC` initials badge, responsive header wrapping, and safe `minHeight`. |
+| 52 | C5 | `/app/dashboards/broadcaster/output` | `src/app/app/dashboards/broadcaster/output/page.tsx` | REFACTOR | `e2e/07-ops-and-broadcast.spec.ts` | Fixed `100vw` overflow → `100%`, added `← Control Desk` link (hidden in `?preview=true`), fixed `useLiveMatch` missing `tournamentId` (`400` loop). |
+| 53 | C5 | `/app/dashboards/broadcaster/output/v2` | `src/app/app/dashboards/broadcaster/output/v2/page.tsx` | REFACTOR | `e2e/07-ops-and-broadcast.spec.ts` | Fixed `LiveClock` SSR hydration mismatch, CSS `flex-direction` typo, `100vw` overflow, replaced external w3schools video with local standby canvas, fixed `useLiveMatch`. |
+| 54 | C5 | `/app/dashboards/broadcast` | `src/app/app/dashboards/broadcast/page.tsx` | REFACTOR | `e2e/07-ops-and-broadcast.spec.ts` | Fixed `100vw` overflow in `broadcaster.module.css` and `useLiveMatch` missing `tournamentId` (`400` loop). |
+| 55 | C5 | `/app/dashboards/network` | `src/app/app/dashboards/network/page.tsx` | REFACTOR | `e2e/07-ops-and-broadcast.spec.ts` | Added `ALL SYSTEMS NOMINAL` status badge and `Open Live Telemetry Monitor →` link to `/app/monitor`. |
 | 56 | C6 | `/app/dashboards/delegate` | `src/app/app/dashboards/delegate/page.tsx` | Pending | | Redirects → `/crisis` |
 | 57 | C6 | `/app/dashboards/delegate/[tournamentId]` | `src/app/app/dashboards/delegate/[tournamentId]/page.tsx` | Pending | | |
 | 58 | C6 | `/app/dashboards/delegate/crisis` | `src/app/app/dashboards/delegate/crisis/page.tsx` | Pending | | |

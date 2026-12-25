@@ -8,8 +8,8 @@
 
 .slate {
   position: relative;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  min-height: 100vh;
   background: linear-gradient(160deg, #060a0f 0%, #0c1520 50%, #091018 100%);
   color: #f0f6fc;
   font-family: 'Inter', 'Helvetica Neue', sans-serif;

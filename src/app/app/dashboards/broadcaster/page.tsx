@@ -13,16 +13,16 @@ export default function BroadcasterControlPanel() {
 
   const S = {
     page: { padding: '24px', color: '#f0f6fc', background: '#0d1117', minHeight: '100vh', fontFamily: 'Inter, system-ui, sans-serif' } as React.CSSProperties,
-    layout: { display: 'grid', gridTemplateColumns: '350px 1fr', gap: '24px', height: 'calc(100vh - 100px)' } as React.CSSProperties,
+    layout: { display: 'grid', gridTemplateColumns: '350px 1fr', gap: '24px', minHeight: 'calc(100vh - 160px)' } as React.CSSProperties,
     sidebar: { background: '#161b22', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '12px', display: 'flex', flexDirection: 'column', gap: '24px', padding: '24px', overflowY: 'auto' } as React.CSSProperties,
     switcher: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' } as React.CSSProperties,
   };
 
   return (
     <div style={S.page}>
-      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', paddingBottom: '24px', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
+      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', marginBottom: '24px', paddingBottom: '24px', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '8px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap', marginBottom: '8px' }}>
             <h1 style={{ margin: 0, fontSize: '1.8rem', fontWeight: 700 }}>Broadcaster Control Desk</h1>
             <Badge variant={syncStatus === 'LIVE' ? 'success' : 'warning'}>
               {syncStatus === 'LIVE' ? '● LIVE SYNC' : '↻ SYNCING...'}
@@ -31,7 +31,7 @@ export default function BroadcasterControlPanel() {
           </div>
           <p style={{ margin: 0, color: '#8b949e' }}>Manage public presentation screen, ads, and telemetry</p>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
           <Button variant="secondary" onClick={() => updateGraphics({ isSandbox: !graphics.isSandbox })}>
             Toggle {graphics.isSandbox ? 'Live' : 'Sandbox'} Mode
           </Button>
@@ -41,7 +41,25 @@ export default function BroadcasterControlPanel() {
           <Button variant="primary" onClick={() => window.open('/app/dashboards/broadcaster/output', '_blank', 'width=1280,height=720')}>
             Open V1 Output ↗
           </Button>
-          <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Broadcaster" alt="Profile" style={{ width: '48px', height: '48px', borderRadius: '50%', background: '#fff' }} />
+          <div
+            aria-label="Broadcaster profile"
+            style={{
+              width: '44px',
+              height: '44px',
+              borderRadius: '50%',
+              background: 'linear-gradient(135deg, #1f6feb, #58a6ff)',
+              color: '#fff',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontWeight: 800,
+              fontSize: '0.9rem',
+              border: '1px solid rgba(255,255,255,0.2)',
+              flexShrink: 0,
+            }}
+          >
+            BC
+          </div>
         </div>
       </header>
 

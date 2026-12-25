@@ -20,7 +20,7 @@ export interface LiveMatchData {
  * 3. Apply incoming `score_update` events to replace state atomically.
  * 4. Reconnect automatically on disconnect (EventSource handles this natively).
  */
-export function useLiveMatch() {
+export function useLiveMatch(tournamentId?: string) {
   const [data, setData] = useState<LiveMatchData | null>(null);
   const [connected, setConnected] = useState(false);
   const [latencyMs, setLatencyMs] = useState(0);
@@ -28,54 +28,90 @@ export function useLiveMatch() {
   const esRef = useRef<EventSource | null>(null);
 
   useEffect(() => {
-    // Step 1: Hydrate immediately with REST
-    fetch('/api/broadcast/latest')
-      .then(r => r.json())
-      .then(d => {
-        if (d.success && d.matchId) {
+    let cancelled = false;
+    let es: EventSource | null = null;
+
+    const normalizeTeam = (team: any, fallback: string) => ({
+      id: team?.id || '',
+      name: team?.name || team?.franchiseName || fallback,
+    });
+
+    const connect = (tid: string) => {
+      if (cancelled || !tid) return;
+      const qs = `?tournamentId=${encodeURIComponent(tid)}`;
+
+      // Step 1: Hydrate immediately with REST
+      fetch(`/api/broadcast/latest${qs}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (cancelled || !d?.success || !d.matchId) return;
           const parsed: TennisScoreState =
             safeParseScoreState(d.scoreState) ?? createInitialScoreState();
 
           setData({
             matchId: d.matchId,
             scoreState: parsed,
-            teamA: d.teamA || { id: '', name: 'Team A' },
-            teamB: d.teamB || { id: '', name: 'Team B' },
-            status: d.status
+            teamA: normalizeTeam(d.teamA, 'Team A'),
+            teamB: normalizeTeam(d.teamB, 'Team B'),
+            status: d.status,
           });
+        })
+        .catch(() => {}); // Fail silently — SSE will correct state
+
+      // Step 2: Open SSE connection
+      es = new EventSource(`/api/broadcast/sse${qs}`);
+      esRef.current = es;
+
+      es.addEventListener('open', () => {
+        if (!cancelled) setConnected(true);
+      });
+
+      es.addEventListener('score_update', (event: MessageEvent) => {
+        const now = Date.now();
+        if (lastEventTimeRef.current > 0) {
+          setLatencyMs(now - lastEventTimeRef.current);
         }
-      })
-      .catch(() => {}); // Fail silently — SSE will correct state
+        lastEventTimeRef.current = now;
 
-    // Step 2: Open SSE connection
-    const es = new EventSource('/api/broadcast/sse');
-    esRef.current = es;
+        try {
+          const payload = JSON.parse(event.data) as LiveMatchData;
+          if (!cancelled) {
+            setData({
+              ...payload,
+              teamA: normalizeTeam(payload.teamA, 'Team A'),
+              teamB: normalizeTeam(payload.teamB, 'Team B'),
+            });
+          }
+        } catch {}
+      });
 
-    es.addEventListener('open', () => setConnected(true));
+      es.addEventListener('error', () => {
+        if (!cancelled) setConnected(false);
+        // EventSource auto-reconnects — no manual logic needed
+      });
+    };
 
-    es.addEventListener('score_update', (event: MessageEvent) => {
-      const now = Date.now();
-      if (lastEventTimeRef.current > 0) {
-        setLatencyMs(now - lastEventTimeRef.current);
-      }
-      lastEventTimeRef.current = now;
-
-      try {
-        const payload = JSON.parse(event.data) as LiveMatchData;
-        setData(payload);
-      } catch (e) {}
-    });
-
-    es.addEventListener('error', () => {
-      setConnected(false);
-      // EventSource auto-reconnects — no manual logic needed
-    });
+    if (tournamentId) {
+      connect(tournamentId);
+    } else {
+      fetch('/api/tournaments/active')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          const activeId = d?.tournament?.id;
+          if (typeof activeId === 'string' && activeId.length > 0) {
+            connect(activeId);
+          }
+        })
+        .catch(() => {});
+    }
 
     return () => {
-      es.close();
+      cancelled = true;
+      if (es) es.close();
+      esRef.current = null;
       setConnected(false);
     };
-  }, []);
+  }, [tournamentId]);
 
   return { data, connected, latencyMs };
 }

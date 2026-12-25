@@ -1,14 +1,15 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import Link from 'next/link';
+import { motion } from 'framer-motion';
 import { useLiveMatch } from '@/hooks/useLiveMatch';
 import { useBroadcasterState } from '../useBroadcasterState';
 
 // Inlining styles for the TV Output for simplicity, normally would use CSS modules
 const styles = {
   slate: {
-    width: '100vw', height: '100vh', background: '#000', color: '#fff',
+    width: '100%', minHeight: '100vh', height: '100vh', background: '#000', color: '#fff',
     fontFamily: 'Inter, system-ui, sans-serif', position: 'relative' as const, overflow: 'hidden'
   },
   topBar: {
@@ -49,7 +50,12 @@ const styles = {
 
 export default function PublicBroadcastScreen() {
   const { graphics, activeMatch, loaded } = useBroadcasterState();
-  const { data: sseData, connected, latencyMs } = useLiveMatch();
+  const { data: sseData, connected } = useLiveMatch();
+  const [isPreview, setIsPreview] = useState(false);
+
+  useEffect(() => {
+    setIsPreview(new URLSearchParams(window.location.search).get('preview') === 'true');
+  }, []);
   
   const [sponsorIdx, setSponsorIdx] = useState(0);
   const [sponsorVisible, setSponsorVisible] = useState(true);
@@ -117,6 +123,11 @@ export default function PublicBroadcastScreen() {
 
       <div style={styles.topBar}>
         <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
+          {!isPreview && (
+            <Link href="/app/dashboards/broadcaster" style={{ color: '#8b949e', textDecoration: 'none', fontSize: '0.85rem', fontWeight: 600 }}>
+              ← Control Desk
+            </Link>
+          )}
           <span style={{ fontWeight: 800, color: '#58a6ff' }}>TENNIS SUITE NETWORK</span>
           <span style={{ color: '#8b949e' }}>|</span>
           <span style={{ fontWeight: 600 }}>{isSandbox ? 'SANDBOX MATCH' : 'LIVE MATCH'}</span>
