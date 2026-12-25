@@ -35,18 +35,38 @@ export function LifecycleVisualizer({ role, token }: LifecycleVisualizerProps) {
   }, [loaded, simulatedRole, token]);
 
   return (
-    <Card style={{ padding: '0', overflow: 'hidden', height: 'calc(100vh - 150px)', border: '1px solid rgba(255,255,255,0.1)', position: 'relative' }}>
-      <div style={{ position: 'absolute', top: '16px', right: '16px', zIndex: 20, display: 'flex', gap: '12px', alignItems: 'center', background: 'rgba(0,0,0,0.8)', padding: '8px 16px', borderRadius: '24px', border: '1px solid var(--accent-cyan)' }}>
-        <span style={{ fontSize: '0.8rem', color: '#8b949e', textTransform: 'uppercase', letterSpacing: '1px' }}>Simulate Persona:</span>
-        <select 
-          value={simulatedRole} 
-          onChange={(e) => setSimulatedRole(e.target.value)}
-          style={{ background: 'transparent', color: 'var(--accent-cyan)', border: 'none', outline: 'none', fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.9rem' }}
-        >
-          {availableRoles.map(r => (
-            <option key={r} value={r} style={{ background: '#050814', color: '#fff' }}>{r}</option>
-          ))}
-        </select>
+    <Card style={{ padding: '0', overflow: 'hidden', height: 'calc(100vh - 180px)', minHeight: '520px', border: '1px solid rgba(255,255,255,0.1)', display: 'flex', flexDirection: 'column' }}>
+      <div
+        data-testid="lifecycle-persona-toolbar"
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: '12px',
+          padding: '12px 16px',
+          background: '#161b22',
+          borderBottom: '1px solid rgba(255,255,255,0.08)',
+          flexShrink: 0,
+        }}
+      >
+        <span style={{ fontSize: '0.8rem', color: '#8b949e', fontWeight: 600 }}>
+          3D Digital Twin &middot; Persona Permission Simulator
+        </span>
+        <div style={{ display: 'flex', gap: '10px', alignItems: 'center', background: '#0d1117', padding: '6px 14px', borderRadius: '999px', border: '1px solid rgba(88,166,255,0.35)' }}>
+          <label htmlFor="simulate-persona-select" style={{ fontSize: '0.75rem', color: '#8b949e', textTransform: 'uppercase', letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>
+            Simulate Persona:
+          </label>
+          <select
+            id="simulate-persona-select"
+            value={simulatedRole}
+            onChange={(e) => setSimulatedRole(e.target.value)}
+            style={{ background: 'transparent', color: '#58a6ff', border: 'none', outline: 'none', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.85rem' }}
+          >
+            {availableRoles.map(r => (
+              <option key={r} value={r} style={{ background: '#050814', color: '#fff' }}>{r}</option>
+            ))}
+          </select>
+        </div>
       </div>
 
       <iframe
@@ -55,7 +75,8 @@ export function LifecycleVisualizer({ role, token }: LifecycleVisualizerProps) {
         onLoad={() => setLoaded(true)}
         style={{
           width: '100%',
-          height: '100%',
+          flex: 1,
+          minHeight: 0,
           border: 'none',
           background: '#050814'
         }}

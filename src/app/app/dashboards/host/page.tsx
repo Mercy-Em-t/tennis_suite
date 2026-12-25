@@ -33,17 +33,33 @@ export default function GlobalHostDashboard() {
           <p className={styles.pageSubtitle}>Manage your localized operations</p>
         </div>
         <div className={styles.headerActions}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginRight: '16px' }}>
-            <span style={{ fontSize: '14px', color: isSandbox ? 'var(--warning)' : 'var(--text-muted)' }}>
-              Sandbox Mode
-            </span>
+          <label
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '6px 12px',
+              borderRadius: '999px',
+              border: isSandbox
+                ? '1px solid rgba(210, 168, 255, 0.4)'
+                : '1px solid rgba(255, 255, 255, 0.12)',
+              background: isSandbox
+                ? 'rgba(210, 168, 255, 0.12)'
+                : 'rgba(255, 255, 255, 0.04)',
+              cursor: 'pointer',
+              userSelect: 'none',
+            }}
+          >
             <input
               type="checkbox"
               checked={isSandbox}
               onChange={(e) => setIsSandbox(e.target.checked)}
-              style={{ cursor: 'pointer' }}
+              style={{ cursor: 'pointer', accentColor: '#d2a8ff', margin: 0 }}
             />
-          </div>
+            <span style={{ fontSize: '0.8rem', fontWeight: 700, color: isSandbox ? 'var(--warning)' : 'var(--text-muted)', whiteSpace: 'nowrap' }}>
+              Sandbox Mode
+            </span>
+          </label>
           <a className={styles.validationLink} href="/app/dashboards/host/lifecycle">
             3D Lifecycle Map ↗
           </a>

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, use } from 'react';
+import Link from 'next/link';
 import useSWR from 'swr';
 import { DndContext, closestCorners, DragOverlay } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
@@ -113,6 +114,9 @@ export default function MatchDispatcher({ params }: { params: Promise<{ id: stri
       
       <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '24px', marginBottom: '32px' }}>
         <div>
+          <Link href={`/app/dashboards/tournaments/${resolvedParams.id}`} style={{ color: '#58a6ff', textDecoration: 'none', fontSize: '0.875rem', display: 'inline-block', marginBottom: '12px' }}>
+            &larr; Back to Command Center
+          </Link>
           <h1 style={{ fontSize: '2rem', fontWeight: 900, margin: 0 }}>Match Dispatcher</h1>
           <p style={{ color: '#8b949e', margin: 0 }}>Manage the order of play. Current Stage: <strong style={{color:'#fff'}}>{tournament.currentStage}</strong></p>
         </div>

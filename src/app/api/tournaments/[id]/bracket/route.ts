@@ -89,9 +89,25 @@ export async function GET(request: Request, props: { params: Promise<{ id: strin
       nextMatchId: m.nextMatchId
     }));
 
+    // Shape Pool Matches (for fallback display when Pool rows haven't been created yet)
+    const shapedPoolMatches = poolMatches.map(m => ({
+      id: m.id,
+      stage: m.stage,
+      status: m.status,
+      category: m.category || 'General',
+      poolId: m.poolId,
+      teamA: m.teamA?.franchiseName || m.placeholderA,
+      teamB: m.teamB?.franchiseName || m.placeholderB,
+      teamAId: m.teamAId,
+      teamBId: m.teamBId,
+      scoreState: m.scoreState,
+      winnerId: m.winnerId,
+    }));
+
     // Extract all unique categories
     const allCategories = new Set<string>();
     pools.forEach(p => { if (p.category) allCategories.add(p.category); });
+    shapedPoolMatches.forEach(pm => { if (pm.category) allCategories.add(pm.category); });
     knockouts.forEach(k => { if (k.category) allCategories.add(k.category); });
     const categories = Array.from(allCategories).sort();
 
@@ -100,6 +116,7 @@ export async function GET(request: Request, props: { params: Promise<{ id: strin
       tournamentId,
       categories,
       pools: shapedPools,
+      poolMatches: shapedPoolMatches,
       knockouts: shapedKnockouts
     });
 

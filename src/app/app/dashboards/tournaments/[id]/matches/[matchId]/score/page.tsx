@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, use } from 'react';
+import Link from 'next/link';
 import useSWR from 'swr';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
@@ -75,6 +76,9 @@ export default function MatchScoringMVP({ params }: { params: Promise<{ id: stri
     <div style={{ padding: '24px', color: '#f0f6fc', background: '#0d1117', minHeight: '100vh', fontFamily: 'Inter, sans-serif' }}>
       
       <header style={{ marginBottom: '32px' }}>
+        <Link href={`/app/dashboards/tournaments/${resolvedParams.id}`} style={{ color: '#58a6ff', textDecoration: 'none', fontSize: '0.875rem', display: 'inline-block', marginBottom: '12px' }}>
+          &larr; Back to Command Center
+        </Link>
         <h1 style={{ fontSize: '1.5rem', fontWeight: 900, margin: 0, color: '#58a6ff' }}>Referee Terminal</h1>
         <p style={{ color: '#8b949e', margin: 0 }}>Match ID: {match.id}</p>
         <div style={{ marginTop: '8px' }}>
@@ -90,7 +94,7 @@ export default function MatchScoringMVP({ params }: { params: Promise<{ id: stri
           <Button 
             onClick={() => handleCompleteMatch(match.teamAId)} 
             disabled={submitting || match.status === 'COMPLETED' || !match.teamAId}
-            style={{ padding: '32px', fontSize: '1.2rem', background: '#21262d', border: '1px solid #d2a8ff' }}
+            style={{ padding: '32px', fontSize: '1.2rem', fontWeight: 700, color: '#f0f6fc', background: '#21262d', border: '1px solid #d2a8ff' }}
           >
             {nameA} Won
           </Button>
@@ -98,7 +102,7 @@ export default function MatchScoringMVP({ params }: { params: Promise<{ id: stri
           <Button 
             onClick={() => handleCompleteMatch(match.teamBId)} 
             disabled={submitting || match.status === 'COMPLETED' || !match.teamBId}
-            style={{ padding: '32px', fontSize: '1.2rem', background: '#21262d', border: '1px solid #58a6ff' }}
+            style={{ padding: '32px', fontSize: '1.2rem', fontWeight: 700, color: '#f0f6fc', background: '#21262d', border: '1px solid #58a6ff' }}
           >
             {nameB} Won
           </Button>

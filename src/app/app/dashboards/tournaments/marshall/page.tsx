@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import useSWR from 'swr';
 import { motion, AnimatePresence } from 'framer-motion';
 import styles from './marshall.module.css';
@@ -120,9 +121,12 @@ export default function MarshallDashboard() {
   const activeDisputes = disputes.length;
   const staffCount    = MOCK_STAFF.length;
 
-  const handleLogout = () => {
-    document.cookie = 'auth_token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
-    window.location.href = '/';
+  const handleLogout = async () => {
+    try {
+      await fetch('/api/auth/signout', { method: 'POST' });
+    } finally {
+      window.location.href = '/login';
+    }
   };
 
   const handleResolve = (disputeId: string) => {
@@ -147,6 +151,9 @@ export default function MarshallDashboard() {
       {/* ── Header ── */}
       <header className={styles.header}>
         <div>
+          <Link href="/app/dashboards/host" style={{ color: '#58a6ff', textDecoration: 'none', fontSize: '0.875rem', display: 'inline-block', marginBottom: '10px' }}>
+            &larr; Back to Host Control Center
+          </Link>
           <h1 className={styles.pageTitle}>Marshall Command</h1>
           <p className={styles.pageSubtitle}>Venue operations · Court assignment · Dispute resolution</p>
         </div>

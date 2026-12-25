@@ -56,6 +56,7 @@ export default function BracketDashboard({ params }: { params: Promise<{ id: str
 
   // Filter Data
   const pools = (data.pools || []).filter((p: any) => p.category === selectedCategory || !p.category);
+  const poolMatches = (data.poolMatches || []).filter((m: any) => m.category === selectedCategory || !m.category);
   const knockouts = (data.knockouts || []).filter((k: any) => k.category === selectedCategory || !k.category);
 
   // Group knockouts by stage
@@ -179,6 +180,28 @@ export default function BracketDashboard({ params }: { params: Promise<{ id: str
                   </tbody>
                 </table>
               </Card>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Pool Matches Fallback (when matches exist before Pool groups are generated) */}
+      {pools.length === 0 && poolMatches.length > 0 && (
+        <div style={{ marginBottom: '48px' }}>
+          <h2 style={{ fontSize: '1.4rem', fontWeight: 800, marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <Grid size={20} color="#58a6ff" /> Pool Matches
+          </h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '20px' }}>
+            {poolMatches.map((match: any) => (
+              <div key={match.id} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0 4px' }}>
+                  <Badge variant={match.status === 'IN_PROGRESS' ? 'accent' : match.status === 'COMPLETED' ? 'success' : 'default'}>
+                    {match.status}
+                  </Badge>
+                  <span style={{ fontSize: '0.75rem', color: '#8b949e' }}>{match.stage}</span>
+                </div>
+                <MatchNode match={match} />
+              </div>
             ))}
           </div>
         </div>

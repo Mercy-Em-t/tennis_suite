@@ -62,24 +62,21 @@
 .statBar {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2px;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 14px;
-  overflow: hidden;
+  gap: 16px;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
   margin-bottom: 40px;
 }
 
 .statCell {
   background: #161b22;
-  padding: 24px 28px;
+  padding: 20px 24px;
   display: flex;
   align-items: center;
   gap: 16px;
-  border-right: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-.statCell:last-child {
-  border-right: none;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
 }
 
 .statIcon {
@@ -109,11 +106,12 @@
 }
 
 .statDesc {
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 700;
   color: #8b949e;
   text-transform: uppercase;
   letter-spacing: 0.07em;
+  white-space: nowrap;
 }
 
 /* ─── Create Panel ─── */
