@@ -127,7 +127,7 @@ export function Sidebar({ role, navItems, user }: SidebarProps) {
           left: 0,
           width: '280px',
           zIndex: 50,
-          transition: 'transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+          transition: isMobile ? 'transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)' : 'none',
           transform: isOpen ? 'translateX(0)' : 'translateX(-100%)',
         }}
       >

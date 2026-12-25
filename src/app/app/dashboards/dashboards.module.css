@@ -18,3 +18,9 @@
     padding-top: 60px;
   }
 }
+
+@media (min-width: 1024px) {
+  .shell aside {
+    transform: translateX(0) !important;
+  }
+}
