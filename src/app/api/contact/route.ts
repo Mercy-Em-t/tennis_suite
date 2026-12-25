@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { sendRawEmail } from '@/lib/mail/dispatch';
 import { apiLimiter, getIpIdentifier } from '@/lib/rate-limit';
 import { ContactSubmissionSchema, escapeHtml } from '@/lib/schemas';
+import { parseJsonBody } from '@/lib/http/parse-json';
 
 export async function POST(request: Request) {
   try {
@@ -14,7 +15,9 @@ export async function POST(request: Request) {
       );
     }
 
-    const rawBody = await request.json();
+    const bodyResult = await parseJsonBody(request);
+    if (!bodyResult.ok) return bodyResult.response;
+    const rawBody = bodyResult.data;
     const parsed = ContactSubmissionSchema.safeParse(rawBody);
     if (!parsed.success) {
       return NextResponse.json(

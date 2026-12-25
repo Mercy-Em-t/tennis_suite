@@ -28,8 +28,8 @@ describe('QA Phase 2 (White-Box): src/lib/auth/rbac.ts', () => {
     ]);
   });
 
-  // CR-001
-  it.fails('normalizeRole defaults whitespace-only input to player (CR-001)', () => {
+  // CR-001 (fixed)
+  it('normalizeRole defaults whitespace-only input to player (CR-001)', () => {
     expect(normalizeRole('   ')).toBe('player');
     expect(normalizeRole('\t\n')).toBe('player');
   });
@@ -112,8 +112,8 @@ describe('QA Phase 2 (White-Box): src/lib/auth/rbac.ts', () => {
     expect(resolveFallbackPath('manager')).toBe('/app/dashboards/manager');
   });
 
-  // CR-001
-  it.fails('resolveFallbackPath does not emit trailing slash path for whitespace role (CR-001)', () => {
+  // CR-001 (fixed)
+  it('resolveFallbackPath does not emit trailing slash path for whitespace role (CR-001)', () => {
     expect(resolveFallbackPath('   ')).toBe('/app/dashboards/player');
   });
 });
@@ -282,6 +282,13 @@ describe('QA Phase 2 (White-Box): src/lib/schemas/index.ts', () => {
 // ---------------------------------------------------------------------------
 // 3. Slug (`src/lib/slug.ts`)
 // ---------------------------------------------------------------------------
+vi.mock('next/headers', () => ({
+  cookies: vi.fn().mockResolvedValue({
+    get: vi.fn().mockReturnValue(undefined),
+    set: vi.fn(),
+  }),
+}));
+
 vi.mock('@/lib/prisma', () => ({
   prisma: {
     tournament: { findUnique: vi.fn(), findFirst: vi.fn() },
@@ -436,16 +443,16 @@ describe('QA Phase 2 (White-Box): src/lib/rate-limit.ts', () => {
     vi.doUnmock('@upstash/ratelimit');
   });
 
-  // CR-002
-  it.fails('getIpIdentifier falls back to x-real-ip when x-forwarded-for is whitespace (CR-002)', () => {
+  // CR-002 (fixed)
+  it('getIpIdentifier falls back to x-real-ip when x-forwarded-for is whitespace (CR-002)', () => {
     const req = new Request('http://localhost', {
       headers: { 'x-forwarded-for': '   ', 'x-real-ip': '203.0.113.55' },
     });
     expect(getIpIdentifier(req)).toBe('203.0.113.55');
   });
 
-  // CR-002
-  it.fails('getIpIdentifier falls back to 127.0.0.1 when x-forwarded-for is empty string (CR-002)', () => {
+  // CR-002 (fixed)
+  it('getIpIdentifier falls back to 127.0.0.1 when x-forwarded-for is empty string (CR-002)', () => {
     const req = new Request('http://localhost', {
       headers: { 'x-forwarded-for': '' },
     });
@@ -625,8 +632,8 @@ describe('QA Phase 2 (White-Box): Entry & Public API Route Branches', () => {
     expect(vi.mocked(sendRawEmail).mock.calls[0][0].to).toBe('support@tmsavannah.com');
   });
 
-  // CR-003
-  it.fails('contact: returns 400 (not 500) on malformed JSON body (CR-003)', async () => {
+  // CR-003 (fixed)
+  it('contact: returns 400 (not 500) on malformed JSON body (CR-003)', async () => {
     const errSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     const res = await contactPost(
       jsonReq('http://localhost/api/contact', '{bad', { 'x-forwarded-for': nextIp() })
@@ -673,8 +680,8 @@ describe('QA Phase 2 (White-Box): Entry & Public API Route Branches', () => {
     ).toBe(503);
   });
 
-  // CR-003
-  it.fails('login: returns 400 (not 500) on malformed JSON body (CR-003)', async () => {
+  // CR-003 (fixed)
+  it('login: returns 400 (not 500) on malformed JSON body (CR-003)', async () => {
     const res = await loginPost(
       jsonReq('http://localhost/api/auth/login', '{bad', { 'x-forwarded-for': nextIp() })
     );
@@ -682,8 +689,8 @@ describe('QA Phase 2 (White-Box): Entry & Public API Route Branches', () => {
   });
 
   // --- POST /api/auth/register ---
-  // CR-004
-  it.fails('register: returns 409 Conflict (not 400) for duplicate email (CR-004)', async () => {
+  // CR-004 (fixed)
+  it('register: returns 409 Conflict (not 400) for duplicate email (CR-004)', async () => {
     vi.mocked(prisma.user.findUnique).mockResolvedValueOnce({ id: 'existing' } as any);
     const res = await registerPost(
       jsonReq(
@@ -695,10 +702,8 @@ describe('QA Phase 2 (White-Box): Entry & Public API Route Branches', () => {
     expect(res.status).toBe(409);
   });
 
-  // CR-005
-  it.fails('register: rejects whitespace-only password (CR-005)', async () => {
-    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(null);
-    vi.mocked(prisma.user.create).mockResolvedValueOnce({ id: 'u1', name: 'WS', email: 'ws@example.com', role: 'PLAYER' } as any);
+  // CR-005 (fixed)
+  it('register: rejects whitespace-only password (CR-005)', async () => {
     const res = await registerPost(
       jsonReq(
         'http://localhost/api/auth/register',
@@ -709,10 +714,8 @@ describe('QA Phase 2 (White-Box): Entry & Public API Route Branches', () => {
     expect(res.status).toBe(400);
   });
 
-  // CR-005
-  it.fails('register: rejects invalid non-numeric skillLevel instead of passing NaN to Prisma (CR-005)', async () => {
-    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(null);
-    vi.mocked(prisma.user.create).mockResolvedValueOnce({ id: 'u1', name: 'SL', email: 'sl@example.com', role: 'PLAYER' } as any);
+  // CR-005 (fixed)
+  it('register: rejects invalid non-numeric skillLevel instead of passing NaN to Prisma (CR-005)', async () => {
     const res = await registerPost(
       jsonReq(
         'http://localhost/api/auth/register',
@@ -747,7 +750,7 @@ describe('QA Phase 2 (White-Box): Entry & Public API Route Branches', () => {
 
   // --- POST /api/auth/guest-register ---
   it('guest-register: blocks CLOSED and PRE_REGISTRATION phases when matched by tournament id', async () => {
-    vi.mocked(prisma.tournament.findUnique).mockResolvedValueOnce({
+    vi.mocked(prisma.tournament.findFirst).mockResolvedValueOnce({
       id: 't-closed',
       registrationPhase: 'CLOSED',
     } as any);
@@ -763,7 +766,7 @@ describe('QA Phase 2 (White-Box): Entry & Public API Route Branches', () => {
       ).status
     ).toBe(403);
 
-    vi.mocked(prisma.tournament.findUnique).mockResolvedValueOnce({
+    vi.mocked(prisma.tournament.findFirst).mockResolvedValueOnce({
       id: 't-pre',
       registrationPhase: 'PRE_REGISTRATION',
     } as any);
@@ -780,11 +783,13 @@ describe('QA Phase 2 (White-Box): Entry & Public API Route Branches', () => {
     ).toBe(403);
   });
 
-  // CR-006
-  it.fails('guest-register: enforces CLOSED phase when tournamentId is passed as slug (CR-006)', async () => {
-    // Route only queries `where: { id: tournamentId }`, missing `slug`
-    vi.mocked(prisma.tournament.findUnique).mockResolvedValueOnce(null);
-    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce({ id: 'existing' } as any);
+  // CR-006 (fixed)
+  it('guest-register: enforces CLOSED phase when tournamentId is passed as slug (CR-006)', async () => {
+    vi.mocked(prisma.tournament.findFirst).mockResolvedValueOnce({
+      id: 't-closed',
+      slug: 'closed-slug',
+      registrationPhase: 'CLOSED',
+    } as any);
     const res = await guestRegisterPost(
       jsonReq(
         'http://localhost/api/auth/guest-register',
@@ -844,8 +849,8 @@ describe('QA Phase 2 (White-Box): Entry & Public API Route Branches', () => {
   });
 
   // --- POST /api/payments/mpesa/stkpush ---
-  // CR-007
-  it.fails('stkpush: rejects unauthenticated requests with 401 per Spec 04 (CR-007)', async () => {
+  // CR-007 (fixed)
+  it('stkpush: rejects unauthenticated requests with 401 per Spec 04 (CR-007)', async () => {
     process.env.GATEWAY_API_KEY = 'gw-key';
     vi.stubGlobal(
       'fetch',
@@ -917,19 +922,21 @@ describe('QA Phase 2 (White-Box): Entry & Public API Route Branches', () => {
     expect(prisma.team.create).not.toHaveBeenCalled();
   });
 
-  // CR-008
-  it.fails('mpesa callback: correlates stripped accountRef back to spaced teamName (CR-008)', async () => {
-    // stkpush transforms "Ace Squad" -> accountRef "AceSquad"
-    // callback queries `where: { teamName: { startsWith: "AceSquad" } }`, which misses "Ace Squad"!
+  // CR-008 (fixed)
+  it('mpesa callback: correlates exact sourceReference back to spaced teamName (CR-008)', async () => {
     process.env.GATEWAY_WEBHOOK_SECRET = 'sec-123';
     vi.mocked(prisma.transaction.findFirst).mockImplementationOnce((async (args: any) => {
-      const prefix = args?.where?.teamName?.startsWith;
-      return 'Ace Squad'.startsWith(prefix) ? ({ id: 'tx-space', amount: 50, tournamentId: 't1', teamName: 'Ace Squad', categories: '["Open"]' } as any) : null;
+      const orClauses = args?.where?.OR ?? [];
+      const matched = orClauses.some((c: any) => c.sourceReference === 'A1B2C3D4E5F6');
+      return matched
+        ? ({ id: 'tx-space', amount: 50, tournamentId: 't1', teamName: 'Ace Squad', sourceReference: 'A1B2C3D4E5F6', categories: '["Open"]' } as any)
+        : null;
     }) as any);
+    const teamCreate = vi.fn().mockResolvedValue({ id: 'team-1' });
     vi.mocked(prisma.$transaction).mockImplementationOnce(async (fn: any) =>
       fn({
         transaction: { updateMany: vi.fn().mockResolvedValue({ count: 1 }) },
-        team: { create: vi.fn().mockResolvedValue({ id: 'team-1' }) },
+        team: { create: teamCreate },
         ledgerEntry: { create: vi.fn().mockResolvedValue({ id: 'le-1' }) },
       })
     );
@@ -937,11 +944,13 @@ describe('QA Phase 2 (White-Box): Entry & Public API Route Branches', () => {
     const res = await mpesaCallbackPost(
       jsonReq(
         'http://localhost/api/payments/mpesa/callback',
-        JSON.stringify({ gateway_transaction_id: 'g2', status: 'COMPLETED', source_reference: 'AceSquad' }),
+        JSON.stringify({ gateway_transaction_id: 'g2', status: 'COMPLETED', source_reference: 'A1B2C3D4E5F6' }),
         { authorization: 'Bearer sec-123' }
       )
     );
     const data = await res.json();
     expect(data.ResultDesc).toBe('Accepted');
+    expect(teamCreate).toHaveBeenCalledTimes(1);
+    expect(teamCreate.mock.calls[0][0].data.franchiseName).toBe('Ace Squad');
   });
 });

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { logger } from '@/lib/logger';
+import { parseJsonBody } from '@/lib/http/parse-json';
 
 export async function POST(request: Request) {
   try {
@@ -17,7 +18,9 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const payload = await request.json();
+    const bodyResult = await parseJsonBody<Record<string, any>>(request);
+    if (!bodyResult.ok) return bodyResult.response;
+    const payload = bodyResult.data && typeof bodyResult.data === 'object' ? bodyResult.data : {};
 
     if (!payload.gateway_transaction_id || !payload.source_reference) {
       return NextResponse.json({ error: 'Invalid callback payload' }, { status: 400 });
@@ -36,7 +39,7 @@ export async function POST(request: Request) {
         `Payment of KES ${amount} successful for ${source_reference}. Receipt: ${mpesa_receipt}`
       );
       const team = await prisma.team.findFirst({
-        where: { franchiseName: { startsWith: source_reference } },
+        where: { stripeSessionId: source_reference },
       });
       if (team) {
         await prisma.team.update({

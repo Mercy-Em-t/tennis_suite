@@ -29,6 +29,7 @@ async function main() {
       formatType: 'Standard',
       location: 'Nairobi Club',
       prizeMoney: '$5,000',
+      registrationFee: 50,
       registrationPhase: 'EARLY',
       isActive: true,
       maxTeams: 16,

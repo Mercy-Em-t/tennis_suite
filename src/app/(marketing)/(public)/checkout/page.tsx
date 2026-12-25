@@ -30,12 +30,39 @@ function CheckoutContent() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState('');
+  const [requiresAuth, setRequiresAuth] = useState(false);
   const [checkoutRequestId, setCheckoutRequestId] = useState<string | null>(null);
+  const [tournamentName, setTournamentName] = useState<string | null>(null);
+  const [registrationFee, setRegistrationFee] = useState<number | null>(null);
+  const [loadingFee, setLoadingFee] = useState(true);
 
   useEffect(() => {
     if (!tournamentId || !franchiseName) {
       router.push('/');
+      return;
     }
+    let cancelled = false;
+    fetch(`/api/public/tournaments/${encodeURIComponent(tournamentId)}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled) return;
+        const t = data?.tournament;
+        if (t?.name) setTournamentName(t.name);
+        if (typeof t?.registrationFee === 'number' && t.registrationFee > 0) {
+          setRegistrationFee(t.registrationFee);
+        } else {
+          setRegistrationFee(null);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setRegistrationFee(null);
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingFee(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [tournamentId, franchiseName, router]);
 
   // Polling logic when checkoutRequestId is present
@@ -74,6 +101,7 @@ function CheckoutContent() {
     }
     setIsProcessing(true);
     setError('');
+    setRequiresAuth(false);
 
     try {
       const res = await fetch('/api/payments/mpesa/stkpush', {
@@ -84,12 +112,15 @@ function CheckoutContent() {
           name: franchiseName,
           categories,
           phoneNumber,
-          email: emailParam,
-          amount: 50 // Demo amount
+          email: emailParam || undefined,
         }),
       });
 
       const data = await res.json();
+      if (res.status === 401) {
+        setRequiresAuth(true);
+        throw new Error('Please sign in to complete your M-Pesa payment.');
+      }
       if (!res.ok) throw new Error(data.error || 'Payment processing failed');
 
       // Save request ID to start polling
@@ -129,13 +160,16 @@ function CheckoutContent() {
                 Tennis <span className={styles.brandAccent}>Suite</span> Checkout
               </div>
               <h2 style={{ fontSize: '1.5rem', color: 'var(--text-main)', marginBottom: '8px' }}>Complete Registration</h2>
+              {tournamentName && (
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '4px' }}>{tournamentName}</p>
+              )}
               <p style={{ color: 'var(--text-muted)' }}>Team: <strong>{franchiseName}</strong></p>
             </div>
 
             <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px', padding: '20px', marginBottom: '24px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px', color: '#c9d1d9' }}>
                 <span>Tournament Entry Fee</span>
-                <span>Ksh 50</span>
+                <span>{loadingFee ? 'Loading...' : registrationFee !== null ? `Ksh ${registrationFee}` : 'Unavailable'}</span>
               </div>
               {categories.length > 0 && (
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px', color: '#c9d1d9', fontSize: '0.9rem' }}>
@@ -145,7 +179,7 @@ function CheckoutContent() {
               )}
               <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '16px', paddingTop: '16px', borderTop: '1px solid rgba(255,255,255,0.1)', color: 'var(--text-main)', fontWeight: 'bold', fontSize: '1.1rem' }}>
                 <span>Total Due</span>
-                <span>Ksh 50</span>
+                <span>{loadingFee ? 'Loading...' : registrationFee !== null ? `Ksh ${registrationFee}` : 'Unavailable'}</span>
               </div>
             </div>
 
@@ -179,6 +213,18 @@ function CheckoutContent() {
                 {error && (
                   <div style={{ background: 'rgba(248, 81, 73, 0.1)', color: '#f85149', padding: '12px', borderRadius: '6px', fontSize: '0.875rem', border: '1px solid rgba(248,81,73,0.3)', marginBottom: '24px' }}>
                     {error}
+                    {requiresAuth && (
+                      <div style={{ marginTop: '8px' }}>
+                        <Link
+                          href={`/login?redirect=${encodeURIComponent(
+                            `/checkout?${searchParams.toString()}`
+                          )}`}
+                          style={{ color: '#58a6ff', textDecoration: 'underline', fontWeight: 600 }}
+                        >
+                          Sign in to continue →
+                        </Link>
+                      </div>
+                    )}
                   </div>
                 )}
 

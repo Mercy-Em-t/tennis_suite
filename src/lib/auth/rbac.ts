@@ -7,7 +7,7 @@ export const ORGANIZER_ROLES = new Set([
 ]);
 
 export function normalizeRole(role?: string | null): string {
-  return (role || 'player').trim().toLowerCase();
+  return (role?.trim() || 'player').toLowerCase();
 }
 
 export function isDashboardAllowed(

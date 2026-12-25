@@ -6,6 +6,8 @@ import { signToken } from '@/lib/auth';
 import { hashPassword } from '@/lib/auth/password';
 import { apiLimiter, getIpIdentifier } from '@/lib/rate-limit';
 import { sendTemplateEmail } from '@/lib/mail/dispatch';
+import { parseJsonBody } from '@/lib/http/parse-json';
+import { GuestRegisterInputSchema } from '@/lib/schemas';
 
 export async function POST(request: Request) {
   try {
@@ -18,32 +20,55 @@ export async function POST(request: Request) {
       );
     }
 
-    const body = await request.json();
-    const { name, email, categories, tournamentId } = body;
-    const franchiseName = body.franchiseName || body.teamName;
+    const bodyResult = await parseJsonBody(request);
+    if (!bodyResult.ok) return bodyResult.response;
 
-    if (!name || !email) {
-      return NextResponse.json({ error: 'Name and email are required.' }, { status: 400 });
+    const parsed = GuestRegisterInputSchema.safeParse(bodyResult.data);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: 'Name and valid email are required.', issues: parsed.error.flatten() },
+        { status: 400 }
+      );
     }
 
-    const normalizedEmail = String(email).trim().toLowerCase();
+    const { name, email, categories, tournamentId } = parsed.data;
+    const franchiseName = parsed.data.franchiseName || parsed.data.teamName || undefined;
+
+    if (franchiseName && (!categories || categories.length === 0)) {
+      return NextResponse.json(
+        { error: 'At least one category is required when registering a team.' },
+        { status: 400 }
+      );
+    }
+
+    const normalizedEmail = email.toLowerCase();
+    let canonicalTournamentId: string | undefined;
 
     if (tournamentId) {
-      const tournament = await prisma.tournament.findUnique({ where: { id: tournamentId } });
+      const tournament = await prisma.tournament.findFirst({
+        where: { OR: [{ id: tournamentId }, { slug: tournamentId }] },
+      });
+      if (!tournament) {
+        return NextResponse.json(
+          { error: 'Tournament not found.' },
+          { status: 404 }
+        );
+      }
       if (
-        tournament?.registrationPhase === 'CLOSED' ||
-        (tournament?.registrationEnd && new Date() > new Date(tournament.registrationEnd))
+        tournament.registrationPhase === 'CLOSED' ||
+        (tournament.registrationEnd && new Date() > new Date(tournament.registrationEnd))
       ) {
         return NextResponse.json(
           { error: 'Registration is closed for this tournament.' },
           { status: 403 }
         );
-      } else if (tournament?.registrationPhase === 'PRE_REGISTRATION') {
+      } else if (tournament.registrationPhase === 'PRE_REGISTRATION') {
         return NextResponse.json(
           { error: 'Registration has not opened yet.' },
           { status: 403 }
         );
       }
+      canonicalTournamentId = tournament.id;
     }
 
     // Security fix: never issue a session cookie for an already-existing account without password auth.
@@ -59,7 +84,7 @@ export async function POST(request: Request) {
     const hashedPassword = await hashPassword(randomPassword);
     const user = await prisma.user.create({
       data: {
-        name: String(name).trim(),
+        name,
         email: normalizedEmail,
         passwordHash: hashedPassword,
         role: 'PLAYER',
@@ -107,7 +132,7 @@ export async function POST(request: Request) {
     let checkoutUrl: string | null = null;
 
     if (franchiseName) {
-      let targetTournamentId = tournamentId;
+      let targetTournamentId = canonicalTournamentId;
 
       if (!targetTournamentId) {
         const activeTournament = await prisma.tournament.findFirst({

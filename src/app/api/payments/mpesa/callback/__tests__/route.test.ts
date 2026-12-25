@@ -34,18 +34,19 @@ describe('POST /api/payments/mpesa/callback (Decision D6)', () => {
 
   it('rejects requests with missing or invalid webhook secret', async () => {
     const res = await POST(
-      makeReq({ gateway_transaction_id: 'gw1', status: 'COMPLETED', source_reference: 'Aces' })
+      makeReq({ gateway_transaction_id: 'gw1', status: 'COMPLETED', source_reference: 'A1B2C3D4E5F6' })
     );
     expect(res.status).toBe(401);
   });
 
-  it('atomically creates REGISTERED Team rows and balanced LedgerEntry records on COMPLETED', async () => {
+  it('atomically creates REGISTERED Team rows and balanced LedgerEntry records on COMPLETED using exact sourceReference match', async () => {
     vi.mocked(prisma.transaction.findFirst).mockResolvedValue({
       id: 'tx_1',
       amount: 1001,
       status: 'PENDING',
       tournamentId: 'tourney_1',
-      teamName: 'AceSquad',
+      teamName: 'Ace Squad',
+      sourceReference: 'A1B2C3D4E5F6',
       categories: JSON.stringify({ list: ['Singles', 'Doubles'], email: 'a@b.com' }),
     } as any);
 
@@ -71,14 +72,24 @@ describe('POST /api/payments/mpesa/callback (Decision D6)', () => {
           gateway_transaction_id: 'gw_1',
           status: 'COMPLETED',
           mpesa_receipt: 'SHG123',
-          source_reference: 'AceSquad',
+          source_reference: 'A1B2C3D4E5F6',
         },
         'Bearer test-webhook-secret'
       )
     );
 
     expect(res.status).toBe(200);
+    expect(prisma.transaction.findFirst).toHaveBeenCalledWith({
+      where: {
+        OR: [
+          { sourceReference: 'A1B2C3D4E5F6' },
+          { checkoutRequestId: 'A1B2C3D4E5F6' },
+        ],
+      },
+      orderBy: { createdAt: 'desc' },
+    });
     expect(tx.team.create).toHaveBeenCalledTimes(2);
+    expect(tx.team.create.mock.calls[0][0].data.franchiseName).toBe('Ace Squad');
     expect(tx.team.create.mock.calls[0][0].data.paymentStatus).toBe('REGISTERED');
     expect(tx.team.create.mock.calls[1][0].data.paymentStatus).toBe('REGISTERED');
     expect(tx.ledgerEntry.create).toHaveBeenCalledTimes(2);
@@ -96,7 +107,8 @@ describe('POST /api/payments/mpesa/callback (Decision D6)', () => {
       amount: 500,
       status: 'COMPLETED',
       tournamentId: 'tourney_1',
-      teamName: 'AceSquad',
+      teamName: 'Ace Squad',
+      sourceReference: 'A1B2C3D4E5F6',
       categories: JSON.stringify({ list: ['Singles'] }),
     } as any);
 
@@ -113,7 +125,7 @@ describe('POST /api/payments/mpesa/callback (Decision D6)', () => {
           gateway_transaction_id: 'gw_1',
           status: 'COMPLETED',
           mpesa_receipt: 'SHG123',
-          source_reference: 'AceSquad',
+          source_reference: 'A1B2C3D4E5F6',
         },
         'Bearer test-webhook-secret'
       )

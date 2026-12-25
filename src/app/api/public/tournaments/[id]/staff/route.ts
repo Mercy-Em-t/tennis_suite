@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { hashPassword } from '@/lib/auth/password';
 import { apiLimiter, getIpIdentifier } from '@/lib/rate-limit';
+import { parseJsonBody } from '@/lib/http/parse-json';
 
 const ALLOWED_STAFF_APPLICATION_ROLES = ['REFEREE', 'MARSHALL'] as const;
 
@@ -18,7 +19,9 @@ export async function POST(request: Request, props: { params: Promise<{ id: stri
     }
 
     const params = await props.params;
-    const body = await request.json();
+    const bodyResult = await parseJsonBody<Record<string, unknown>>(request);
+    if (!bodyResult.ok) return bodyResult.response;
+    const body = bodyResult.data && typeof bodyResult.data === 'object' ? bodyResult.data : {};
     const { name, email, role } = body;
     const slugOrId = params.id;
 

@@ -358,6 +358,7 @@ model Transaction {
   merchantRequestId String?  @unique // From Safaricom STK Push
   checkoutRequestId String?  @unique // From Safaricom STK Push
   mpesaReceiptNumber String? @unique // Actual M-Pesa receipt code
+  sourceReference    String? @unique // Deterministic alphanumeric gateway correlation ID
   status            String   @default("PENDING") // PENDING, COMPLETED, FAILED
   tournamentId      String
   teamName          String

@@ -1,6 +1,9 @@
+import { randomBytes } from 'crypto';
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { requireAuth } from '@/lib/auth/require-auth';
 import { checkoutLimiter, getIpIdentifier } from '@/lib/rate-limit';
+import { parseJsonBody } from '@/lib/http/parse-json';
 import { MpesaStkPushInputSchema } from '@/lib/schemas';
 
 export async function POST(request: Request) {
@@ -14,6 +17,9 @@ export async function POST(request: Request) {
       );
     }
 
+    const authResult = await requireAuth();
+    if (authResult instanceof NextResponse) return authResult;
+
     const gatewayApiKey = process.env.GATEWAY_API_KEY;
     if (!gatewayApiKey) {
       return NextResponse.json(
@@ -22,8 +28,10 @@ export async function POST(request: Request) {
       );
     }
 
-    const rawBody = await request.json();
-    const parsed = MpesaStkPushInputSchema.safeParse(rawBody);
+    const bodyResult = await parseJsonBody(request);
+    if (!bodyResult.ok) return bodyResult.response;
+
+    const parsed = MpesaStkPushInputSchema.safeParse(bodyResult.data);
     if (!parsed.success) {
       return NextResponse.json(
         { error: 'Missing or invalid payment fields.', issues: parsed.error.flatten() },
@@ -31,8 +39,26 @@ export async function POST(request: Request) {
       );
     }
 
-    const { phoneNumber, amount, tournamentId, name, categories, email } = parsed.data;
-    const accountRef = name.substring(0, 12).replace(/[^a-zA-Z0-9]/g, '');
+    const { phoneNumber, tournamentId, name, categories, email } = parsed.data;
+
+    const tournament = await prisma.tournament.findFirst({
+      where: { OR: [{ id: tournamentId }, { slug: tournamentId }] },
+      select: { id: true, name: true, registrationFee: true },
+    });
+
+    if (!tournament) {
+      return NextResponse.json({ error: 'Tournament not found.' }, { status: 404 });
+    }
+
+    if (!tournament.registrationFee || tournament.registrationFee <= 0) {
+      return NextResponse.json(
+        { error: 'Tournament registration fee is not configured.' },
+        { status: 400 }
+      );
+    }
+
+    const authoritativeAmount = tournament.registrationFee;
+    const sourceReference = randomBytes(6).toString('hex').toUpperCase();
     const appBaseUrl = (process.env.NEXT_PUBLIC_APP_URL || 'https://sports.tmsavannah.com').replace(
       /\/+$/,
       ''
@@ -46,8 +72,8 @@ export async function POST(request: Request) {
       },
       body: JSON.stringify({
         source_app: 'sports',
-        source_reference: accountRef,
-        amount,
+        source_reference: sourceReference,
+        amount: authoritativeAmount,
         phone_number: phoneNumber,
         webhook_url: `${appBaseUrl}/api/payments/mpesa/callback`,
         customer_email: email,
@@ -61,11 +87,12 @@ export async function POST(request: Request) {
 
     const transaction = await prisma.transaction.create({
       data: {
-        amount,
+        amount: authoritativeAmount,
         phoneNumber,
         merchantRequestId: mpesaRes.MerchantRequestID,
         checkoutRequestId: mpesaRes.CheckoutRequestID,
-        tournamentId,
+        sourceReference,
+        tournamentId: tournament.id,
         teamName: name,
         categories: JSON.stringify({ list: categories, email }),
       },

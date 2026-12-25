@@ -42,8 +42,8 @@ describe('QA Phase 1 (Black-Box): rbac', () => {
       expect(normalizeRole('MONITOR')).toBe('monitor');
     });
 
-    // CR-001
-    it.fails('BVA empty / whitespace / null / undefined default to player (CR-001)', () => {
+    // CR-001 (fixed)
+    it('BVA empty / whitespace / null / undefined default to player (CR-001)', () => {
       expect(normalizeRole(undefined)).toBe('player');
       expect(normalizeRole(null)).toBe('player');
       expect(normalizeRole('')).toBe('player');
@@ -104,8 +104,8 @@ describe('QA Phase 1 (Black-Box): rbac', () => {
       }
     });
 
-    // CR-001
-    it.fails('handles missing / null / whitespace values safely (CR-001)', () => {
+    // CR-001 (fixed)
+    it('handles missing / null / whitespace values safely (CR-001)', () => {
       expect(resolveFallbackPath(undefined)).toBe('/app/dashboards/player');
       expect(resolveFallbackPath(null)).toBe('/app/dashboards/player');
       expect(resolveFallbackPath('   ')).toBe('/app/dashboards/player');
@@ -316,8 +316,8 @@ describe('QA Phase 1 (Black-Box): MemoryLimiter & getIpIdentifier', () => {
     expect(getIpIdentifier(both)).toBe('198.51.100.7');
   });
 
-  // CR-002
-  it.fails('BVA: empty/whitespace x-forwarded-for falls back to x-real-ip (CR-002)', () => {
+  // CR-002 (fixed)
+  it('BVA: empty/whitespace x-forwarded-for falls back to x-real-ip (CR-002)', () => {
     const emptyXff = new Request('http://localhost', {
       headers: {
         'x-forwarded-for': '   ',

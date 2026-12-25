@@ -6,6 +6,8 @@ import { hashPassword } from '@/lib/auth/password';
 import { logger } from '@/lib/logger';
 import { apiLimiter, getIpIdentifier } from '@/lib/rate-limit';
 import { sendTemplateEmail } from '@/lib/mail/dispatch';
+import { parseJsonBody } from '@/lib/http/parse-json';
+import { RegisterInputSchema } from '@/lib/schemas';
 
 
 
@@ -20,22 +22,38 @@ export async function POST(request: Request) {
       );
     }
 
-    const { name, email, password, phone, categories, category, franchiseName, tournamentId, skillLevel, playstyle, emergencyContact } = await request.json();
+    const bodyResult = await parseJsonBody(request);
+    if (!bodyResult.ok) return bodyResult.response;
 
-    if (!name || !email || !password) {
-      return NextResponse.json({ error: 'Name, email, and password are required.' }, { status: 400 });
+    const parsed = RegisterInputSchema.safeParse(bodyResult.data);
+    if (!parsed.success) {
+      const firstIssue = parsed.error.issues[0]?.message || 'Invalid registration fields.';
+      return NextResponse.json(
+        { error: firstIssue, issues: parsed.error.flatten() },
+        { status: 400 }
+      );
     }
 
-    if (String(password).length < 8) {
-      return NextResponse.json({ error: 'Password must be at least 8 characters.' }, { status: 400 });
-    }
+    const {
+      name,
+      email,
+      password,
+      phone,
+      categories,
+      category,
+      franchiseName,
+      tournamentId,
+      skillLevel,
+      playstyle,
+      emergencyContact,
+    } = parsed.data;
 
-    const normalizedEmail = String(email).trim().toLowerCase();
+    const normalizedEmail = email.toLowerCase();
 
     // Check if user exists
     const existing = await prisma.user.findUnique({ where: { email: normalizedEmail } });
     if (existing) {
-      return NextResponse.json({ error: 'An account with this email already exists.' }, { status: 400 });
+      return NextResponse.json({ error: 'An account with this email already exists.' }, { status: 409 });
     }
 
     const passwordHash = await hashPassword(password);
@@ -44,10 +62,10 @@ export async function POST(request: Request) {
       data: {
         name,
         email: normalizedEmail,
-        phone,
-        category,
+        phone: phone || null,
+        category: category || null,
         passwordHash,
-        skillLevel: skillLevel ? parseFloat(skillLevel) : null,
+        skillLevel: skillLevel ?? null,
         playstyle: playstyle || null,
         emergencyContact: emergencyContact || null,
         role: 'PLAYER',

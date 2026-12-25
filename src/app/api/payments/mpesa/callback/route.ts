@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { sendTemplateEmail } from '@/lib/mail/dispatch';
+import { parseJsonBody } from '@/lib/http/parse-json';
 import {
   MpesaCallbackPayloadSchema,
   safeParseTransactionCategories,
@@ -17,7 +18,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const rawBody = await request.json();
+    const bodyResult = await parseJsonBody(request);
+    if (!bodyResult.ok) {
+      return NextResponse.json({ ResultCode: 1, ResultDesc: 'Invalid JSON payload' }, { status: 400 });
+    }
+    const rawBody = bodyResult.data;
     const parsed = MpesaCallbackPayloadSchema.safeParse(rawBody);
 
     if (!parsed.success) {
@@ -28,9 +33,14 @@ export async function POST(request: Request) {
     const { status, mpesa_receipt, source_reference } = parsed.data;
     const isSuccess = status === 'COMPLETED';
 
-    // Find the matching transaction using teamName (passed as source_reference)
+    // Exact correlation via unique sourceReference (or checkoutRequestId fallback)
     const transaction = await prisma.transaction.findFirst({
-      where: { teamName: { startsWith: source_reference } },
+      where: {
+        OR: [
+          { sourceReference: source_reference },
+          { checkoutRequestId: source_reference },
+        ],
+      },
       orderBy: { createdAt: 'desc' },
     });
 

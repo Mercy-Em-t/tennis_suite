@@ -110,9 +110,7 @@ export const loginLimiter = createResilientLimiter(5, '5 m', 'ratelimit:login');
  * Falls back to a constant so rate limiting degrades gracefully in local dev.
  */
 export function getIpIdentifier(request: Request): string {
-  return (
-    request.headers.get('x-forwarded-for')?.split(',')[0].trim() ??
-    request.headers.get('x-real-ip') ??
-    '127.0.0.1'
-  );
+  const xff = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim();
+  const realIp = request.headers.get('x-real-ip')?.trim();
+  return xff || realIp || '127.0.0.1';
 }

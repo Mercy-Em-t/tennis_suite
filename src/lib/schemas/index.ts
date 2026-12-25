@@ -214,9 +214,57 @@ export const ContactSubmissionSchema = z.object({
 
 export type ContactSubmission = z.infer<typeof ContactSubmissionSchema>;
 
+export const LoginInputSchema = z.object({
+  email: z.string().trim().min(1, 'Email is required').max(320),
+  password: z.string().min(1, 'Password is required'),
+});
+
+export type LoginInput = z.infer<typeof LoginInputSchema>;
+
+const OptionalSkillLevelSchema = z.preprocess((value) => {
+  if (value === undefined || value === null || value === '') return undefined;
+  if (typeof value === 'string') {
+    const trimmed = value.trim();
+    if (trimmed === '') return undefined;
+    return Number(trimmed);
+  }
+  return value;
+}, z.number().finite('Skill level must be a valid number').min(0).max(20).optional());
+
+export const RegisterInputSchema = z.object({
+  name: z.string().trim().min(1, 'Name is required').max(120),
+  email: z.string().trim().email('Valid email is required').max(320),
+  password: z
+    .string()
+    .refine((val) => val.trim().length >= 8, {
+      message: 'Password must be at least 8 non-whitespace characters.',
+    }),
+  phone: z.string().trim().max(30).optional().nullable(),
+  categories: z.array(z.string().trim().min(1)).optional(),
+  category: z.string().trim().max(120).optional().nullable(),
+  franchiseName: z.string().trim().max(120).optional().nullable(),
+  tournamentId: z.string().trim().min(1).optional().nullable(),
+  skillLevel: OptionalSkillLevelSchema,
+  playstyle: z.string().trim().max(120).optional().nullable(),
+  emergencyContact: z.string().trim().max(120).optional().nullable(),
+});
+
+export type RegisterInput = z.infer<typeof RegisterInputSchema>;
+
+export const GuestRegisterInputSchema = z.object({
+  name: z.string().trim().min(1, 'Name is required').max(120),
+  email: z.string().trim().email('Valid email is required').max(320),
+  categories: z.array(z.string().trim().min(1)).optional(),
+  tournamentId: z.string().trim().min(1).optional().nullable(),
+  franchiseName: z.string().trim().max(120).optional().nullable(),
+  teamName: z.string().trim().max(120).optional().nullable(),
+});
+
+export type GuestRegisterInput = z.infer<typeof GuestRegisterInputSchema>;
+
 export const MpesaStkPushInputSchema = z.object({
   phoneNumber: z.string().trim().min(9, 'Valid phone number is required').max(20),
-  amount: z.coerce.number().positive('Amount must be greater than zero'),
+  amount: z.coerce.number().positive('Amount must be greater than zero').optional(),
   tournamentId: z.string().min(1, 'Tournament ID is required'),
   name: z.string().trim().min(1, 'Name is required').max(120),
   categories: z.array(z.string().min(1)).optional().default([]),

@@ -43,9 +43,8 @@ test.describe('QA Phase 1 (Black-Box E2E): Wave 1 — Entry & Public APIs/UI', (
       }
     });
 
-    // CR-003
+    // CR-003 (fixed)
     test('malformed raw JSON on /api/contact returns 400 (CR-003)', async ({ request }) => {
-      test.fail(true, 'CR-003: /api/contact returns 500 on malformed JSON instead of 400');
       const malformed = await request.post('/api/contact', {
         headers: { 'Content-Type': 'application/json' },
         data: Buffer.from('{not-valid-json'),
@@ -91,18 +90,16 @@ test.describe('QA Phase 1 (Black-Box E2E): Wave 1 — Entry & Public APIs/UI', (
       }
     });
 
-    // CR-005
+    // CR-005 (fixed)
     test('whitespace email on /api/auth/login returns 400 instead of 401 (CR-005)', async ({ request }) => {
-      test.fail(true, 'CR-005: login does not trim/validate email before DB lookup');
       const res = await request.post('/api/auth/login', {
         data: { email: '   ', password: 'password123' },
       });
       expect(res.status()).toBe(400);
     });
 
-    // CR-003
+    // CR-003 (fixed)
     test('returns 400 for malformed raw JSON body on /api/auth/login (CR-003)', async ({ request }) => {
-      test.fail(true, 'CR-003: /api/auth/login returns 500 on malformed JSON instead of 400');
       const res = await request.post('/api/auth/login', {
         headers: { 'Content-Type': 'application/json' },
         data: Buffer.from('{bad-json'),
@@ -188,9 +185,8 @@ test.describe('QA Phase 1 (Black-Box E2E): Wave 1 — Entry & Public APIs/UI', (
       expect(shortPw.status(), '7-char password should be rejected with 400').toBe(400);
     });
 
-    // CR-003
+    // CR-003 (fixed)
     test('API returns 400 for malformed raw JSON on /api/auth/register (CR-003)', async ({ request }) => {
-      test.fail(true, 'CR-003: /api/auth/register returns 500 on malformed JSON instead of 400');
       const malformed = await request.post('/api/auth/register', {
         headers: { 'Content-Type': 'application/json' },
         data: Buffer.from('{not-json'),
@@ -198,9 +194,8 @@ test.describe('QA Phase 1 (Black-Box E2E): Wave 1 — Entry & Public APIs/UI', (
       expect(malformed.status(), 'Malformed JSON on /api/auth/register should return 400').toBe(400);
     });
 
-    // CR-004
+    // CR-004 (fixed)
     test('API returns 409 Conflict for duplicate email on /api/auth/register (CR-004)', async ({ request }) => {
-      test.fail(true, 'CR-004: /api/auth/register returns 400 instead of 409 for duplicate email');
       const dup = await request.post('/api/auth/register', {
         data: { name: 'Dup User', email: 'player1@test.com', password: 'validpassword123' },
       });
@@ -231,9 +226,8 @@ test.describe('QA Phase 1 (Black-Box E2E): Wave 1 — Entry & Public APIs/UI', (
       expect(dup.status()).toBe(409);
     });
 
-    // CR-003
+    // CR-003 (fixed)
     test('returns 400 for malformed raw JSON on /api/auth/guest-register (CR-003)', async ({ request }) => {
-      test.fail(true, 'CR-003: /api/auth/guest-register returns 500 on malformed JSON instead of 400');
       const malformed = await request.post('/api/auth/guest-register', {
         headers: { 'Content-Type': 'application/json' },
         data: Buffer.from('{broken'),
@@ -268,9 +262,8 @@ test.describe('QA Phase 1 (Black-Box E2E): Wave 1 — Entry & Public APIs/UI', (
       expect([400, 404]).toContain(badTourn.status());
     });
 
-    // CR-003
+    // CR-003 (fixed)
     test('returns 400 for malformed raw JSON on public staff apply (CR-003)', async ({ request }) => {
-      test.fail(true, 'CR-003: public staff apply returns 500 on malformed JSON instead of 400');
       const malformed = await request.post(`/api/public/tournaments/${SLUG}/staff`, {
         headers: { 'Content-Type': 'application/json' },
         data: Buffer.from('{broken'),
@@ -309,9 +302,8 @@ test.describe('QA Phase 1 (Black-Box E2E): Wave 1 — Entry & Public APIs/UI', (
       expect(pageErrors).toEqual([]);
     });
 
-    // CR-007
+    // CR-007 (fixed)
     test('M-Pesa stkpush rejects unauthenticated calls with 401 (CR-007)', async ({ request }) => {
-      test.fail(true, 'CR-007: /api/payments/mpesa/stkpush has no auth guard (Spec 04 requires verifyToken)');
       const stk = await request.post('/api/payments/mpesa/stkpush', {
         data: { phone: '254712345678', amount: 1000, tournamentId: SLUG },
       });

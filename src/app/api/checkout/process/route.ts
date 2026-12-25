@@ -1,8 +1,9 @@
+import { randomBytes } from 'crypto';
 import { prisma } from '@/lib/prisma';
 import { Prisma } from '@prisma/client';
 import { NextResponse } from 'next/server';
 import { verifyToken } from '@/lib/auth';
-import { initiateStkPush } from '@/lib/mpesa';
+import { parseJsonBody } from '@/lib/http/parse-json';
 
 export async function POST(request: Request) {
   try {
@@ -17,14 +18,24 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
-    const { tournamentId, franchiseName, paymentMethod, phoneNumber, categories } = await request.json();
+    const bodyResult = await parseJsonBody<Record<string, any>>(request);
+    if (!bodyResult.ok) return bodyResult.response;
+    const { tournamentId: rawTournamentId, franchiseName, paymentMethod, phoneNumber, categories } =
+      bodyResult.data && typeof bodyResult.data === 'object' ? bodyResult.data : {};
 
-    if (!tournamentId || !franchiseName || !paymentMethod) {
+    if (!rawTournamentId || !franchiseName || !paymentMethod) {
       return NextResponse.json({ error: 'Missing checkout context' }, { status: 400 });
     }
 
     const user = await prisma.user.findUnique({ where: { id: payload.sub } });
-    const tournament = await prisma.tournament.findUnique({ where: { id: tournamentId } });
+    const tournament = await prisma.tournament.findFirst({
+      where: { OR: [{ id: rawTournamentId }, { slug: rawTournamentId }] },
+    });
+
+    if (!tournament) {
+      return NextResponse.json({ error: 'Tournament not found.' }, { status: 404 });
+    }
+    const tournamentId = tournament.id;
 
     // 1. Double Billing Prevention
     const existingTeam = await prisma.team.findFirst({
@@ -48,7 +59,8 @@ export async function POST(request: Request) {
       }
 
       // Hardcoded checkout amount for MVP (usually fetched from DB)
-      const amount = 157.50; 
+      const amount = tournament.registrationFee && tournament.registrationFee > 0 ? tournament.registrationFee : 157.50;
+      const sourceReference = randomBytes(6).toString('hex').toUpperCase();
       // Need a public URL for callback, defaulting to the host or a dummy local URL for testing
       const hostUrl = request.headers.get('origin') || 'https://tennissuite.app';
       const callbackUrl = `${hostUrl}/api/checkout/mpesa/callback`;
@@ -62,7 +74,7 @@ export async function POST(request: Request) {
           },
           body: JSON.stringify({
             source_app: 'sports',
-            source_reference: franchiseName.substring(0, 12).replace(/[^a-zA-Z0-9]/g, ''),
+            source_reference: sourceReference,
             amount,
             phone_number: phoneNumber,
             webhook_url: callbackUrl
@@ -84,6 +96,7 @@ export async function POST(request: Request) {
           tournamentId,
           categories: JSON.stringify(categories || []),
           paymentStatus: 'PENDING_PAYMENT',
+          stripeSessionId: sourceReference,
           players: { connect: { id: user!.id } }
         }
       });

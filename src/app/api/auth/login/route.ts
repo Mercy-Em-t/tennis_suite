@@ -5,21 +5,26 @@ import { signToken } from '@/lib/auth';
 import { verifyPassword } from '@/lib/auth/password';
 import { loginLimiter, getIpIdentifier } from '@/lib/rate-limit';
 import { logger } from '@/lib/logger';
+import { parseJsonBody } from '@/lib/http/parse-json';
+import { LoginInputSchema } from '@/lib/schemas';
 
 
 
 export async function POST(request: Request) {
   try {
-    const { email, password } = await request.json();
+    const bodyResult = await parseJsonBody(request);
+    if (!bodyResult.ok) return bodyResult.response;
 
-    if (!email || !password) {
+    const parsed = LoginInputSchema.safeParse(bodyResult.data);
+    if (!parsed.success) {
       return NextResponse.json(
-        { error: 'Email and password are required.' },
+        { error: 'Email and password are required.', issues: parsed.error.flatten() },
         { status: 400 }
       );
     }
 
-    const normalizedEmail = String(email).trim().toLowerCase();
+    const { email, password } = parsed.data;
+    const normalizedEmail = email.toLowerCase();
 
     // Rate Limiting Protection against Brute Force
     const ip = getIpIdentifier(request);
