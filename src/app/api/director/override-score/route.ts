@@ -1,30 +1,55 @@
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
-import { verifyToken } from '@/lib/auth';
-import { cookies } from 'next/headers';
+import { prisma } from '@/lib/prisma';
+import { requireAuth, requireTournamentAccess } from '@/lib/auth/require-auth';
+import { parseJsonBody } from '@/lib/http/parse-json';
 
-const prisma = new PrismaClient();
+const ALLOWED_MATCH_STATUSES = new Set([
+  'SCHEDULED',
+  'PENDING',
+  'IN_PROGRESS',
+  'PAUSED',
+  'REQUIRES_INTERVENTION',
+  'COMPLETED',
+  'CANCELLED',
+  'WALKOVER',
+]);
 
 export async function POST(request: Request) {
   try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get('auth_token')?.value;
-    if (!token) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    const authResult = await requireAuth(['DIRECTOR', 'ADMIN']);
+    if (authResult instanceof NextResponse) return authResult;
 
-    const payload = await verifyToken(token);
-    if (!payload || !payload.roles.includes('DIRECTOR')) {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
-    }
+    const parsed = await parseJsonBody<{
+      matchId?: string;
+      newScoreState?: unknown;
+      winnerId?: string;
+      status?: string;
+      reason?: string;
+    }>(request);
+    if (!parsed.ok) return parsed.response;
 
-    const { matchId, newScoreState, winnerId, status, reason } = await request.json();
+    const { matchId, newScoreState, winnerId, status, reason } = parsed.data || {};
     if (!matchId || !reason) {
       return NextResponse.json({ error: 'Missing matchId or reasoning' }, { status: 400 });
     }
 
-    await prisma.$transaction(async (tx) => {
-      const match = await tx.match.findUnique({ where: { id: matchId } });
-      if (!match) throw new Error("Match not found");
+    if (status !== undefined && !ALLOWED_MATCH_STATUSES.has(status)) {
+      return NextResponse.json({ error: 'Invalid match status' }, { status: 400 });
+    }
 
+    const match = await prisma.match.findUnique({ where: { id: matchId } });
+    if (!match) {
+      return NextResponse.json({ error: 'Match not found' }, { status: 404 });
+    }
+
+    const access = await requireTournamentAccess(match.tournamentId, ['DIRECTOR', 'ADMIN']);
+    if (access instanceof NextResponse) return access;
+
+    if (winnerId !== undefined && winnerId !== null && winnerId !== match.teamAId && winnerId !== match.teamBId) {
+      return NextResponse.json({ error: 'winnerId must match one of the match participants' }, { status: 400 });
+    }
+
+    await prisma.$transaction(async (tx) => {
       // 1. Force the score update
       const updatedMatch = await tx.match.update({
         where: { id: matchId },
@@ -40,20 +65,17 @@ export async function POST(request: Request) {
         data: {
           action: 'SCORE_CORRECTED',
           details: `Match ${matchId} manually overridden. Reason: ${reason}. New Status: ${updatedMatch.status}`,
-          userId: payload.sub,
+          userId: authResult.id,
           matchId: match.id,
           tournamentId: match.tournamentId
         }
       });
       
-      // 3. Recalculate Downstream matches if this match is now completed
+      // 3. Recalculate Downstream matches if this match is now completed (same tournament only)
       if (updatedMatch.status === 'COMPLETED' && updatedMatch.winnerId && updatedMatch.nextMatchId) {
-        // Find next match and inject this winner
         const nextMatch = await tx.match.findUnique({ where: { id: updatedMatch.nextMatchId }});
-        if (nextMatch) {
-          // Determine if we fill team A or team B placeholder
-          // This requires specific bracket logic, usually tied to match.orderIndex or placeholders
-          const dataToUpdate: any = {};
+        if (nextMatch && nextMatch.tournamentId === match.tournamentId) {
+          const dataToUpdate: { teamAId?: string; teamBId?: string } = {};
           if (!nextMatch.teamAId) dataToUpdate.teamAId = updatedMatch.winnerId;
           else if (!nextMatch.teamBId) dataToUpdate.teamBId = updatedMatch.winnerId;
           
@@ -71,7 +93,5 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error('Override Score API Error:', error);
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 }

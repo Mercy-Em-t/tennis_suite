@@ -1,25 +1,31 @@
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
-import { verifyToken } from '@/lib/auth';
-import { cookies } from 'next/headers';
-
-const prisma = new PrismaClient();
+import { prisma } from '@/lib/prisma';
+import { requireAuth, requireTournamentAccess } from '@/lib/auth/require-auth';
+import { parseJsonBody } from '@/lib/http/parse-json';
 
 export async function POST(request: Request) {
   try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get('auth_token')?.value;
-    if (!token) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    const authResult = await requireAuth(['DIRECTOR', 'ADMIN']);
+    if (authResult instanceof NextResponse) return authResult;
 
-    const payload = await verifyToken(token);
-    if (!payload || !payload.roles.includes('DIRECTOR')) {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
-    }
+    const parsed = await parseJsonBody<{ teamId?: string; reason?: string }>(request);
+    if (!parsed.ok) return parsed.response;
 
-    const { teamId, reason } = await request.json();
+    const { teamId, reason } = parsed.data || {};
     if (!teamId || !reason) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
+
+    const existingTeam = await prisma.team.findUnique({
+      where: { id: teamId },
+      select: { id: true, tournamentId: true, franchiseName: true },
+    });
+    if (!existingTeam) {
+      return NextResponse.json({ error: 'Team not found' }, { status: 404 });
+    }
+
+    const access = await requireTournamentAccess(existingTeam.tournamentId, ['DIRECTOR', 'ADMIN']);
+    if (access instanceof NextResponse) return access;
 
     await prisma.$transaction(async (tx) => {
       // 1. Mark team as disqualified
@@ -28,9 +34,10 @@ export async function POST(request: Request) {
         data: { status: 'DISQUALIFIED' }
       });
 
-      // 2. Find any active or scheduled matches for this team and award walkovers
+      // 2. Find any active or scheduled matches for this team within the same tournament and award walkovers
       const activeMatches = await tx.match.findMany({
         where: {
+          tournamentId: existingTeam.tournamentId,
           OR: [{ teamAId: teamId }, { teamBId: teamId }],
           status: { in: ['SCHEDULED', 'PENDING', 'IN_PROGRESS'] }
         }
@@ -48,9 +55,6 @@ export async function POST(request: Request) {
             pauseReason: 'OPPONENT_DISQUALIFIED'
           }
         });
-        
-        // Note: downstream matches would need to be updated here via TournamentEngine logic
-        // but for this API layer, we record the direct match closure.
       }
 
       // 3. Log the audit event
@@ -58,8 +62,8 @@ export async function POST(request: Request) {
         data: {
           action: 'PARTICIPANT_DISQUALIFIED',
           details: `Team ${team.franchiseName} (${team.id}) disqualified. Reason: ${reason}`,
-          userId: payload.sub,
-          tournamentId: team.tournamentId
+          userId: authResult.id,
+          tournamentId: existingTeam.tournamentId
         }
       });
     });
@@ -68,7 +72,5 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error('Disqualify API Error:', error);
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 }

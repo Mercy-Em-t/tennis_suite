@@ -1,7 +1,7 @@
 import { prisma } from '@/lib/prisma';
 import { NextResponse } from 'next/server';
 
-import { requireAuth } from '@/lib/auth/require-auth';
+import { requireAuth, requireTournamentAccess } from '@/lib/auth/require-auth';
 import { logger } from '@/lib/logger';
 
 export async function GET(request: Request) {
@@ -15,6 +15,9 @@ export async function GET(request: Request) {
     if (!tournamentId) {
       return NextResponse.json({ success: false, error: 'Tournament context is required' }, { status: 400 });
     }
+
+    const access = await requireTournamentAccess(tournamentId, ['ADMIN']);
+    if (access instanceof NextResponse) return access;
 
     const payouts = await prisma.partnerPayout.findMany({
       where: { tournamentId },

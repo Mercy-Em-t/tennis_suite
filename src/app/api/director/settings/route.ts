@@ -1,25 +1,27 @@
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
-import { verifyToken } from '@/lib/auth';
-import { cookies } from 'next/headers';
-
-const prisma = new PrismaClient();
+import { prisma } from '@/lib/prisma';
+import { requireAuth, requireTournamentAccess } from '@/lib/auth/require-auth';
+import { parseJsonBody } from '@/lib/http/parse-json';
 
 export async function POST(request: Request) {
   try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get('auth_token')?.value;
-    if (!token) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    const authResult = await requireAuth(['DIRECTOR', 'ADMIN']);
+    if (authResult instanceof NextResponse) return authResult;
 
-    const payload = await verifyToken(token);
-    if (!payload || !payload.roles.includes('DIRECTOR')) {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
-    }
+    const parsed = await parseJsonBody<{
+      tournamentId?: string;
+      scoringRules?: string;
+      reason?: string;
+    }>(request);
+    if (!parsed.ok) return parsed.response;
 
-    const { tournamentId, scoringRules, reason } = await request.json();
+    const { tournamentId, scoringRules, reason } = parsed.data || {};
     if (!tournamentId || !scoringRules || !reason) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
+
+    const access = await requireTournamentAccess(tournamentId, ['DIRECTOR', 'ADMIN']);
+    if (access instanceof NextResponse) return access;
 
     await prisma.$transaction(async (tx) => {
       await tx.tournament.update({
@@ -31,7 +33,7 @@ export async function POST(request: Request) {
         data: {
           action: 'SETTINGS_OVERRIDE',
           details: `Changed scoring rules to ${scoringRules}. Reason: ${reason}`,
-          userId: payload.sub,
+          userId: authResult.id,
           tournamentId
         }
       });
@@ -41,7 +43,5 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error('Settings API Error:', error);
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 }

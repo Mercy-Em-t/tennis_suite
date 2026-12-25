@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { requireAuth } from '@/lib/auth/require-auth';
+import { requireAuth, requireTournamentAccess } from '@/lib/auth/require-auth';
 import { telemetryStore } from '@/lib/telemetry';
 
 export async function GET(request: Request) {
@@ -14,6 +14,9 @@ export async function GET(request: Request) {
     if (!tournamentId) {
       return NextResponse.json({ error: 'tournamentId required' }, { status: 400 });
     }
+
+    const access = await requireTournamentAccess(tournamentId, ['DIRECTOR', 'MONITOR', 'ADMIN']);
+    if (access instanceof NextResponse) return access;
 
     // 1. Fetch truth from DB
     const dbCourts = await prisma.court.findMany({

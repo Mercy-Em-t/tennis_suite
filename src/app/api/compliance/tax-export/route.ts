@@ -1,6 +1,11 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { requireAuth } from '@/lib/auth/require-auth';
+import { requireAuth, requireTournamentAccess } from '@/lib/auth/require-auth';
+
+function csvCell(value: string): string {
+  const safe = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+  return `"${safe.replace(/"/g, '""')}"`;
+}
 
 export async function GET(request: Request) {
   const authResult = await requireAuth(['ADMIN', 'DIRECTOR', 'HOST']);
@@ -14,6 +19,9 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: 'tournamentId required' }, { status: 400 });
     }
 
+    const access = await requireTournamentAccess(tournamentId, ['DIRECTOR', 'ADMIN']);
+    if (access instanceof NextResponse) return access;
+
     const ledgers = await prisma.ledgerEntry.findMany({
       where: { tournamentId },
       include: { team: true, tournament: true }
@@ -23,8 +31,8 @@ export async function GET(request: Request) {
     const headers = ['Tournament Name', 'Team Name', 'Gross Paid (Cents)', 'Platform Fee (Cents)', 'Host Payout (Cents)', 'Date'];
     
     const rows = ledgers.map(l => [
-      `"${l.tournament.name}"`,
-      `"${l.team.franchiseName}"`,
+      csvCell(l.tournament.name),
+      csvCell(l.team.franchiseName),
       l.grossAmount,
       l.platformFee,
       l.hostPayout,

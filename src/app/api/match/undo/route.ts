@@ -1,16 +1,11 @@
 import { prisma } from '@/lib/prisma';
 import { NextResponse } from 'next/server';
 import { verifyToken } from '@/lib/auth';
+import { parseJsonBody } from '@/lib/http/parse-json';
 import { createInitialScoreState, TennisScoreState } from '@/lib/engine/scoring';
 
 export async function POST(request: Request) {
   try {
-    const { matchId } = await request.json();
-
-    if (!matchId) {
-      return NextResponse.json({ error: 'Missing matchId' }, { status: 400 });
-    }
-
     const cookieHeader = request.headers.get('cookie') || '';
     const tokenMatch = cookieHeader.match(/auth_token=([^;]+)/);
     const token = tokenMatch ? tokenMatch[1] : null;
@@ -20,12 +15,50 @@ export async function POST(request: Request) {
     const payload = await verifyToken(token);
     if (!payload || !payload.sub) return NextResponse.json({ error: 'Invalid Token' }, { status: 401 });
 
+    const parsed = await parseJsonBody<{ matchId?: string }>(request);
+    if (!parsed.ok) return parsed.response;
+
+    const { matchId } = parsed.data || {};
+    if (!matchId) {
+      return NextResponse.json({ error: 'Missing matchId' }, { status: 400 });
+    }
+
     const match = await prisma.match.findUnique({
       where: { id: matchId }
     });
 
     if (!match) {
       return NextResponse.json({ error: 'Match not found' }, { status: 404 });
+    }
+
+    const roles = (payload.roles || []).map((r) => r.toUpperCase());
+    const isAssignedUmpire = Boolean(match.umpireId && match.umpireId === payload.sub);
+    const isAdmin = roles.includes('ADMIN');
+    const isOwningHost =
+      roles.includes('HOST') &&
+      Boolean(
+        await prisma.tournament.findFirst({
+          where: { id: match.tournamentId, hostId: payload.sub },
+          select: { id: true },
+        })
+      );
+    const isApprovedStaff =
+      !isAssignedUmpire && !isAdmin && !isOwningHost
+        ? Boolean(
+            await prisma.staff.findFirst({
+              where: {
+                userId: payload.sub,
+                tournamentId: match.tournamentId,
+                status: 'APPROVED',
+                role: { in: ['REFEREE', 'ADMIN'] },
+              },
+              select: { id: true },
+            })
+          )
+        : false;
+
+    if (!isAssignedUmpire && !isAdmin && !isOwningHost && !isApprovedStaff) {
+      return NextResponse.json({ error: 'Forbidden: Not authorized to undo this match' }, { status: 403 });
     }
 
     let currentState: TennisScoreState;

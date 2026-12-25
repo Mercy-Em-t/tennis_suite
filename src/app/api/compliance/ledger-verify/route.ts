@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { requireAuth } from '@/lib/auth/require-auth';
+import { requireAuth, requireTournamentAccess } from '@/lib/auth/require-auth';
 
 export async function GET(request: Request) {
   const authResult = await requireAuth(['ADMIN', 'DIRECTOR', 'HOST']);
@@ -13,6 +13,9 @@ export async function GET(request: Request) {
     if (!tournamentId) {
       return NextResponse.json({ error: 'tournamentId required' }, { status: 400 });
     }
+
+    const access = await requireTournamentAccess(tournamentId, ['DIRECTOR', 'ADMIN']);
+    if (access instanceof NextResponse) return access;
 
     const ledgers = await prisma.ledgerEntry.findMany({
       where: { tournamentId },

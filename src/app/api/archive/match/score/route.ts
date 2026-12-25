@@ -3,18 +3,25 @@ import { NextResponse } from 'next/server';
 
 import { advanceScore, TennisScoreState, createInitialScoreState } from '@/lib/engine/scoring';
 import { requireAuth } from '@/lib/auth/require-auth';
+import { parseJsonBody } from '@/lib/http/parse-json';
 import { logger } from '@/lib/logger';
 
 
 
 export async function POST(request: Request) {
   try {
-    // Layer 8: Only REFEREE and ADMIN roles may record scores
-    const authResult = await requireAuth(['REFEREE', 'ADMIN']);
+    // Layer 8: Only REFEREE, HOST, and ADMIN roles may record scores
+    const authResult = await requireAuth(['REFEREE', 'ADMIN', 'HOST']);
     if (authResult instanceof NextResponse) return authResult;
-    const user = (authResult as any).user;
+    const { id: userId, role } = authResult;
 
-    const { matchId, scoringTeam } = await request.json();
+    const parsed = await parseJsonBody<{ matchId?: string; scoringTeam?: string }>(request);
+    if (!parsed.ok) return parsed.response;
+
+    const { matchId, scoringTeam } = parsed.data || {};
+    if (!matchId || (scoringTeam !== 'A' && scoringTeam !== 'B')) {
+      return NextResponse.json({ error: 'Missing matchId or invalid scoringTeam (must be A or B)' }, { status: 400 });
+    }
 
     // 1. Fetch current match state
     const match = await prisma.match.findUnique({
@@ -27,35 +34,46 @@ export async function POST(request: Request) {
     }
 
     // RBAC Security Check
-    const isHost = user.role === 'HOST' || user.role === 'ADMIN';
-    const tournamentStaff = await prisma.staff.findFirst({
-      where: {
-        userId: user.id,
-        tournamentId: match.tournamentId,
-        role: 'REFEREE',
-        status: 'APPROVED'
-      }
-    });
+    const isAdmin = role === 'ADMIN';
+    const isOwningHost =
+      role === 'HOST' &&
+      Boolean(
+        await prisma.tournament.findFirst({
+          where: { id: match.tournamentId, hostId: userId },
+          select: { id: true },
+        })
+      );
+    const tournamentStaff =
+      !isAdmin && !isOwningHost
+        ? await prisma.staff.findFirst({
+            where: {
+              userId,
+              tournamentId: match.tournamentId,
+              role: 'REFEREE',
+              status: 'APPROVED'
+            }
+          })
+        : null;
     const isTournamentReferee = !!tournamentStaff;
 
-    if (!isHost && !isTournamentReferee) {
+    if (!isAdmin && !isOwningHost && !isTournamentReferee) {
       return NextResponse.json({ error: 'UNAUTHORIZED' }, { status: 403 });
     }
 
     // 2. Determine new score
     let currentState: TennisScoreState = createInitialScoreState();
     try {
-      const parsed =
+      const parsedState =
         typeof match.scoreState === 'string'
           ? JSON.parse(match.scoreState)
           : match.scoreState;
-      if (parsed && parsed.pointsA !== undefined) currentState = parsed;
-    } catch (_) {}
+      if (parsedState && parsedState.pointsA !== undefined) currentState = parsedState;
+    } catch {}
 
     // Process point via Engine
     const { newState, matchCompleted, matchWinnerId } = advanceScore(
       currentState,
-      scoringTeam as 'A' | 'B'
+      scoringTeam
     );
 
     // 3. Persist new state to database

@@ -1,40 +1,56 @@
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
-import { verifyToken } from '@/lib/auth';
-import { cookies } from 'next/headers';
+import { prisma } from '@/lib/prisma';
+import { requireAuth, requireTournamentAccess } from '@/lib/auth/require-auth';
+import { parseJsonBody } from '@/lib/http/parse-json';
 
-const prisma = new PrismaClient();
+class HttpError extends Error {
+  status: number;
+  constructor(status: number, message: string) {
+    super(message);
+    this.status = status;
+  }
+}
 
 export async function POST(request: Request) {
   try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get('auth_token')?.value;
-    if (!token) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    const authResult = await requireAuth(['DIRECTOR', 'ADMIN']);
+    if (authResult instanceof NextResponse) return authResult;
 
-    const payload = await verifyToken(token);
-    if (!payload || !payload.roles.includes('DIRECTOR')) {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
-    }
+    const parsed = await parseJsonBody<{
+      tournamentId?: string;
+      payoutData?: Array<{ id?: string }>;
+      reason?: string;
+    }>(request);
+    if (!parsed.ok) return parsed.response;
 
-    const { tournamentId, payoutData, reason } = await request.json();
+    const { tournamentId, payoutData, reason } = parsed.data || {};
     if (!tournamentId || !reason) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
+    const access = await requireTournamentAccess(tournamentId, ['DIRECTOR', 'ADMIN']);
+    if (access instanceof NextResponse) return access;
+
     await prisma.$transaction(async (tx) => {
       // 1. Verify tournament is actually in a completed state before authorizing payouts
       const tournament = await tx.tournament.findUnique({ where: { id: tournamentId } });
-      if (!tournament || tournament.currentStage !== 'FINALS') { // Simplified check
-         throw new Error("Tournament is not in a final state. Payouts locked.");
+      if (!tournament || tournament.currentStage !== 'FINALS') {
+        throw new HttpError(409, 'Tournament is not in a final state. Payouts locked.');
       }
 
-      // 2. Loop through partner/sponsor payouts and update status
+      // 2. Loop through partner/sponsor payouts and update status (scoped to tournamentId)
       if (payoutData && Array.isArray(payoutData)) {
         for (const payout of payoutData) {
-           await tx.partnerPayout.update({
-             where: { id: payout.id },
-             data: { status: 'PAID' }
-           });
+          if (!payout?.id || typeof payout.id !== 'string') {
+            throw new HttpError(400, 'Invalid payout entry id');
+          }
+          const result = await tx.partnerPayout.updateMany({
+            where: { id: payout.id, tournamentId },
+            data: { status: 'PAID' }
+          });
+          if (result.count === 0) {
+            throw new HttpError(403, 'Forbidden: Payout does not belong to this tournament');
+          }
         }
       }
 
@@ -42,17 +58,18 @@ export async function POST(request: Request) {
         data: {
           action: 'PAYOUTS_UNLOCKED',
           details: `Prize pool and partner payouts triggered. Reason: ${reason}`,
-          userId: payload.sub,
+          userId: authResult.id,
           tournamentId
         }
       });
     });
 
     return NextResponse.json({ success: true });
-  } catch (error: any) {
+  } catch (error) {
+    if (error instanceof HttpError) {
+      return NextResponse.json({ error: error.message }, { status: error.status });
+    }
     console.error('Payouts API Error:', error);
-    return NextResponse.json({ error: error.message || 'Internal Server Error' }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }

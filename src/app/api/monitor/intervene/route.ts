@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { requireAuth } from '@/lib/auth/require-auth';
+import { parseJsonBody } from '@/lib/http/parse-json';
 import { emergencyIntervention } from '@/lib/monitor/EmergencyInterventionService';
 
 export async function POST(request: Request) {
@@ -7,11 +8,12 @@ export async function POST(request: Request) {
     const authResult = await requireAuth(['ADMIN', 'HOST']);
     if (authResult instanceof NextResponse) return authResult;
     
-    // Using any for now to extract the user object from the mock auth
-    const user = (authResult as any).user;
-    const adminName = user?.name || 'Unknown Admin';
+    const adminName = `${authResult.role}:${authResult.id}`;
 
-    const { action, clientId } = await request.json();
+    const parsed = await parseJsonBody<{ action?: string; clientId?: string }>(request);
+    if (!parsed.ok) return parsed.response;
+
+    const { action, clientId } = parsed.data || {};
 
     if (!clientId || !action) {
       return NextResponse.json({ error: 'Missing parameters' }, { status: 400 });

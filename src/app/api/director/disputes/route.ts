@@ -1,32 +1,37 @@
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
-import { verifyToken } from '@/lib/auth';
-import { cookies } from 'next/headers';
+import { prisma } from '@/lib/prisma';
+import { requireAuth, requireTournamentAccess } from '@/lib/auth/require-auth';
+import { parseJsonBody } from '@/lib/http/parse-json';
 
-const prisma = new PrismaClient();
+class CrossTenantMatchError extends Error {}
 
 export async function POST(request: Request) {
   try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get('auth_token')?.value;
-    if (!token) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    const authResult = await requireAuth(['DIRECTOR', 'ADMIN']);
+    if (authResult instanceof NextResponse) return authResult;
 
-    const payload = await verifyToken(token);
-    if (!payload || !payload.roles.includes('DIRECTOR')) {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
-    }
+    const parsed = await parseJsonBody<{
+      incidentId?: string;
+      resolutionDetails?: string;
+      matchId?: string;
+      actionTaken?: string;
+    }>(request);
+    if (!parsed.ok) return parsed.response;
 
-    const { incidentId, resolutionDetails, matchId, actionTaken } = await request.json();
+    const { incidentId, resolutionDetails, matchId, actionTaken } = parsed.data || {};
     if (!incidentId || !resolutionDetails) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
-    await prisma.$transaction(async (tx) => {
-      // For this demo, we assume the incident is resolved by deleting it or marking it resolved 
-      // (schema doesn't have a status field for IncidentReport yet, so we could just append to description)
-      const incident = await tx.incidentReport.findUnique({ where: { id: incidentId } });
-      if (!incident) throw new Error("Incident not found");
+    const incident = await prisma.incidentReport.findUnique({ where: { id: incidentId } });
+    if (!incident) {
+      return NextResponse.json({ error: 'Incident not found' }, { status: 404 });
+    }
 
+    const access = await requireTournamentAccess(incident.tournamentId, ['DIRECTOR', 'ADMIN']);
+    if (access instanceof NextResponse) return access;
+
+    await prisma.$transaction(async (tx) => {
       await tx.incidentReport.update({
         where: { id: incidentId },
         data: {
@@ -34,29 +39,34 @@ export async function POST(request: Request) {
         }
       });
 
-      // If actionTaken involves a match state change
+      // If actionTaken involves a match state change, enforce same tournament
       if (actionTaken === 'RESUME_MATCH' && matchId) {
-        await tx.match.update({
-          where: { id: matchId },
+        const result = await tx.match.updateMany({
+          where: { id: matchId, tournamentId: incident.tournamentId },
           data: { status: 'IN_PROGRESS', pauseReason: null }
         });
+        if (result.count === 0) {
+          throw new CrossTenantMatchError('Forbidden: Match does not belong to this tournament');
+        }
       }
 
       await tx.auditLog.create({
         data: {
           action: 'DISPUTE_RESOLVED',
           details: `Dispute ${incidentId} resolved. Action: ${actionTaken}. Notes: ${resolutionDetails}`,
-          userId: payload.sub,
-          matchId: matchId || null
+          userId: authResult.id,
+          matchId: matchId || null,
+          tournamentId: incident.tournamentId
         }
       });
     });
 
     return NextResponse.json({ success: true });
   } catch (error) {
+    if (error instanceof CrossTenantMatchError) {
+      return NextResponse.json({ error: error.message }, { status: 403 });
+    }
     console.error('Dispute Resolution API Error:', error);
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 }

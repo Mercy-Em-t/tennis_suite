@@ -1,36 +1,38 @@
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
-import { verifyToken } from '@/lib/auth';
-import { cookies } from 'next/headers';
+import { prisma } from '@/lib/prisma';
+import { requireAuth, requireTournamentAccess } from '@/lib/auth/require-auth';
+import { parseJsonBody } from '@/lib/http/parse-json';
 import { dispatchEmergencySMS } from '@/lib/external/twilio';
 import { pushEmergencyNotification } from '@/lib/external/fcm';
 
-const prisma = new PrismaClient();
-
 export async function POST(request: Request) {
   try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get('auth_token')?.value;
-    
-    if (!token) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+    const authResult = await requireAuth(['DIRECTOR', 'ADMIN']);
+    if (authResult instanceof NextResponse) return authResult;
 
-    const payload = await verifyToken(token);
-    if (!payload || !payload.roles.includes('DIRECTOR')) {
-      return NextResponse.json({ error: 'Forbidden: Requires Delegate Authority' }, { status: 403 });
-    }
+    const parsed = await parseJsonBody<{
+      reason?: string;
+      tournamentId?: string;
+      action?: string;
+    }>(request);
+    if (!parsed.ok) return parsed.response;
 
-    const body = await request.json();
-    const { reason, tournamentId, action = 'SUSPEND' } = body;
+    const { reason, tournamentId, action = 'SUSPEND' } = parsed.data || {};
     
-    if (!tournamentId) {
+    if (!tournamentId || typeof tournamentId !== 'string') {
       return NextResponse.json({ error: 'Tenant Context (tournamentId) is required' }, { status: 400 });
     }
 
-    if (!reason) {
+    if (action !== 'SUSPEND' && action !== 'RESUME') {
+      return NextResponse.json({ error: 'Invalid action (must be SUSPEND or RESUME)' }, { status: 400 });
+    }
+
+    if (!reason || typeof reason !== 'string' || !reason.trim()) {
       return NextResponse.json({ error: 'Reason code is mandatory' }, { status: 400 });
     }
+
+    const access = await requireTournamentAccess(tournamentId, ['DIRECTOR', 'ADMIN']);
+    if (access instanceof NextResponse) return access;
 
     await prisma.$transaction(async (tx) => {
       const targetState = action === 'SUSPEND' ? 'SUSPENDED' : 'NORMAL';
@@ -65,7 +67,7 @@ export async function POST(request: Request) {
           const downtimeSec = Math.floor((Date.now() - lastSuspension.createdAt.getTime()) / 1000);
           downtimeDetails = ` Total downtime: ${downtimeSec} seconds.`;
         }
-      } else if (action === 'SUSPEND') {
+      } else {
         // Mock sending to all active court marshals and players
         await dispatchEmergencySMS(['MARSHAL_1', 'MARSHAL_2'], `EMERGENCY: ${reason}. Proceed to courts immediately.`);
         await pushEmergencyNotification(tournamentId, 'TEMPORARY SUSPENSION', `Play halted: ${reason}`);
@@ -76,7 +78,7 @@ export async function POST(request: Request) {
         data: {
           action: action === 'SUSPEND' ? 'TOURNAMENT_SUSPENDED' : 'TOURNAMENT_RESUMED',
           details: `Kill Switch ${action}. Reason: ${reason}. Affected: Tournament ${tournamentId}.${downtimeDetails}`,
-          userId: payload.sub,
+          userId: authResult.id,
           tournamentId: tournamentId
         }
       });
@@ -86,7 +88,5 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error('Kill Switch Error:', error);
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 }
