@@ -7,6 +7,7 @@ import { motion } from 'framer-motion';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { DynamicButton } from '@/components/ui/DynamicButton';
 import { StatusBadge } from '@/components/ui/StatusBadge';
+import { MarketingFooter } from '@/components/marketing/MarketingFooter';
 import { safeParseScoreState } from '@/lib/schemas';
 import styles from '../../../landing.module.css';
 
@@ -61,7 +62,15 @@ export default function PublicLiveTournament({ params }: { params: Promise<{ id:
   );
 
   const { tournament } = data;
-  const tStatus = tournament.status || 'UPCOMING'; // UPCOMING, LIVE, COMPLETED
+  const tStatus =
+    tournament.status ||
+    (tournament.isArchived ||
+    tournament.lifecyclePhase === 'POST_TOURNAMENT' ||
+    tournament.lifecyclePhase === 'ARCHIVED'
+      ? 'COMPLETED'
+      : tournament.isActive || tournament.lifecyclePhase === 'DURING_TOURNAMENT'
+        ? 'LIVE'
+        : 'UPCOMING');
   
   // Safe fallbacks for data
   const pools = tournament.pools || [];
@@ -83,7 +92,7 @@ export default function PublicLiveTournament({ params }: { params: Promise<{ id:
       </nav>
 
       {/* ── Header ── */}
-      <div style={{ background: 'rgba(10,10,12,0.8)', borderBottom: '1px solid var(--card-border)', padding: '60px 24px 40px', textAlign: 'center', position: 'relative', zIndex: 2 }}>
+      <div style={{ background: 'rgba(10,10,12,0.8)', borderBottom: '1px solid var(--card-border)', padding: '120px 24px 40px', textAlign: 'center', position: 'relative', zIndex: 2 }}>
         <div style={{ marginBottom: '16px', display: 'flex', gap: '8px', justifyContent: 'center' }}>
           {tStatus === 'UPCOMING' && <StatusBadge status="info">Pre-Tournament Countdown</StatusBadge>}
           {tStatus === 'LIVE' && <StatusBadge status="error" pulse>LIVE BROADCAST</StatusBadge>}
@@ -299,6 +308,7 @@ export default function PublicLiveTournament({ params }: { params: Promise<{ id:
           </>
         )}
       </main>
+      <MarketingFooter />
     </div>
   );
 }

@@ -6,6 +6,7 @@ import { GlassCard } from '@/components/ui/GlassCard';
 import { DynamicButton } from '@/components/ui/DynamicButton';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { MarketingNavbar } from '@/components/marketing/MarketingNavbar';
+import { MarketingFooter } from '@/components/marketing/MarketingFooter';
 
 export const dynamic = 'force-dynamic';
 
@@ -103,6 +104,7 @@ export default async function TournamentsDirectoryPage() {
           )}
         </div>
       </main>
+      <MarketingFooter />
     </div>
   );
 }

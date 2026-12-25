@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, Suspense } from 'react';
+import Link from 'next/link';
 import { useSearchParams, useParams, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -75,6 +76,12 @@ function ApplyContent() {
             >
               {isSubmitting ? 'Submitting...' : `Apply to be a ${role}`}
             </Button>
+
+            <div style={{ textAlign: 'center', marginTop: '16px' }}>
+              <Link href="/" style={{ color: '#8b949e', fontSize: '0.85rem', textDecoration: 'none' }}>
+                ← Return Home
+              </Link>
+            </div>
           </>
         )}
       </Card>

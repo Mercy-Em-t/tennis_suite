@@ -8,6 +8,7 @@ import styles from '../../../../../landing.module.css';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { DynamicButton } from '@/components/ui/DynamicButton';
 import { StatusBadge } from '@/components/ui/StatusBadge';
+import { MarketingFooter } from '@/components/marketing/MarketingFooter';
 import { ChevronLeft } from 'lucide-react';
 import Link from 'next/link';
 
@@ -171,6 +172,7 @@ export default function StaffApplicationPage({ params }: { params: Promise<{ id:
           </GlassCard>
         </div>
       </main>
+      <MarketingFooter />
     </div>
   );
 }

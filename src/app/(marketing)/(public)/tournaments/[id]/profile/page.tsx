@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { DynamicButton } from '@/components/ui/DynamicButton';
 import { StatusBadge } from '@/components/ui/StatusBadge';
+import { MarketingFooter } from '@/components/marketing/MarketingFooter';
 import { MapPin, Shield, Calendar, Users, Trophy, Mail, Phone, ChevronLeft } from 'lucide-react';
 import styles from '@/app/(marketing)/landing.module.css';
 
@@ -89,7 +90,7 @@ export default async function PublicTournamentProfile({ params }: { params: Prom
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '24px', marginBottom: '48px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '20px', marginBottom: '48px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', background: 'rgba(0,0,0,0.3)', padding: '16px', borderRadius: '12px' }}>
               <Shield size={24} color="var(--primary)" />
               <div>
@@ -156,6 +157,7 @@ export default async function PublicTournamentProfile({ params }: { params: Prom
           
         </div>
       </main>
+      <MarketingFooter />
     </div>
   );
 }

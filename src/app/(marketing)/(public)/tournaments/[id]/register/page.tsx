@@ -8,6 +8,7 @@ import styles from '../../../../landing.module.css';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { DynamicButton } from '@/components/ui/DynamicButton';
 import { StatusBadge } from '@/components/ui/StatusBadge';
+import { MarketingFooter } from '@/components/marketing/MarketingFooter';
 
 const fetcher = (url: string) => fetch(url).then(r => r.json());
 
@@ -117,7 +118,7 @@ export default function TournamentRegistrationPage({ params }: { params: Promise
       <main style={{ flex: 1, padding: '120px 24px', position: 'relative', zIndex: 2, display: 'flex', justifyContent: 'center' }}>
         <div className={styles.heroBg} />
         
-        <div style={{ maxWidth: '800px', width: '100%' }}>
+        <div style={{ maxWidth: '1040px', width: '100%' }}>
           <div style={{ marginBottom: '32px' }}>
             <StatusBadge 
               status={
@@ -282,6 +283,7 @@ export default function TournamentRegistrationPage({ params }: { params: Promise
           </div>
         </div>
       </main>
+      <MarketingFooter />
     </div>
   );
 }

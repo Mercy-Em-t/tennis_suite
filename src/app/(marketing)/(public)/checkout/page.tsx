@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo, Suspense } from 'react';
+import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { GlassCard } from '@/components/ui/GlassCard';
@@ -185,9 +186,17 @@ function CheckoutContent() {
                   onClick={handlePayment}
                   variant="primary"
                   disabled={isProcessing}
+                  style={{ width: '100%', justifyContent: 'center' }}
                 >
                   {isProcessing ? "Initiating..." : "Pay with M-Pesa"}
                 </DynamicButton>
+                {tournamentId && (
+                  <div style={{ textAlign: 'center', marginTop: '12px' }}>
+                    <Link href={`/tournaments/${tournamentId}/profile`} style={{ color: '#8b949e', fontSize: '0.85rem', textDecoration: 'none' }}>
+                      ← Cancel and return to tournament
+                    </Link>
+                  </div>
+                )}
                 <p style={{ textAlign: 'center', fontSize: '0.8rem', color: '#8b949e', marginTop: '16px', lineHeight: 1.5 }}>
                   Secure payment via Safaricom Daraja API.<br/>
                   Payments are processed by <strong>Savannah Atelier</strong>.

@@ -24,13 +24,13 @@
 | 6 | A | `/leaderboards` | `src/app/(marketing)/(public)/leaderboards/page.tsx` | REFACTOR | `e2e/02-public-info-pages.spec.ts` | RED → GREEN → REFACTOR: fixed dead-end route by adding `<MarketingNavbar />` (with `120px` top offset) + `<MarketingFooter />`, removed unused `Badge` import; verified 8 seeded players with XP/Level. |
 | 7 | A | `/privacy` | `src/app/(marketing)/(public)/privacy/page.tsx` | REFACTOR | `e2e/02-public-info-pages.spec.ts` | Replaced minimal 2-link navbar with `<MarketingNavbar />` + added `<MarketingFooter />`. |
 | 8 | A | `/terms` | `src/app/(marketing)/(public)/terms/page.tsx` | REFACTOR | `e2e/02-public-info-pages.spec.ts` | Replaced minimal 2-link navbar with `<MarketingNavbar />` + added `<MarketingFooter />`. |
-| 9 | A | `/tournaments` | `src/app/(marketing)/(public)/tournaments/page.tsx` | Pending | | |
-| 10 | A | `/tournaments/[id]/profile` | `src/app/(marketing)/(public)/tournaments/[id]/profile/page.tsx` | Pending | | |
-| 11 | A | `/tournaments/[id]/register` | `src/app/(marketing)/(public)/tournaments/[id]/register/page.tsx` | Pending | | |
-| 12 | A | `/tournaments/[id]/apply` | `src/app/(marketing)/(public)/tournaments/[id]/apply/page.tsx` | Pending | | |
-| 13 | A | `/tournaments/[id]/staff/apply` | `src/app/(marketing)/(public)/tournaments/[id]/staff/apply/page.tsx` | Pending | | |
-| 14 | A | `/live/[id]` | `src/app/(marketing)/(public)/live/[id]/page.tsx` | Pending | | |
-| 15 | A | `/checkout` | `src/app/(marketing)/(public)/checkout/page.tsx` | Pending | | |
+| 9 | A | `/tournaments` | `src/app/(marketing)/(public)/tournaments/page.tsx` | REFACTOR | `e2e/03-tournaments-and-checkout.spec.ts` | RED → GREEN: added `<MarketingFooter />`; directory card, Register & Watch Live links verified live. |
+| 10 | A | `/tournaments/[id]/profile` | `src/app/(marketing)/(public)/tournaments/[id]/profile/page.tsx` | REFACTOR | `e2e/03-tournaments-and-checkout.spec.ts` | RED → GREEN: added `<MarketingFooter />` + tightened 4 info tiles (`minmax(170px, 1fr)`) so they fit 1 row on desktop. |
+| 11 | A | `/tournaments/[id]/register` | `src/app/(marketing)/(public)/tournaments/[id]/register/page.tsx` | REFACTOR | `e2e/03-tournaments-and-checkout.spec.ts` | Fixed clipped `Email Address` input (`minmax(0, 1fr)`, `min-width: 0`, `width: 100%`, `maxWidth: 1040px`) + added `<MarketingFooter />`; live `409` anti-takeover block & stubbed checkout redirect pass. |
+| 12 | A | `/tournaments/[id]/apply` | `src/app/(marketing)/(public)/tournaments/[id]/apply/page.tsx` | REFACTOR | `e2e/03-tournaments-and-checkout.spec.ts` | Added `← Return Home` link; live `401` → URL-encoded `/login?redirect=...` verified. |
+| 13 | A | `/tournaments/[id]/staff/apply` | `src/app/(marketing)/(public)/tournaments/[id]/staff/apply/page.tsx` | REFACTOR | `e2e/03-tournaments-and-checkout.spec.ts` | Added `<MarketingFooter />`; form & submission confirmation verified. |
+| 14 | A | `/live/[id]` | `src/app/(marketing)/(public)/live/[id]/page.tsx` | REFACTOR | `e2e/03-tournaments-and-checkout.spec.ts` | RED → GREEN: derived `tStatus` from actual Prisma fields (`isActive`/`isArchived`/`lifecyclePhase`) instead of non-existent `tournament.status`; added `120px` header offset & `<MarketingFooter />`. Now renders `LIVE BROADCAST` tabs + seeded matches! |
+| 15 | A | `/checkout` | `src/app/(marketing)/(public)/checkout/page.tsx` | REFACTOR | `e2e/03-tournaments-and-checkout.spec.ts` | Made `Pay with M-Pesa` button full-width + added `Cancel and return to tournament` link; missing-param redirect & STK Push → `Payment Successful!` pass. |
 | 16 | A | `/login` | `src/app/(marketing)/(public)/login/page.tsx` | Pending | | |
 | 17 | A | `/register` | `src/app/(marketing)/(public)/register/page.tsx` | Pending | | |
 | 18 | A | `/host-onboarding` | `src/app/(marketing)/(public)/host-onboarding/page.tsx` | Pending | | |
