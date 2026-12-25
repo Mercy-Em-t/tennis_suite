@@ -4,7 +4,7 @@ import Link from 'next/link';
 export default function LedgerPage() {
   return (
     <div style={{ padding: '2rem', color: 'white' }}>
-      <Link href="/dashboards/delegate" style={{ color: '#22d3ee', textDecoration: 'none', marginBottom: '1rem', display: 'inline-block' }}>&larr; Back to Command Center</Link>
+      <Link href="/app/dashboards/delegate/crisis" style={{ color: '#22d3ee', textDecoration: 'none', marginBottom: '1rem', display: 'inline-block' }}>&larr; Back to Command Center</Link>
       <h1 style={{ fontSize: '2rem', fontWeight: 800, margin: '0 0 1rem 0' }}>Financial Ledger & Payouts</h1>
       <p style={{ color: '#9ca3af', marginBottom: '2rem' }}>Manage prize money distributions, sponsor payouts, and refund processing.</p>
       

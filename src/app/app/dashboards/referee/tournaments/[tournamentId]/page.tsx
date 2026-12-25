@@ -78,6 +78,19 @@ export default function RefereeTournamentCenter({ params }: { params: Promise<{ 
     { refreshInterval: isSandbox ? 0 : 5000 }
   );
 
+  const tournament = isSandbox ? mockTournamentData : data?.tournaments?.[0];
+  const [activeTab, setActiveTab] = useState<'MATCHES' | 'DISPATCHER' | 'POOLS'>('POOLS');
+  const [localPools, setLocalPools] = useState<any[]>([]);
+
+  useEffect(() => {
+    const pools = (tournament as any)?.pools;
+    if (!pools) return;
+    const timer = setTimeout(() => {
+      setLocalPools(pools);
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [tournament]);
+
   if (!isSandbox && isLoading) {
     return <div style={{ padding: '48px', color: '#8b949e' }}>Loading Command Center...</div>;
   }
@@ -99,8 +112,6 @@ export default function RefereeTournamentCenter({ params }: { params: Promise<{ 
     );
   }
 
-  const tournament = isSandbox ? mockTournamentData : data?.tournaments?.[0];
-
   if (!tournament) {
     return (
       <div style={{ padding: '48px', color: '#f0f6fc', background: '#0d1117', minHeight: '100vh', fontFamily: 'Inter, sans-serif' }}>
@@ -115,20 +126,11 @@ export default function RefereeTournamentCenter({ params }: { params: Promise<{ 
     );
   }
 
-  const [activeTab, setActiveTab] = useState<'MATCHES' | 'DISPATCHER' | 'POOLS'>('POOLS');
-  const [localPools, setLocalPools] = useState<any[]>([]);
-
-  useEffect(() => {
-    if (tournament?.pools) {
-      setLocalPools(tournament.pools);
-    }
-  }, [tournament]);
-
   const handleScoreMatch = (match: any) => {
     if (isSandbox) {
       alert("Sandbox Mode: This would route you to the specific scoring terminal for " + (match.teamA?.franchiseName) + " vs " + (match.teamB?.franchiseName));
     } else {
-      router.push(`/referee/matches/${match.tournamentId}/${match.id}`);
+      router.push(`/app/dashboards/referee/matches/${match.tournamentId}/${match.id}`);
     }
   };
 

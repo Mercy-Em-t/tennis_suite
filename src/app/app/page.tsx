@@ -1,6 +1,6 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { verifyToken, TennisSuiteToken } from '@/lib/auth';
+import { verifyToken } from '@/lib/auth';
 
 export default async function CentralSortingHatPage() {
   const cookieStore = await cookies();
@@ -48,7 +48,13 @@ export default async function CentralSortingHatPage() {
       redirect('/app/dashboards/delegate');
 
     case 'MONITOR':
-      redirect('/monitor'); // Technical director command center root bypass
+      redirect('/app/monitor'); // Technical director command center
+
+    case 'MANAGER':
+      redirect('/app/dashboards/manager');
+
+    case 'UMPIRE':
+      redirect('/app/dashboards/player/umpire');
 
     default:
       console.warn(`Unmapped entity profile context signature observed: ${activeRole}`);

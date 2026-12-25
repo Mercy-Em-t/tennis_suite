@@ -40,7 +40,7 @@ export default function RefereeHub() {
     );
   }
 
-  let finalTournaments = [...(data?.tournaments || [])];
+  const finalTournaments = [...(data?.tournaments || [])];
   
   if (isSandbox) {
     finalTournaments.unshift({

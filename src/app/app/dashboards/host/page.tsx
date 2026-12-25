@@ -47,7 +47,7 @@ export default function GlobalHostDashboard() {
           <a className={styles.validationLink} href="/app/dashboards/host/lifecycle">
             3D Lifecycle Map ↗
           </a>
-          <a className={styles.validationLink} href="/validation">
+          <a className={styles.validationLink} href="/app/dashboards/validation">
             Validation Sandbox ↗
           </a>
           <Button
@@ -110,7 +110,6 @@ export default function GlobalHostDashboard() {
           </div>
         )}
 
-        {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
         {tournaments.map((t: any, i: number) => {
           const fillPct = t.maxTeams > 0
             ? Math.round(((t._count?.teams ?? 0) / t.maxTeams) * 100)

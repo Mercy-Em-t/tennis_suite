@@ -1,10 +1,30 @@
+import { cookies } from 'next/headers';
 import { prisma } from '@/lib/prisma';
+import { verifyToken } from '@/lib/auth';
 import MarshalClient from './MarshalClient';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 
 export default async function MarshalPage({ params }: { params: Promise<{ tournamentId: string }> }) {
   const { tournamentId } = await params;
-  
+
+  const token = (await cookies()).get('auth_token')?.value;
+  const payload = token ? await verifyToken(token) : null;
+  if (!payload?.sub) redirect('/login');
+
+  const isAdmin = (payload.roles || []).some((r: string) => r.toUpperCase() === 'ADMIN');
+  if (!isAdmin) {
+    const assignment = await prisma.staff.findFirst({
+      where: {
+        tournamentId,
+        userId: payload.sub,
+        role: { in: ['MARSHALL', 'MARSHAL'] },
+        status: 'APPROVED',
+      },
+      select: { id: true },
+    });
+    if (!assignment) redirect('/app/dashboards/marshal?error=forbidden');
+  }
+
   const tournament = await prisma.tournament.findUnique({
     where: { id: tournamentId }
   });

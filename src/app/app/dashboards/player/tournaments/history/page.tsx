@@ -24,7 +24,7 @@ export default function TournamentHistoryPage() {
     <div style={{ padding: '40px', maxWidth: '1200px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '32px' }}>
       
       <div style={{ marginBottom: '16px' }}>
-        <Link href="/dashboards/player" style={{ color: '#58a6ff', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+        <Link href="/app/dashboards/player" style={{ color: '#58a6ff', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
           ← Back to Global Hub
         </Link>
       </div>

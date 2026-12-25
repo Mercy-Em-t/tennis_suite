@@ -38,7 +38,7 @@ export default function SettingsPage() {
 
   return (
     <div style={{ padding: '2rem', color: 'white' }}>
-      <Link href="/dashboards/delegate" style={{ color: '#22d3ee', textDecoration: 'none', marginBottom: '1rem', display: 'inline-block' }}>&larr; Back to Command Center</Link>
+      <Link href="/app/dashboards/delegate/crisis" style={{ color: '#22d3ee', textDecoration: 'none', marginBottom: '1rem', display: 'inline-block' }}>&larr; Back to Command Center</Link>
       <h1 style={{ fontSize: '2rem', fontWeight: 800, margin: '0 0 1rem 0' }}>Recursive Settings Override</h1>
       <p style={{ color: '#9ca3af', marginBottom: '2rem' }}>Modify Tournament Factory settings mid-event. All changes trigger a Global Sync.</p>
       

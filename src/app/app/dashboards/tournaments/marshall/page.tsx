@@ -86,9 +86,7 @@ export default function MarshallDashboard() {
   const apiCourts: Court[] = React.useMemo(() => {
     if (!data?.tournament?.courts) return MOCK_COURTS as Court[];
     
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     return data.tournament.courts.map((c: any) => {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const activeMatch = data.tournament.matches.find((m: any) => 
         m.courtId === c.id && (m.status === 'IN_PROGRESS' || m.status === 'SCHEDULED')
       );

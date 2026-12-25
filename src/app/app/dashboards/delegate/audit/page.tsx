@@ -31,7 +31,7 @@ export default async function AuditLogPage(props: { searchParams: Promise<{ tour
     <div className={styles.container}>
       <header className={styles.header}>
         <div>
-          <Link href="/dashboards/delegate" className={styles.backLink}>&larr; Back to Command Center</Link>
+          <Link href="/app/dashboards/delegate/crisis" className={styles.backLink}>&larr; Back to Command Center</Link>
           <h1 className={styles.title}>System Audit Log</h1>
           <p className={styles.subtitle}>Immutable record of all God-Mode interventions and system state changes.</p>
         </div>

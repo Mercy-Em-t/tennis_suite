@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, Suspense } from 'react';
+import { useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 
 type OnboardingState = 'ORG_PROVISIONING' | 'FINANCIAL_SETUP' | 'INFRASTRUCTURE' | 'SYNCING';
@@ -8,7 +8,9 @@ type OnboardingState = 'ORG_PROVISIONING' | 'FINANCIAL_SETUP' | 'INFRASTRUCTURE'
 function HostOnboardingContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [step, setStep] = useState<OnboardingState>('ORG_PROVISIONING');
+  const [step, setStep] = useState<OnboardingState>(() =>
+    searchParams.get('stripe_mock_success') === 'true' ? 'INFRASTRUCTURE' : 'ORG_PROVISIONING'
+  );
   const [loading, setLoading] = useState(false);
   
   // Unified Data Bundle for the Tournament Factory
@@ -17,13 +19,6 @@ function HostOnboardingContent() {
     courtsCount: 4,
     surfaceType: 'HARD',
   });
-
-  // Watch for Stripe mock return redirect
-  useEffect(() => {
-    if (searchParams.get('stripe_mock_success') === 'true') {
-      setStep('INFRASTRUCTURE');
-    }
-  }, [searchParams]);
 
   const handleOrgSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

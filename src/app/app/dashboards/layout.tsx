@@ -49,9 +49,9 @@ export default async function DashboardsLayout({ children }: { children: React.R
     ];
   } else if (upperRole === 'DIRECTOR' || upperRole === 'ADMIN') {
     navItems = [
-      { name: 'Crisis Control', path: '/director/crisis', iconName: 'ShieldAlert' },
-      { name: 'Broadcast Mgmt', path: '/director/broadcast', iconName: 'Radio' },
-      { name: 'Settings', path: '/director/settings', iconName: 'Settings' },
+      { name: 'Crisis Control', path: '/app/dashboards/delegate/crisis', iconName: 'ShieldAlert' },
+      { name: 'Broadcast Mgmt', path: '/app/dashboards/broadcaster', iconName: 'Radio' },
+      { name: 'Settings', path: '/app/dashboards/delegate/settings', iconName: 'Settings' },
       { name: 'Tournaments', path: '/tournaments', iconName: 'Trophy' },
     ];
   } else if (upperRole === 'BROADCAST' || upperRole === 'NETWORK') {
@@ -65,7 +65,15 @@ export default async function DashboardsLayout({ children }: { children: React.R
     ];
   } else if (upperRole === 'UMPIRE') {
     navItems = [
-      { name: 'Match Officiating', path: '/app/dashboards/umpire', iconName: 'Users' },
+      { name: 'Match Officiating', path: '/app/dashboards/player/umpire', iconName: 'Users' },
+    ];
+  } else if (upperRole === 'MANAGER') {
+    navItems = [
+      { name: 'Executive Console', path: '/app/dashboards/manager', iconName: 'LayoutDashboard' },
+    ];
+  } else if (upperRole === 'MONITOR') {
+    navItems = [
+      { name: 'Telemetry Monitor', path: '/app/monitor', iconName: 'Activity' },
     ];
   }
 

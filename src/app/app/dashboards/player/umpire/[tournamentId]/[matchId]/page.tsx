@@ -188,7 +188,7 @@ export default function PlayerUmpireArena() {
 
       {/* Status Bar */}
       <div className={styles.statusBar}>
-        <span className={styles.courtLabel} onClick={() => router.push('/team')} style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <span className={styles.courtLabel} onClick={() => router.push('/app/dashboards/player')} style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}>
           <span>←</span> ⬤ EXIT UMPIRE TERMINAL
         </span>
         {renderNetworkPill()}
@@ -311,7 +311,7 @@ export default function PlayerUmpireArena() {
           <p className={styles.stateDescription}>
             Score: {scoreState.setsA} - {scoreState.setsB}
           </p>
-          <button className={styles.transitionButton} onClick={() => router.push('/referee')}>
+          <button className={styles.transitionButton} onClick={() => router.push('/app/dashboards/player/umpire')}>
             Return to Hub
           </button>
         </div>

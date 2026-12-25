@@ -469,25 +469,25 @@
 | 6 | `src/app/app/dashboards/broadcaster/useBroadcasterState.ts` | 160 | MODULE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 7 | `src/app/app/dashboards/delegate/[tournamentId]/page.tsx` | 111 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 8 | `src/app/app/dashboards/delegate/audit/page.module.css` | 105 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 9 | `src/app/app/dashboards/delegate/audit/page.tsx` | 77 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 9 | `src/app/app/dashboards/delegate/audit/page.tsx` | 77 | PAGE | [x] REFACTOR | Done (Domain 8): fixed back link `/dashboards/delegate` → `/app/dashboards/delegate/crisis`. |
 | 10 | `src/app/app/dashboards/delegate/compliance/page.tsx` | 22 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 11 | `src/app/app/dashboards/delegate/crisis/page.tsx` | 32 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 12 | `src/app/app/dashboards/delegate/financials/page.tsx` | 28 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 13 | `src/app/app/dashboards/delegate/layout.tsx` | 22 | LAYOUT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 14 | `src/app/app/dashboards/delegate/ledger/page.tsx` | 24 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 14 | `src/app/app/dashboards/delegate/ledger/page.tsx` | 24 | PAGE | [x] REFACTOR | Done (Domain 8): fixed back link `/dashboards/delegate` → `/app/dashboards/delegate/crisis`. |
 | 15 | `src/app/app/dashboards/delegate/operations/page.tsx` | 31 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 16 | `src/app/app/dashboards/delegate/page.module.css` | 177 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 17 | `src/app/app/dashboards/delegate/page.tsx` | 4 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 18 | `src/app/app/dashboards/delegate/settings/page.tsx` | 73 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 17 | `src/app/app/dashboards/delegate/page.tsx` | 4 | PAGE | [x] REFACTOR | Done (Domain 8): fixed dead redirect `/director/crisis` → `/app/dashboards/delegate/crisis`. |
+| 18 | `src/app/app/dashboards/delegate/settings/page.tsx` | 73 | PAGE | [x] REFACTOR | Done (Domain 8): fixed back link `/dashboards/delegate` → `/app/dashboards/delegate/crisis`. |
 | 19 | `src/app/app/dashboards/host/admin.module.css` | 321 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 20 | `src/app/app/dashboards/host/lifecycle/page.tsx` | 19 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 21 | `src/app/app/dashboards/host/page.tsx` | 176 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 21 | `src/app/app/dashboards/host/page.tsx` | 176 | PAGE | [x] REFACTOR | Done (Domain 8): fixed `/validation` → `/app/dashboards/validation` and removed unused eslint-disable directive. |
 | 22 | `src/app/app/dashboards/host/profile/page.tsx` | 28 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 23 | `src/app/app/dashboards/layout.module.css` | 57 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 24 | `src/app/app/dashboards/layout.tsx` | 80 | LAYOUT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 24 | `src/app/app/dashboards/layout.tsx` | 80 | LAYOUT | [x] REFACTOR | Done (Domain 8): fixed dead `/director/*` & `/app/dashboards/umpire` nav items; added `MANAGER` & `MONITOR` branches. |
 | 25 | `src/app/app/dashboards/manager/page.tsx` | 28 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 26 | `src/app/app/dashboards/marshal/[tournamentId]/MarshalClient.tsx` | 141 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 27 | `src/app/app/dashboards/marshal/[tournamentId]/page.tsx` | 42 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 27 | `src/app/app/dashboards/marshal/[tournamentId]/page.tsx` | 42 | PAGE | [x] REFACTOR | Done (Domain 8): closed server-side cross-tournament IDOR (verifies auth cookie + APPROVED marshal assignment or ADMIN). |
 | 27b | `src/app/app/dashboards/marshal/page.tsx` | 44 | PAGE | [x] KEEP | Added (Domain 9): real Court Marshal Hub index listing approved marshal tournaments (fixes live /app/dashboards/marshal 404). |
 | 28 | `src/app/app/dashboards/marshall/page.tsx` | 21 | PAGE | [x] DELETE | Done (Domains 6-10): hardcoded static stub; replaced by real marshal/page.tsx index. |
 | 29 | `src/app/app/dashboards/network/page.tsx` | 13 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
@@ -495,14 +495,14 @@
 | 31 | `src/app/app/dashboards/player/profile/page.tsx` | 167 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 32 | `src/app/app/dashboards/player/team.module.css` | 305 | STYLE | [x] DELETE | Done (Domains 6-10): unimported stylesheet. |
 | 33 | `src/app/app/dashboards/player/tournaments/[id]/page.tsx` | 93 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 34 | `src/app/app/dashboards/player/tournaments/history/page.tsx` | 110 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 35 | `src/app/app/dashboards/player/umpire/[tournamentId]/[matchId]/page.tsx` | 299 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 34 | `src/app/app/dashboards/player/tournaments/history/page.tsx` | 110 | PAGE | [x] REFACTOR | Done (Domain 8): fixed back link `/dashboards/player` → `/app/dashboards/player`. |
+| 35 | `src/app/app/dashboards/player/umpire/[tournamentId]/[matchId]/page.tsx` | 299 | PAGE | [x] REFACTOR | Done (Domain 8): fixed exit/return links `/team` → `/app/dashboards/player` and `/referee` → `/app/dashboards/player/umpire`. |
 | 36 | `src/app/app/dashboards/player/umpire/[tournamentId]/[matchId]/umpire.module.css` | 290 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 37 | `src/app/app/dashboards/player/umpire/page.tsx` | 112 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 38 | `src/app/app/dashboards/referee/matches/[tournamentId]/[matchId]/page.tsx` | 390 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 39 | `src/app/app/dashboards/referee/page.tsx` | 143 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 39 | `src/app/app/dashboards/referee/page.tsx` | 143 | PAGE | [x] REFACTOR | Done (Domain 8): fixed `prefer-const` warning on `finalTournaments`. |
 | 40 | `src/app/app/dashboards/referee/referee.module.css` | 368 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 41 | `src/app/app/dashboards/referee/tournaments/[tournamentId]/page.tsx` | 299 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 41 | `src/app/app/dashboards/referee/tournaments/[tournamentId]/page.tsx` | 299 | PAGE | [x] REFACTOR | Done (Domain 8): CRITICAL Rules-of-Hooks crash fixed (moved `useState`/`useEffect` above early returns + deferred pool sync) and fixed match route → `/app/dashboards/referee/matches/...`. |
 | 42 | `src/app/app/dashboards/referee/tournaments/[tournamentId]/RefereeDispatcherView.tsx` | 170 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 43 | `src/app/app/dashboards/referee/tournaments/[tournamentId]/RefereePoolsView.tsx` | 366 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 44 | `src/app/app/dashboards/tournaments/[id]/bracket/page.tsx` | 203 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
@@ -523,15 +523,15 @@
 | 59 | `src/app/app/dashboards/tournaments/[id]/staff/page.tsx` | 166 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 60 | `src/app/app/dashboards/tournaments/create/page.tsx` | 316 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 61 | `src/app/app/dashboards/tournaments/marshall/marshall.module.css` | 335 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 62 | `src/app/app/dashboards/tournaments/marshall/page.tsx` | 297 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 62 | `src/app/app/dashboards/tournaments/marshall/page.tsx` | 297 | PAGE | [x] REFACTOR | Done (Domain 8): removed 2 unused eslint-disable directives. |
 | 63 | `src/app/app/dashboards/validation/page.tsx` | 181 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 64 | `src/app/app/dashboards/validation/validation.module.css` | 118 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 65 | `src/app/app/error.tsx` | 34 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 66 | `src/app/app/guides/csv-import/page.tsx` | 95 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 66 | `src/app/app/guides/csv-import/page.tsx` | 95 | PAGE | [x] REFACTOR | Done (Domain 8): escaped JSX quotes/apostrophes (`&quot;Open&quot;`, `users&apos;`). |
 | 67 | `src/app/app/monitor/page.tsx` | 96 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 68 | `src/app/app/onboarding/page.tsx` | 139 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 69 | `src/app/app/page.tsx` | 45 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 70 | `src/app/app/roles/page.tsx` | 133 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 68 | `src/app/app/onboarding/page.tsx` | 139 | PAGE | [x] REFACTOR | Done (Domain 8): lazily initialized `step` from `?stripe_mock_success`, removed `useEffect`. |
+| 69 | `src/app/app/page.tsx` | 45 | PAGE | [x] REFACTOR | Done (Domain 8): removed unused import, fixed `MONITOR` → `/app/monitor`, added `MANAGER` & `UMPIRE` cases. |
+| 70 | `src/app/app/roles/page.tsx` | 133 | PAGE | [x] REFACTOR | Done (Domain 8): updated displayed role routes & fixed dead `/broadcast` and `/landing-v2` buttons. |
 | 71 | `src/app/app/sandbox/automaton/page.tsx` | 269 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 72 | `src/app/app/sandbox/broadcaster/output/page.tsx` | 220 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 73 | `src/app/app/sandbox/broadcaster/page.tsx` | 194 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |

@@ -77,7 +77,7 @@ export default function CsvImportGuide() {
               <tr>
                 <td style={{ padding: '16px' }}><code style={{ color: '#58a6ff', background: 'rgba(88,166,255,0.1)', padding: '4px 8px', borderRadius: '4px' }}>Category</code></td>
                 <td style={{ padding: '16px' }}><span style={{ color: '#8b949e' }}>Optional</span></td>
-                <td style={{ padding: '16px', color: '#8b949e' }}>Division/Category. Defaults to "Open" if left blank.</td>
+                <td style={{ padding: '16px', color: '#8b949e' }}>Division/Category. Defaults to &quot;Open&quot; if left blank.</td>
               </tr>
             </tbody>
           </table>
@@ -88,7 +88,7 @@ export default function CsvImportGuide() {
           <li style={{ marginBottom: '8px' }}>Ensure column headers exactly match the template (case-sensitive).</li>
           <li style={{ marginBottom: '8px' }}>Save your file as <strong>CSV (Comma delimited) (*.csv)</strong>. Avoid saving as Excel workbooks (.xlsx) or Numbers formats.</li>
           <li style={{ marginBottom: '8px' }}>Check for trailing commas or empty rows at the end of the file which might cause ghost entries.</li>
-          <li style={{ marginBottom: '8px' }}>Use the exact same emails as the users' Tennis Suite accounts if they want to access their player dashboard later.</li>
+          <li style={{ marginBottom: '8px' }}>Use the exact same emails as the users&apos; Tennis Suite accounts if they want to access their player dashboard later.</li>
         </ul>
       </Card>
 

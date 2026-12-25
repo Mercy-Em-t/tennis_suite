@@ -11,7 +11,7 @@ const ROLES = [
     icon: '🏠',
     iconBg: 'rgba(88,166,255,0.12)',
     title: 'Host / Admin',
-    route: '/admin',
+    route: '/app/dashboards/host',
     accent: '#58a6ff',
     desc: 'Run the whole operation. Create tournaments, manage franchises, and override any live match state with a single click.',
     caps: ['Create & publish tournaments', 'Manage all team registrations', 'Override live match status', 'View raw telemetry sandbox'],
@@ -20,7 +20,7 @@ const ROLES = [
     icon: '🎾',
     iconBg: 'rgba(126,231,135,0.12)',
     title: 'Referee',
-    route: '/referee',
+    route: '/app/dashboards/referee',
     accent: '#7ee787',
     desc: 'The field authority. Score points with giant tap targets, work offline through network dead zones, sync when signal returns.',
     caps: ['Live score entry via PWA', 'Offline queue with auto-sync', 'Warmup → In-Progress state machine', 'Tiebreaker mode activation'],
@@ -29,7 +29,7 @@ const ROLES = [
     icon: '📡',
     iconBg: 'rgba(248,81,73,0.12)',
     title: 'Broadcaster',
-    route: '/broadcast',
+    route: '/app/dashboards/broadcaster',
     accent: '#f85149',
     desc: 'Cinematic production mode. Receive sub-200ms score pushes via SSE and drive professional-grade overlays for your stream.',
     caps: ['Full-screen match slate', 'Compact scorebug overlay', 'Sponsor rotation integration', 'Real-time latency monitoring'],
@@ -38,7 +38,7 @@ const ROLES = [
     icon: '👤',
     iconBg: 'rgba(210,168,255,0.12)',
     title: 'Player',
-    route: '/team',
+    route: '/app/dashboards/player',
     accent: '#d2a8ff',
     desc: 'Your personal walled garden. Track your franchise schedule, earn XP and badges, and chat with the Agent OS AI.',
     caps: ['Live match schedule tracking', 'Global XP & badge system', 'Agent OS AI support chat', 'Premium telemetry upgrades'],
@@ -58,10 +58,10 @@ export default function PlatformRolesPage() {
         </div>
 
         <div className={styles.navLinks}>
-          <button className={styles.navLink} onClick={() => router.push('/broadcast')}>
+          <button className={styles.navLink} onClick={() => router.push('/tournaments')}>
             Watch Live
           </button>
-          <button className={styles.navLink} onClick={() => router.push('/landing-v2')}>
+          <button className={styles.navLink} onClick={() => router.push('/')}>
             Home
           </button>
         </div>
@@ -133,7 +133,7 @@ export default function PlatformRolesPage() {
         <div className={styles.footerLinks}>
           <button className={styles.footerLink} onClick={() => router.push('/login')}>Login</button>
           <button className={styles.footerLink} onClick={() => router.push('/register')}>Register</button>
-          <button className={styles.footerLink} onClick={() => router.push('/broadcast')}>Watch Live</button>
+          <button className={styles.footerLink} onClick={() => router.push('/tournaments')}>Watch Live</button>
         </div>
         <span className={styles.footerTagline}>Tournament Management System</span>
       </footer>
