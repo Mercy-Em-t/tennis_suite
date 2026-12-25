@@ -1,15 +1,14 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import styles from '../../landing.module.css';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { DynamicButton } from '@/components/ui/DynamicButton';
+import { MarketingFooter } from '@/components/marketing/MarketingFooter';
 
 export default function HostOnboardingPage() {
-  const router = useRouter();
-  
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState({
     name: '',
@@ -64,10 +63,10 @@ export default function HostOnboardingPage() {
     <div className={styles.page}>
       {/* ── Navbar ── */}
       <nav className={styles.navbar}>
-        <div className={styles.brand} onClick={() => router.push('/')} style={{ cursor: 'pointer' }}>
+        <Link href="/" className={styles.brand} style={{ textDecoration: 'none' }}>
           <span className={styles.brandDot} />
           Tennis <span className={styles.brandAccent}>Suite</span>
-        </div>
+        </Link>
       </nav>
 
       {/* ── Wizard Container ── */}
@@ -185,6 +184,7 @@ export default function HostOnboardingPage() {
           </GlassCard>
         </div>
       </main>
+      <MarketingFooter />
     </div>
   );
 }

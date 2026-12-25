@@ -50,27 +50,27 @@ export default function CsvImportGuide() {
             </thead>
             <tbody>
               <tr>
-                <td style={{ padding: '16px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}><code style={{ color: '#ff7b72', background: 'rgba(255,123,114,0.1)', padding: '4px 8px', borderRadius: '4px' }}>Team Name</code></td>
+                <td style={{ padding: '16px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}><code style={{ color: '#ff7b72', background: 'rgba(255,123,114,0.1)', padding: '4px 8px', borderRadius: '4px', whiteSpace: 'nowrap' }}>Team Name</code></td>
                 <td style={{ padding: '16px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}><span style={{ color: '#ff7b72', fontWeight: 600 }}>Required</span></td>
                 <td style={{ padding: '16px', borderBottom: '1px solid rgba(255,255,255,0.05)', color: '#8b949e' }}>The name of the franchise or team.</td>
               </tr>
               <tr>
-                <td style={{ padding: '16px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}><code style={{ color: '#ff7b72', background: 'rgba(255,123,114,0.1)', padding: '4px 8px', borderRadius: '4px' }}>Player 1 Name</code></td>
+                <td style={{ padding: '16px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}><code style={{ color: '#ff7b72', background: 'rgba(255,123,114,0.1)', padding: '4px 8px', borderRadius: '4px', whiteSpace: 'nowrap' }}>Player 1 Name</code></td>
                 <td style={{ padding: '16px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}><span style={{ color: '#ff7b72', fontWeight: 600 }}>Required</span></td>
                 <td style={{ padding: '16px', borderBottom: '1px solid rgba(255,255,255,0.05)', color: '#8b949e' }}>Full name of the primary player.</td>
               </tr>
               <tr>
-                <td style={{ padding: '16px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}><code style={{ color: '#ff7b72', background: 'rgba(255,123,114,0.1)', padding: '4px 8px', borderRadius: '4px' }}>Player 1 Email</code></td>
+                <td style={{ padding: '16px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}><code style={{ color: '#ff7b72', background: 'rgba(255,123,114,0.1)', padding: '4px 8px', borderRadius: '4px', whiteSpace: 'nowrap' }}>Player 1 Email</code></td>
                 <td style={{ padding: '16px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}><span style={{ color: '#ff7b72', fontWeight: 600 }}>Required</span></td>
                 <td style={{ padding: '16px', borderBottom: '1px solid rgba(255,255,255,0.05)', color: '#8b949e' }}>Valid email address for the primary player.</td>
               </tr>
               <tr>
-                <td style={{ padding: '16px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}><code style={{ color: '#58a6ff', background: 'rgba(88,166,255,0.1)', padding: '4px 8px', borderRadius: '4px' }}>Player 2 Name</code></td>
+                <td style={{ padding: '16px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}><code style={{ color: '#58a6ff', background: 'rgba(88,166,255,0.1)', padding: '4px 8px', borderRadius: '4px', whiteSpace: 'nowrap' }}>Player 2 Name</code></td>
                 <td style={{ padding: '16px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}><span style={{ color: '#8b949e' }}>Optional</span></td>
                 <td style={{ padding: '16px', borderBottom: '1px solid rgba(255,255,255,0.05)', color: '#8b949e' }}>Full name of the secondary player (for doubles).</td>
               </tr>
               <tr>
-                <td style={{ padding: '16px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}><code style={{ color: '#58a6ff', background: 'rgba(88,166,255,0.1)', padding: '4px 8px', borderRadius: '4px' }}>Player 2 Email</code></td>
+                <td style={{ padding: '16px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}><code style={{ color: '#58a6ff', background: 'rgba(88,166,255,0.1)', padding: '4px 8px', borderRadius: '4px', whiteSpace: 'nowrap' }}>Player 2 Email</code></td>
                 <td style={{ padding: '16px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}><span style={{ color: '#8b949e' }}>Optional</span></td>
                 <td style={{ padding: '16px', borderBottom: '1px solid rgba(255,255,255,0.05)', color: '#8b949e' }}>Valid email address for the secondary player.</td>
               </tr>

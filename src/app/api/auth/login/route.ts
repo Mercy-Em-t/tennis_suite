@@ -19,21 +19,23 @@ export async function POST(request: Request) {
       );
     }
 
+    const normalizedEmail = String(email).trim().toLowerCase();
+
     // Rate Limiting Protection against Brute Force
     const ip = getIpIdentifier(request);
     // Track both IP and email to prevent distributed credential stuffing on a single account
-    const identifier = `${ip}:${email}`;
+    const identifier = `${ip}:${normalizedEmail}`;
     const { success } = await loginLimiter.limit(identifier);
     
     if (!success) {
-      logger.warn('Login rate limit exceeded', { email, ip });
+      logger.warn('Login rate limit exceeded', { email: normalizedEmail, ip });
       return NextResponse.json(
         { error: 'Too many login attempts. Please try again in 5 minutes.' },
         { status: 429 }
       );
     }
 
-    const user = await prisma.user.findUnique({ where: { email } });
+    const user = await prisma.user.findUnique({ where: { email: normalizedEmail } });
 
     if (!user) {
       // Return a generic message to avoid leaking whether the email exists

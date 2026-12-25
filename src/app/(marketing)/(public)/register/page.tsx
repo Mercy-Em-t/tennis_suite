@@ -1,10 +1,12 @@
 'use client';
 
 import React, { useState, Suspense } from 'react';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useSearchParams } from 'next/navigation';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
+import { MarketingFooter } from '@/components/marketing/MarketingFooter';
 
 function OnboardingWizard() {
   const searchParams = useSearchParams();
@@ -243,10 +245,18 @@ function OnboardingWizard() {
 
 export default function RegisterPage() {
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#0d1117', color: '#c9d1d9', fontFamily: 'Inter, sans-serif' }}>
-      <Suspense fallback={<div>Loading Onboarding...</div>}>
-        <OnboardingWizard />
-      </Suspense>
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: '#0d1117', color: '#c9d1d9', fontFamily: 'Inter, sans-serif' }}>
+      <nav style={{ padding: '16px 40px', borderBottom: '1px solid rgba(255,255,255,0.08)', background: 'rgba(7,11,16,0.98)' }}>
+        <Link href="/" style={{ fontSize: '1.25rem', fontWeight: 900, color: '#f0f6fc', textDecoration: 'none', letterSpacing: '-0.04em' }}>
+          Tennis <span style={{ color: '#58a6ff' }}>Suite</span>
+        </Link>
+      </nav>
+      <main style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '48px 16px' }}>
+        <Suspense fallback={<div>Loading Onboarding...</div>}>
+          <OnboardingWizard />
+        </Suspense>
+      </main>
+      <MarketingFooter />
     </div>
   );
 }

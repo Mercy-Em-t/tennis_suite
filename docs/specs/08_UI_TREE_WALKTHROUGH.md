@@ -31,20 +31,20 @@
 | 13 | A | `/tournaments/[id]/staff/apply` | `src/app/(marketing)/(public)/tournaments/[id]/staff/apply/page.tsx` | REFACTOR | `e2e/03-tournaments-and-checkout.spec.ts` | Added `<MarketingFooter />`; form & submission confirmation verified. |
 | 14 | A | `/live/[id]` | `src/app/(marketing)/(public)/live/[id]/page.tsx` | REFACTOR | `e2e/03-tournaments-and-checkout.spec.ts` | RED → GREEN: derived `tStatus` from actual Prisma fields (`isActive`/`isArchived`/`lifecyclePhase`) instead of non-existent `tournament.status`; added `120px` header offset & `<MarketingFooter />`. Now renders `LIVE BROADCAST` tabs + seeded matches! |
 | 15 | A | `/checkout` | `src/app/(marketing)/(public)/checkout/page.tsx` | REFACTOR | `e2e/03-tournaments-and-checkout.spec.ts` | Made `Pay with M-Pesa` button full-width + added `Cancel and return to tournament` link; missing-param redirect & STK Push → `Payment Successful!` pass. |
-| 16 | A | `/login` | `src/app/(marketing)/(public)/login/page.tsx` | Pending | | |
-| 17 | A | `/register` | `src/app/(marketing)/(public)/register/page.tsx` | Pending | | |
-| 18 | A | `/host-onboarding` | `src/app/(marketing)/(public)/host-onboarding/page.tsx` | Pending | | |
+| 16 | A | `/login` | `src/app/(marketing)/(public)/login/page.tsx` | REFACTOR | `e2e/04-auth-and-app-gate.spec.ts` | RED → GREEN: normalized email to lowercase in `src/app/api/auth/login/route.ts` (fixes `Ref@...` 401), wrapped logo in `<Link href="/">`, added `<MarketingFooter />`; invalid `401`, safe `?redirect=`, and open-redirect block pass. |
+| 17 | A | `/register` | `src/app/(marketing)/(public)/register/page.tsx` | REFACTOR | `e2e/04-auth-and-app-gate.spec.ts` | Added minimal top navbar with `<Link href="/">` and `<MarketingFooter />`; 8-char password check + Step 2 advance pass. |
+| 18 | A | `/host-onboarding` | `src/app/(marketing)/(public)/host-onboarding/page.tsx` | REFACTOR | `e2e/04-auth-and-app-gate.spec.ts` | Wrapped logo in `<Link href="/">` + added `<MarketingFooter />`; wizard → `/app` redirect passes. |
 
 ## Branch B — Auth Gate & Sorting Hat (6 pages)
 
 | # | Branch | Route | Source File | Status | E2E Spec | Notes |
 |---:|---|---|---|---|---|---|
-| 19 | B | `/app` | `src/app/app/page.tsx` | Pending | | |
-| 20 | B | `/app/onboarding` | `src/app/app/onboarding/page.tsx` | Pending | | |
-| 21 | B | `/app/roles` | `src/app/app/roles/page.tsx` | Pending | | |
-| 22 | B | `/app/guides/csv-import` | `src/app/app/guides/csv-import/page.tsx` | Pending | | |
-| 23 | B | `/app/monitor` | `src/app/app/monitor/page.tsx` | Pending | | |
-| 24 | B | `/app/team/profile` | `src/app/app/team/profile/page.tsx` | Pending | | |
+| 19 | B | `/app` | `src/app/app/page.tsx` | GREEN | `e2e/04-auth-and-app-gate.spec.ts` | Unauth redirects to `/login?error=unauthorized`; all 5 seeded roles route to canonical dashboards after adding 60s Redis circuit-breaker cooldown in `src/lib/rate-limit.ts`. |
+| 20 | B | `/app/onboarding` | `src/app/app/onboarding/page.tsx` | GREEN | `e2e/04-auth-and-app-gate.spec.ts` | HTTP `200`, `?stripe_mock_success=true` lands on Infrastructure step cleanly. |
+| 21 | B | `/app/roles` | `src/app/app/roles/page.tsx` | GREEN | `e2e/04-auth-and-app-gate.spec.ts` | HTTP `200`, all 4 role cards display canonical `/app/dashboards/*` routes with header & footer. |
+| 22 | B | `/app/guides/csv-import` | `src/app/app/guides/csv-import/page.tsx` | REFACTOR | `e2e/04-auth-and-app-gate.spec.ts` | Added `whiteSpace: 'nowrap'` on `<code>` header badges so `Player 1/2 Email` stay 1 line. |
+| 23 | B | `/app/monitor` | `src/app/app/monitor/page.tsx` | REFACTOR | `e2e/04-auth-and-app-gate.spec.ts` | Rewrote unstyled Tailwind markup into clean dark-theme inline UI + `← Back to Dashboard` link + graceful `401`/`403` permission banner that stops retry polling spam. |
+| 24 | B | `/app/team/profile` | `src/app/app/team/profile/page.tsx` | GREEN | `e2e/04-auth-and-app-gate.spec.ts` | HTTP `200`, `PlayerPassport` renders cleanly for `Test Referee` (radar chart, metrics, history). |
 
 ## Branch C — Role Dashboards (42 pages)
 

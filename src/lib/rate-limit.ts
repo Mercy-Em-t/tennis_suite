@@ -44,6 +44,9 @@ export class MemoryLimiter {
 
 type LimiterWindow = `${number} ${'s' | 'm' | 'h'}`;
 
+const REDIS_RETRY_COOLDOWN_MS = 60_000;
+let redisDownUntil = 0;
+
 function createResilientLimiter(
   maxRequests: number,
   windowStr: LimiterWindow,
@@ -61,11 +64,15 @@ function createResilientLimiter(
 
   return {
     async limit(identifier: string) {
+      if (Date.now() < redisDownUntil) {
+        return await fallback.limit(identifier);
+      }
       try {
         return await remote.limit(identifier);
       } catch (err) {
+        redisDownUntil = Date.now() + REDIS_RETRY_COOLDOWN_MS;
         console.warn(
-          `[rate-limit] Redis unavailable for ${prefix}; falling back to MemoryLimiter:`,
+          `[rate-limit] Redis unavailable for ${prefix}; falling back to MemoryLimiter for 60s:`,
           err instanceof Error ? err.message : err
         );
         return await fallback.limit(identifier);
