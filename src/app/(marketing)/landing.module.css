@@ -24,16 +24,17 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 48px;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  background: rgba(7, 11, 16, 0.75);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  gap: 24px;
+  padding: 16px 40px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(7, 11, 16, 0.92);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   transition: background 0.3s;
 }
 
 .brand {
-  font-size: 1.4rem;
+  font-size: 1.35rem;
   font-weight: 900;
   letter-spacing: -0.04em;
   color: #f0f6fc;
@@ -41,6 +42,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .brandAccent {
@@ -59,7 +62,8 @@
 .navLinks {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 28px;
+  flex-shrink: 0;
 }
 
 .navLink {
@@ -73,6 +77,7 @@
   text-decoration: none;
   font-family: inherit;
   padding: 0;
+  white-space: nowrap;
 }
 
 .navLink:hover {
@@ -83,6 +88,8 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .navLoginBtn {
@@ -401,7 +408,7 @@
 .stepsGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2px;
+  gap: 24px;
   position: relative;
 }
 
@@ -584,17 +591,21 @@
 .statsGrid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 2px;
+  gap: 0;
+  align-items: stretch;
   border: 1px solid rgba(255,255,255,0.07);
   border-radius: 16px;
   overflow: hidden;
+  background: #0d1117;
 }
 
 .statBlock {
   background: #0d1117;
-  padding: 40px 32px;
+  padding: 40px 28px;
+  height: 100%;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 8px;
   border-right: 1px solid rgba(255,255,255,0.07);
 }
@@ -722,6 +733,10 @@
   font-weight: 900;
   letter-spacing: -0.04em;
   color: #f0f6fc;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .footerLinks {
@@ -765,11 +780,11 @@
 
 /* ─── Responsive ─── */
 @media (max-width: 900px) {
-  .navbar { padding: 16px 24px; }
+  .navbar { padding: 14px 16px; gap: 12px; }
   .navLinks { display: none; }
-  .brand { flex-wrap: wrap; line-height: 1.2; max-width: 120px; font-size: 1.1rem; }
-  .navActions { flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
-  .navActions button, .navActions a button { padding: 0 10px !important; font-size: 0.8rem !important; height: 32px !important; }
+  .brand { font-size: 1.05rem; white-space: nowrap; }
+  .navActions { flex-wrap: nowrap; justify-content: flex-end; gap: 6px; }
+  .navActions button, .navActions a button { padding: 0 10px !important; font-size: 0.78rem !important; height: 32px !important; white-space: nowrap; }
   .stepsGrid { grid-template-columns: 1fr; }
   .rolesGrid { grid-template-columns: 1fr; }
   .statsGrid { grid-template-columns: repeat(2, 1fr); }

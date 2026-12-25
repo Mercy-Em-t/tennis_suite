@@ -27,6 +27,9 @@ async function main() {
     data: {
       name: 'Purely Doubles Inaugural',
       formatType: 'Standard',
+      location: 'Nairobi Club',
+      prizeMoney: '$5,000',
+      registrationPhase: 'EARLY',
       isActive: true,
       maxTeams: 16,
     }

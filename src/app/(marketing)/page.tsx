@@ -137,10 +137,16 @@ export default async function LandingPage() {
                 </p>
                 
                 <div className={styles.tcCtaGroup} style={{ marginTop: 'auto', paddingTop: '16px', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-                  {t.registrationPhase !== 'CLOSED' && t.registrationPhase !== 'PRE_REGISTRATION' && (
+                  {t.registrationPhase !== 'CLOSED' && t.registrationPhase !== 'PRE_REGISTRATION' ? (
                     <Link href={`/tournaments/${t.slug || t.id}/register`}>
                       <DynamicButton variant="primary" style={{ flex: 1, height: '44px', fontSize: '0.9rem' }}>
                         Register for Tournament
+                      </DynamicButton>
+                    </Link>
+                  ) : (
+                    <Link href={`/tournaments/${t.slug || t.id}/profile`}>
+                      <DynamicButton variant="primary" style={{ flex: 1, height: '44px', fontSize: '0.9rem' }}>
+                        View Details
                       </DynamicButton>
                     </Link>
                   )}

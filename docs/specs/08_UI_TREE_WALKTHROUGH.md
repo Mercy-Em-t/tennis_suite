@@ -1,0 +1,102 @@
+# Tennis Suite — Production UI Tree Walkthrough (Red → Green → Refactor)
+
+> Branch: `audit/leaf-nodes`  
+> Harness: Live Next.js dev server (`http://localhost:3000`) + Playwright (`channel: 'chrome'`) + Docker Postgres (`localhost:5435`, seeded with `purely-doubles-inaugural`)  
+> Scope: **69 Production UI pages** (Branches A → D). Sandbox (Branch E, dev-only) excluded per walkthrough scope.
+
+## Status Legend
+- `Pending` — not yet visited
+- `RED` — failing Playwright spec or live browser bug found
+- `GREEN` — passing Playwright spec + verified clean in live browser
+- `REFACTOR` — cleaned up and re-verified GREEN
+
+---
+
+## Branch A — Public & Marketing (18 pages)
+
+| # | Branch | Route | Source File | Status | E2E Spec | Notes |
+|---:|---|---|---|---|---|---|
+| 1 | A | `/` | `src/app/(marketing)/page.tsx` | REFACTOR | `e2e/01-entry-landing.spec.ts` | RED → GREEN → REFACTOR (4/4 Playwright pass). Fixed `prisma/seed.ts` (`EARLY`, `Nairobi Club`, `$5,000`), added `View Details` fallback on closed cards in `page.tsx`, fixed navbar backdrop/gaps, `.stepsGrid` gap, `.statsGrid` equal-height row, `.footerBrand` gap, and mobile `.brand` nowrap in `landing.module.css`. Follow-up: add mobile hamburger drawer for hidden nav links at `<900px`. |
+| 2 | A | `/features` | `src/app/(marketing)/(public)/features/page.tsx` | Pending | | |
+| 3 | A | `/pricing` | `src/app/(marketing)/(public)/pricing/page.tsx` | Pending | | |
+| 4 | A | `/about` | `src/app/(marketing)/about/page.tsx` | Pending | | |
+| 5 | A | `/contact` | `src/app/(marketing)/contact/page.tsx` | Pending | | |
+| 6 | A | `/leaderboards` | `src/app/(marketing)/(public)/leaderboards/page.tsx` | Pending | | |
+| 7 | A | `/privacy` | `src/app/(marketing)/(public)/privacy/page.tsx` | Pending | | |
+| 8 | A | `/terms` | `src/app/(marketing)/(public)/terms/page.tsx` | Pending | | |
+| 9 | A | `/tournaments` | `src/app/(marketing)/(public)/tournaments/page.tsx` | Pending | | |
+| 10 | A | `/tournaments/[id]/profile` | `src/app/(marketing)/(public)/tournaments/[id]/profile/page.tsx` | Pending | | |
+| 11 | A | `/tournaments/[id]/register` | `src/app/(marketing)/(public)/tournaments/[id]/register/page.tsx` | Pending | | |
+| 12 | A | `/tournaments/[id]/apply` | `src/app/(marketing)/(public)/tournaments/[id]/apply/page.tsx` | Pending | | |
+| 13 | A | `/tournaments/[id]/staff/apply` | `src/app/(marketing)/(public)/tournaments/[id]/staff/apply/page.tsx` | Pending | | |
+| 14 | A | `/live/[id]` | `src/app/(marketing)/(public)/live/[id]/page.tsx` | Pending | | |
+| 15 | A | `/checkout` | `src/app/(marketing)/(public)/checkout/page.tsx` | Pending | | |
+| 16 | A | `/login` | `src/app/(marketing)/(public)/login/page.tsx` | Pending | | |
+| 17 | A | `/register` | `src/app/(marketing)/(public)/register/page.tsx` | Pending | | |
+| 18 | A | `/host-onboarding` | `src/app/(marketing)/(public)/host-onboarding/page.tsx` | Pending | | |
+
+## Branch B — Auth Gate & Sorting Hat (6 pages)
+
+| # | Branch | Route | Source File | Status | E2E Spec | Notes |
+|---:|---|---|---|---|---|---|
+| 19 | B | `/app` | `src/app/app/page.tsx` | Pending | | |
+| 20 | B | `/app/onboarding` | `src/app/app/onboarding/page.tsx` | Pending | | |
+| 21 | B | `/app/roles` | `src/app/app/roles/page.tsx` | Pending | | |
+| 22 | B | `/app/guides/csv-import` | `src/app/app/guides/csv-import/page.tsx` | Pending | | |
+| 23 | B | `/app/monitor` | `src/app/app/monitor/page.tsx` | Pending | | |
+| 24 | B | `/app/team/profile` | `src/app/app/team/profile/page.tsx` | Pending | | |
+
+## Branch C — Role Dashboards (42 pages)
+
+| # | Branch | Route | Source File | Status | E2E Spec | Notes |
+|---:|---|---|---|---|---|---|
+| 25 | C1 | `/app/dashboards/player` | `src/app/app/dashboards/player/page.tsx` | Pending | | |
+| 26 | C1 | `/app/dashboards/player/profile` | `src/app/app/dashboards/player/profile/page.tsx` | Pending | | |
+| 27 | C1 | `/app/dashboards/player/tournaments/[id]` | `src/app/app/dashboards/player/tournaments/[id]/page.tsx` | Pending | | |
+| 28 | C1 | `/app/dashboards/player/tournaments/history` | `src/app/app/dashboards/player/tournaments/history/page.tsx` | Pending | | |
+| 29 | C1 | `/app/dashboards/player/umpire` | `src/app/app/dashboards/player/umpire/page.tsx` | Pending | | |
+| 30 | C1 | `/app/dashboards/player/umpire/[tournamentId]/[matchId]` | `src/app/app/dashboards/player/umpire/[tournamentId]/[matchId]/page.tsx` | Pending | | |
+| 31 | C2 | `/app/dashboards/host` | `src/app/app/dashboards/host/page.tsx` | Pending | | |
+| 32 | C2 | `/app/dashboards/host/profile` | `src/app/app/dashboards/host/profile/page.tsx` | Pending | | |
+| 33 | C2 | `/app/dashboards/host/lifecycle` | `src/app/app/dashboards/host/lifecycle/page.tsx` | Pending | | |
+| 34 | C2 | `/app/dashboards/tournaments/create` | `src/app/app/dashboards/tournaments/create/page.tsx` | Pending | | |
+| 35 | C2 | `/app/dashboards/tournaments/marshall` | `src/app/app/dashboards/tournaments/marshall/page.tsx` | Pending | | |
+| 36 | C2 | `/app/dashboards/tournaments/[id]` | `src/app/app/dashboards/tournaments/[id]/page.tsx` | Pending | | |
+| 37 | C2 | `/app/dashboards/tournaments/[id]/settings` | `src/app/app/dashboards/tournaments/[id]/settings/page.tsx` | Pending | | |
+| 38 | C2 | `/app/dashboards/tournaments/[id]/staff` | `src/app/app/dashboards/tournaments/[id]/staff/page.tsx` | Pending | | |
+| 39 | C2 | `/app/dashboards/tournaments/[id]/pools` | `src/app/app/dashboards/tournaments/[id]/pools/page.tsx` | Pending | | |
+| 40 | C2 | `/app/dashboards/tournaments/[id]/dispatcher` | `src/app/app/dashboards/tournaments/[id]/dispatcher/page.tsx` | Pending | | |
+| 41 | C2 | `/app/dashboards/tournaments/[id]/bracket` | `src/app/app/dashboards/tournaments/[id]/bracket/page.tsx` | Pending | | |
+| 42 | C2 | `/app/dashboards/tournaments/[id]/financials` | `src/app/app/dashboards/tournaments/[id]/financials/page.tsx` | Pending | | |
+| 43 | C2 | `/app/dashboards/tournaments/[id]/operations` | `src/app/app/dashboards/tournaments/[id]/operations/page.tsx` | Pending | | |
+| 44 | C2 | `/app/dashboards/tournaments/[id]/matches/[matchId]/score` | `src/app/app/dashboards/tournaments/[id]/matches/[matchId]/score/page.tsx` | Pending | | |
+| 45 | C2 | `/app/dashboards/tournaments/[id]/matches/[matchId]/override` | `src/app/app/dashboards/tournaments/[id]/matches/[matchId]/override/page.tsx` | Pending | | |
+| 46 | C3 | `/app/dashboards/referee` | `src/app/app/dashboards/referee/page.tsx` | Pending | | |
+| 47 | C3 | `/app/dashboards/referee/tournaments/[tournamentId]` | `src/app/app/dashboards/referee/tournaments/[tournamentId]/page.tsx` | Pending | | |
+| 48 | C3 | `/app/dashboards/referee/matches/[tournamentId]/[matchId]` | `src/app/app/dashboards/referee/matches/[tournamentId]/[matchId]/page.tsx` | Pending | | |
+| 49 | C4 | `/app/dashboards/marshal` | `src/app/app/dashboards/marshal/page.tsx` | Pending | | |
+| 50 | C4 | `/app/dashboards/marshal/[tournamentId]` | `src/app/app/dashboards/marshal/[tournamentId]/page.tsx` | Pending | | |
+| 51 | C5 | `/app/dashboards/broadcaster` | `src/app/app/dashboards/broadcaster/page.tsx` | Pending | | |
+| 52 | C5 | `/app/dashboards/broadcaster/output` | `src/app/app/dashboards/broadcaster/output/page.tsx` | Pending | | |
+| 53 | C5 | `/app/dashboards/broadcaster/output/v2` | `src/app/app/dashboards/broadcaster/output/v2/page.tsx` | Pending | | |
+| 54 | C5 | `/app/dashboards/broadcast` | `src/app/app/dashboards/broadcast/page.tsx` | Pending | | |
+| 55 | C5 | `/app/dashboards/network` | `src/app/app/dashboards/network/page.tsx` | Pending | | |
+| 56 | C6 | `/app/dashboards/delegate` | `src/app/app/dashboards/delegate/page.tsx` | Pending | | Redirects → `/crisis` |
+| 57 | C6 | `/app/dashboards/delegate/[tournamentId]` | `src/app/app/dashboards/delegate/[tournamentId]/page.tsx` | Pending | | |
+| 58 | C6 | `/app/dashboards/delegate/crisis` | `src/app/app/dashboards/delegate/crisis/page.tsx` | Pending | | |
+| 59 | C6 | `/app/dashboards/delegate/operations` | `src/app/app/dashboards/delegate/operations/page.tsx` | Pending | | |
+| 60 | C6 | `/app/dashboards/delegate/audit` | `src/app/app/dashboards/delegate/audit/page.tsx` | Pending | | |
+| 61 | C6 | `/app/dashboards/delegate/compliance` | `src/app/app/dashboards/delegate/compliance/page.tsx` | Pending | | |
+| 62 | C6 | `/app/dashboards/delegate/financials` | `src/app/app/dashboards/delegate/financials/page.tsx` | Pending | | |
+| 63 | C6 | `/app/dashboards/delegate/ledger` | `src/app/app/dashboards/delegate/ledger/page.tsx` | Pending | | |
+| 64 | C6 | `/app/dashboards/delegate/settings` | `src/app/app/dashboards/delegate/settings/page.tsx` | Pending | | |
+| 65 | C7 | `/app/dashboards/manager` | `src/app/app/dashboards/manager/page.tsx` | Pending | | |
+| 66 | C7 | `/app/dashboards/validation` | `src/app/app/dashboards/validation/page.tsx` | Pending | | |
+
+## Branch D — Smartwatch PWA (3 pages)
+
+| # | Branch | Route | Source File | Status | E2E Spec | Notes |
+|---:|---|---|---|---|---|---|
+| 67 | D | `/watch` | `src/app/watch/page.tsx` | Pending | | |
+| 68 | D | `/watch/score/[matchId]` | `src/app/watch/score/[matchId]/page.tsx` | Pending | | |
+| 69 | D | `/watch/status` | `src/app/watch/status/page.tsx` | Pending | | |
