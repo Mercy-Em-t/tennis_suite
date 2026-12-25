@@ -25,7 +25,7 @@ export function isDashboardAllowed(
   if (role === 'referee' || role === 'umpire') {
     return dash === 'referee' || dash === 'player' || dash === 'umpire';
   }
-  if (role === 'marshall') return dash === 'marshal' || dash === 'marshall' || dash === 'player';
+  if (role === 'marshall' || role === 'marshal') return dash === 'marshal' || dash === 'marshall' || dash === 'player';
   if (role === 'director' || role === 'delegate') {
     return dash === 'director' || dash === 'player' || dash === 'delegate';
   }
@@ -45,7 +45,7 @@ export function isDashboardAllowed(
 export function resolveFallbackPath(rawRole: string | null | undefined): string {
   const role = normalizeRole(rawRole);
   if (role === 'referee') return '/referee';
-  if (role === 'marshall') return '/app/dashboards/marshal';
+  if (role === 'marshall' || role === 'marshal') return '/app/dashboards/marshal';
   if (role === 'broadcast' || role === 'network') {
     return '/app/dashboards/broadcaster';
   }

@@ -17,7 +17,7 @@
 
 ## Recommended Traversal Strategy: Hybrid (Top-Level BFS → Per-Domain DFS)
 
-1. ~~Domain 0: Repo Root~~ → 2. ~~`prisma/`~~ → 3. ~~`src/ (root)`~~ → 4. ~~`src/lib/`~~ → 5. ~~`src/hooks/`~~ → ~~6. `src/app/api/`~~ → **7. `src/components/` (NEXT)** → 8. `src/app/(marketing)/` → 9. `src/app/app/` → 10. `src/app/ (other)` → 11. `scripts/`.
+1. ~~Domain 0: Repo Root~~ → 2. ~~`prisma/`~~ → 3. ~~`src/ (root)`~~ → 4. ~~`src/lib/`~~ → 5. ~~`src/hooks/`~~ → 6. ~~`src/app/api/`~~ → 7. ~~`src/components/`~~ → 8. ~~`src/app/(marketing)/`~~ → 9. ~~`src/app/app/`~~ → 10. ~~`src/app/ (other)`~~ → 11. ~~`scripts/`~~ — **ALL 11 DOMAINS COMPLETE (100%)**.
 
 ## Domain Summary
 
@@ -75,9 +75,9 @@
 | 11 | `src/lib/engine/__tests__/algorithms.integration.test.ts` | 129 | TEST | [x] KEEP | Verified integration test (Phase 1 fixed). |
 | 12 | `src/lib/engine/__tests__/fabric.test.ts` | 17 | TEST | [x] KEEP | Verified unit test for `fabric.ts`. |
 | 13 | `src/lib/engine/__tests__/lfg_drafter.test.ts` | 44 | TEST | [x] KEEP | Verified unit test for `lfg_drafter.ts`. |
-| 14 | `src/lib/engine/__tests__/loop1_telemetry.test.ts` | 80 | TEST | [x] KEEP | Passing; duplicated under `src/tests/loops/` (consolidate in Domain 10). |
-| 15 | `src/lib/engine/__tests__/loop2_treasury.test.ts` | 121 | TEST | [x] KEEP | Passing; duplicated under `src/tests/loops/` (consolidate in Domain 10). |
-| 16 | `src/lib/engine/__tests__/loop3_archival.test.ts` | 87 | TEST | [x] KEEP | Passing; duplicated under `src/tests/loops/` (consolidate in Domain 10). |
+| 14 | `src/lib/engine/__tests__/loop1_telemetry.test.ts` | 80 | TEST | [x] KEEP | Canonical loop test (duplicate stub under `src/tests/loops/` deleted in Domain 10). |
+| 15 | `src/lib/engine/__tests__/loop2_treasury.test.ts` | 121 | TEST | [x] KEEP | Canonical loop test (duplicate stub under `src/tests/loops/` deleted in Domain 10). |
+| 16 | `src/lib/engine/__tests__/loop3_archival.test.ts` | 87 | TEST | [x] KEEP | Canonical loop test (duplicate stub under `src/tests/loops/` deleted in Domain 10). |
 | 17 | `src/lib/engine/__tests__/outlier_detection.test.ts` | 50 | TEST | [x] KEEP | Verified unit test for `outlier_detection.ts`. |
 | 18 | `src/lib/engine/__tests__/scoring.property.test.ts` | 75 | TEST | [x] KEEP | Property-based FSM fuzzing test (standard + super tiebreak). |
 | 19 | `src/lib/engine/__tests__/scoring.test.ts` | 98 | TEST | [x] REFACTOR | Done (Batch 3B): fixed 2 `prefer-const` warnings. |
@@ -427,7 +427,7 @@
 | 86 | `src/components/ui/StatusBadge.module.css` | 50 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 87 | `src/components/ui/StatusBadge.tsx` | 23 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 88 | `src/components/watch/WatchFrame.tsx` | 20 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 89 | `src/components/watch/WatchScoringPad.tsx` | 176 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 89 | `src/components/watch/WatchScoringPad.tsx` | 176 | COMPONENT | [x] REFACTOR | Done (Domain 6): memoized fetchScore & deferred initial fetch to eliminate React Hook lint warnings. |
 
 ## `src/app/(marketing)/` (23 files)
 
@@ -488,6 +488,7 @@
 | 25 | `src/app/app/dashboards/manager/page.tsx` | 28 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 26 | `src/app/app/dashboards/marshal/[tournamentId]/MarshalClient.tsx` | 141 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 27 | `src/app/app/dashboards/marshal/[tournamentId]/page.tsx` | 42 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 27b | `src/app/app/dashboards/marshal/page.tsx` | 44 | PAGE | [x] KEEP | Added (Domain 9): real Court Marshal Hub index listing approved marshal tournaments (fixes live /app/dashboards/marshal 404). |
 | 28 | `src/app/app/dashboards/marshall/page.tsx` | 21 | PAGE | [x] DELETE | Done (Domains 6-10): hardcoded static stub; replaced by real marshal/page.tsx index. |
 | 29 | `src/app/app/dashboards/network/page.tsx` | 13 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 30 | `src/app/app/dashboards/player/page.tsx` | 150 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
@@ -585,9 +586,9 @@
 | 7 | `src/app/watch/page.tsx` | 47 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 8 | `src/app/watch/score/[matchId]/page.tsx` | 9 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 9 | `src/app/watch/status/page.tsx` | 22 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 10 | `src/tests/loops/loop1_telemetry.test.ts` | 32 | TEST | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 11 | `src/tests/loops/loop2_treasury.test.ts` | 25 | TEST | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 12 | `src/tests/loops/loop3_archival.test.ts` | 23 | TEST | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 10 | `src/tests/loops/loop1_telemetry.test.ts` | 32 | TEST | [x] DELETE | Done (Domain 10): hard-coded stub duplicate removed; canonical test lives in `src/lib/engine/__tests__/`. |
+| 11 | `src/tests/loops/loop2_treasury.test.ts` | 25 | TEST | [x] DELETE | Done (Domain 10): hard-coded stub duplicate removed; canonical test lives in `src/lib/engine/__tests__/`. |
+| 12 | `src/tests/loops/loop3_archival.test.ts` | 23 | TEST | [x] DELETE | Done (Domain 10): hard-coded stub duplicate removed; canonical test lives in `src/lib/engine/__tests__/`. |
 
 ## `scripts/` (13 files)
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 
 export function WatchScoringPad({ matchId }: { matchId: string }) {
@@ -12,7 +12,7 @@ export function WatchScoringPad({ matchId }: { matchId: string }) {
   // Split-Brain Conflict State
   const [conflict, setConflict] = useState<{serverScore: any, localScore: any, resolve: (choice: 'SERVER' | 'LOCAL') => void} | null>(null);
 
-  const fetchScore = async () => {
+  const fetchScore = useCallback(async () => {
     try {
       const res = await fetch(`/api/watch/match/${matchId}`);
       if (res.ok) {
@@ -23,10 +23,12 @@ export function WatchScoringPad({ matchId }: { matchId: string }) {
     } finally {
       setLoading(false);
     }
-  };
+  }, [matchId]);
 
   useEffect(() => {
-    fetchScore();
+    const initialTimer = setTimeout(() => {
+      void fetchScore();
+    }, 0);
     const interval = setInterval(fetchScore, 3000);
     
     // Listen for rollback events from the OfflineSyncManager
@@ -41,10 +43,11 @@ export function WatchScoringPad({ matchId }: { matchId: string }) {
     });
     
     return () => {
+      clearTimeout(initialTimer);
       clearInterval(interval);
       window.removeEventListener(`sync-rollback-${matchId}`, rollbackHandler);
     };
-  }, [matchId]);
+  }, [matchId, fetchScore]);
 
   const handleAction = async (action: string) => {
     // We removed actionLoading blocking to allow rapid offline tapping!

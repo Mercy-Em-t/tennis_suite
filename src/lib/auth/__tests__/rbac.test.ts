@@ -55,8 +55,11 @@ describe('middleware RBAC helpers', () => {
       expect(isDashboardAllowed('umpire', 'host')).toBe(false);
 
       expect(isDashboardAllowed('marshall', 'marshall')).toBe(true);
+      expect(isDashboardAllowed('marshall', 'marshal')).toBe(true);
+      expect(isDashboardAllowed('marshal', 'marshal')).toBe(true);
       expect(isDashboardAllowed('marshall', 'player')).toBe(true);
       expect(isDashboardAllowed('marshall', 'host')).toBe(false);
+      expect(isDashboardAllowed('marshal', 'host')).toBe(false);
 
       expect(isDashboardAllowed('director', 'director')).toBe(true);
       expect(isDashboardAllowed('director', 'delegate')).toBe(true);
@@ -86,6 +89,8 @@ describe('middleware RBAC helpers', () => {
       expect(resolveFallbackPath('REFEREE')).toBe('/referee');
       expect(resolveFallbackPath('broadcast')).toBe('/app/dashboards/broadcaster');
       expect(resolveFallbackPath('network')).toBe('/app/dashboards/broadcaster');
+      expect(resolveFallbackPath('marshall')).toBe('/app/dashboards/marshal');
+      expect(resolveFallbackPath('marshal')).toBe('/app/dashboards/marshal');
       expect(resolveFallbackPath('player')).toBe('/app/dashboards/player');
       expect(resolveFallbackPath('host')).toBe('/app/dashboards/host');
     });
