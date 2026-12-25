@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import styles from './validation.module.css';
 
 export default function ValidationSandbox() {
@@ -111,6 +112,9 @@ export default function ValidationSandbox() {
   return (
     <div className={styles.container}>
       <header className={styles.header}>
+        <Link href="/app/dashboards/host" style={{ color: '#58a6ff', textDecoration: 'none', fontSize: '0.875rem', fontWeight: 600, display: 'inline-block', marginBottom: '12px' }}>
+          &larr; Back to Host Control Center
+        </Link>
         <h1 className={styles.title}>Interactive Blueprint Validation Sandbox</h1>
         <p className={styles.subtitle}>Execute stress-tests against schema integrity, RBAC, and telemetry pipelines.</p>
       </header>

@@ -1,30 +1,42 @@
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
-import { verifyToken } from '@/lib/auth';
-import { cookies } from 'next/headers';
-
-const prisma = new PrismaClient();
+import { prisma } from '@/lib/prisma';
+import { requireAuth, requireTournamentAccess } from '@/lib/auth/require-auth';
+import { parseJsonBody } from '@/lib/http/parse-json';
 
 export async function POST(request: Request) {
   try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get('auth_token')?.value;
-    if (!token) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    const authResult = await requireAuth(['DIRECTOR', 'DELEGATE', 'ADMIN']);
+    if (authResult instanceof NextResponse) return authResult;
 
-    const payload = await verifyToken(token);
-    if (!payload || !payload.roles.includes('DIRECTOR')) {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
-    }
+    const parsed = await parseJsonBody<{
+      teamId?: string;
+      amount?: number;
+      reason?: string;
+      tournamentId?: string;
+    }>(request);
+    if (!parsed.ok) return parsed.response;
 
-    const { teamId, amount, reason, tournamentId } = await request.json();
+    const { teamId, amount, reason, tournamentId } = parsed.data || {};
     if (!teamId || !amount || !reason) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
-    await prisma.$transaction(async (tx) => {
-      // Logic to trigger Stripe refund would go here using stripe SDK
-      // Example: await stripe.refunds.create({ charge: team.stripeChargeId, amount: amount });
+    const existingTeam = await prisma.team.findUnique({
+      where: { id: teamId },
+      select: { id: true, tournamentId: true, franchiseName: true },
+    });
+    if (!existingTeam) {
+      return NextResponse.json({ error: 'Team not found' }, { status: 404 });
+    }
 
+    if (tournamentId && tournamentId !== existingTeam.tournamentId) {
+      return NextResponse.json({ error: 'Forbidden: Team does not belong to tournamentId' }, { status: 403 });
+    }
+
+    const access = await requireTournamentAccess(existingTeam.tournamentId, ['DIRECTOR', 'DELEGATE', 'ADMIN']);
+    if (access instanceof NextResponse) return access;
+
+    await prisma.$transaction(async (tx) => {
       const team = await tx.team.update({
         where: { id: teamId },
         data: { paymentStatus: 'REFUNDED' }
@@ -34,17 +46,15 @@ export async function POST(request: Request) {
         data: {
           action: 'MANUAL_REFUND_ISSUED',
           details: `Refund of $${amount} issued to team ${team.franchiseName}. Reason: ${reason}`,
-          userId: payload.sub,
-          tournamentId
+          userId: authResult.id,
+          tournamentId: existingTeam.tournamentId
         }
       });
     });
 
-    return NextResponse.json({ success: true, message: `Refund processed successfully.` });
+    return NextResponse.json({ success: true, message: 'Refund processed successfully.' });
   } catch (error) {
     console.error('Ledger API Error:', error);
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 }

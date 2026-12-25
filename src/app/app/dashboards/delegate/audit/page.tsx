@@ -1,10 +1,8 @@
 import React from 'react';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/lib/prisma';
 import styles from './page.module.css';
 import { ShieldAlert, Activity, FileText, CheckCircle } from 'lucide-react';
 import Link from 'next/link';
-
-const prisma = new PrismaClient();
 
 export const dynamic = 'force-dynamic';
 

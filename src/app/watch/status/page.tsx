@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
+import styles from "@/components/watch/watch.module.css";
 
 export const dynamic = "force-dynamic";
 
@@ -12,12 +13,8 @@ export default async function WatchStatusPage() {
   const hasIncidents = incidentCount > 0;
 
   return (
-    <div className="flex flex-col items-center justify-center w-full h-full text-center space-y-3 px-6">
-      <div
-        className={`w-12 h-12 rounded-full flex items-center justify-center mb-1 ${
-          hasIncidents ? "bg-amber-500/20" : "bg-green-500/20"
-        }`}
-      >
+    <div className={styles.statusWrap}>
+      <div className={hasIncidents ? styles.statusIconWarn : styles.statusIconOk}>
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={hasIncidents ? "#f59e0b" : "#22c55e"} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
           {hasIncidents ? (
             <>
@@ -33,19 +30,16 @@ export default async function WatchStatusPage() {
           )}
         </svg>
       </div>
-      
-      <h2 className="text-lg font-bold">{hasIncidents ? "Attention Needed" : "All Systems Go"}</h2>
-      <p className="text-xs text-neutral-400">
-        {activeCount} {activeCount === 1 ? "match" : "matches"} active<br/>
+
+      <h2 className={styles.statusTitle}>{hasIncidents ? "Attention Needed" : "All Systems Go"}</h2>
+      <p className={styles.statusDesc}>
+        {activeCount} {activeCount === 1 ? "match" : "matches"} active<br />
         {hasIncidents
           ? `${incidentCount} incident${incidentCount === 1 ? "" : "s"} flagged`
           : "No incidents reported"}
       </p>
 
-      <Link
-        href="/watch"
-        className="mt-4 w-full bg-neutral-800 hover:bg-neutral-700 active:bg-neutral-600 rounded-full py-2 px-4 text-xs font-semibold transition-colors"
-      >
+      <Link href="/watch" className={styles.backPill}>
         Back
       </Link>
     </div>

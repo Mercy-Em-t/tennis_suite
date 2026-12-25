@@ -3,34 +3,47 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { OverrideConfirmationModal } from '@/components/director/OverrideConfirmationModal';
+import { useTournamentContext } from '@/lib/context/TournamentContext';
 
 export default function SettingsPage() {
+  const { activeTournamentId } = useTournamentContext();
   const [scoringRule, setScoringRule] = useState('Standard (Best of 3, Ad-Scoring)');
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [successMsg, setSuccessMsg] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
 
   const handleConfirm = async (reason: string) => {
     setIsModalOpen(false);
-    setIsSaving(true);
     setSuccessMsg('');
+    setErrorMsg('');
 
+    if (!activeTournamentId) {
+      setErrorMsg('Please select an active tournament context before syncing settings.');
+      return;
+    }
+
+    setIsSaving(true);
     try {
       const res = await fetch('/api/director/settings', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ 
-          tournamentId: 'global', // In a real scenario, this comes from a context or selector
+        body: JSON.stringify({
+          tournamentId: activeTournamentId,
           scoringRules: scoringRule,
           reason
         })
       });
 
+      const data = await res.json().catch(() => ({}));
       if (res.ok) {
         setSuccessMsg('Tournament configuration updated globally.');
+      } else {
+        setErrorMsg(data.error || 'Failed to update tournament configuration.');
       }
     } catch (e) {
       console.error(e);
+      setErrorMsg('Network error while updating settings.');
     } finally {
       setIsSaving(false);
     }
@@ -43,8 +56,14 @@ export default function SettingsPage() {
       <p style={{ color: '#9ca3af', marginBottom: '2rem' }}>Modify Tournament Factory settings mid-event. All changes trigger a Global Sync.</p>
       
       {successMsg && (
-        <div style={{ background: 'rgba(16, 185, 129, 0.1)', color: '#10b981', padding: '1rem', borderRadius: '8px', marginBottom: '2rem', border: '1px solid #10b981' }}>
+        <div role="status" style={{ background: 'rgba(16, 185, 129, 0.1)', color: '#10b981', padding: '1rem', borderRadius: '8px', marginBottom: '2rem', border: '1px solid #10b981' }}>
           {successMsg}
+        </div>
+      )}
+
+      {errorMsg && (
+        <div role="alert" style={{ background: 'rgba(248, 81, 73, 0.1)', color: '#ff7b72', padding: '1rem', borderRadius: '8px', marginBottom: '2rem', border: '1px solid rgba(248, 81, 73, 0.35)' }}>
+          {errorMsg}
         </div>
       )}
 

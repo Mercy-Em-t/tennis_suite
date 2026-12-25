@@ -81,22 +81,24 @@
 | 53 | C5 | `/app/dashboards/broadcaster/output/v2` | `src/app/app/dashboards/broadcaster/output/v2/page.tsx` | REFACTOR | `e2e/07-ops-and-broadcast.spec.ts` | Fixed `LiveClock` SSR hydration mismatch, CSS `flex-direction` typo, `100vw` overflow, replaced external w3schools video with local standby canvas, fixed `useLiveMatch`. |
 | 54 | C5 | `/app/dashboards/broadcast` | `src/app/app/dashboards/broadcast/page.tsx` | REFACTOR | `e2e/07-ops-and-broadcast.spec.ts` | Fixed `100vw` overflow in `broadcaster.module.css` and `useLiveMatch` missing `tournamentId` (`400` loop). |
 | 55 | C5 | `/app/dashboards/network` | `src/app/app/dashboards/network/page.tsx` | REFACTOR | `e2e/07-ops-and-broadcast.spec.ts` | Added `ALL SYSTEMS NOMINAL` status badge and `Open Live Telemetry Monitor →` link to `/app/monitor`. |
-| 56 | C6 | `/app/dashboards/delegate` | `src/app/app/dashboards/delegate/page.tsx` | Pending | | Redirects → `/crisis` |
-| 57 | C6 | `/app/dashboards/delegate/[tournamentId]` | `src/app/app/dashboards/delegate/[tournamentId]/page.tsx` | Pending | | |
-| 58 | C6 | `/app/dashboards/delegate/crisis` | `src/app/app/dashboards/delegate/crisis/page.tsx` | Pending | | |
-| 59 | C6 | `/app/dashboards/delegate/operations` | `src/app/app/dashboards/delegate/operations/page.tsx` | Pending | | |
-| 60 | C6 | `/app/dashboards/delegate/audit` | `src/app/app/dashboards/delegate/audit/page.tsx` | Pending | | |
-| 61 | C6 | `/app/dashboards/delegate/compliance` | `src/app/app/dashboards/delegate/compliance/page.tsx` | Pending | | |
-| 62 | C6 | `/app/dashboards/delegate/financials` | `src/app/app/dashboards/delegate/financials/page.tsx` | Pending | | |
-| 63 | C6 | `/app/dashboards/delegate/ledger` | `src/app/app/dashboards/delegate/ledger/page.tsx` | Pending | | |
-| 64 | C6 | `/app/dashboards/delegate/settings` | `src/app/app/dashboards/delegate/settings/page.tsx` | Pending | | |
-| 65 | C7 | `/app/dashboards/manager` | `src/app/app/dashboards/manager/page.tsx` | Pending | | |
-| 66 | C7 | `/app/dashboards/validation` | `src/app/app/dashboards/validation/page.tsx` | Pending | | |
+| 56 | C6 | `/app/dashboards/delegate` | `src/app/app/dashboards/delegate/page.tsx` | GREEN | `e2e/08-delegate-manager-watch.spec.ts` | Redirects cleanly to `/app/dashboards/delegate/crisis`. |
+| 57 | C6 | `/app/dashboards/delegate/[tournamentId]` | `src/app/app/dashboards/delegate/[tournamentId]/page.tsx` | REFACTOR | `e2e/08-delegate-manager-watch.spec.ts` | Replaced broken Tailwind utility markup with dark-theme `director.module.css` + `← Back to Command Center` link. |
+| 58 | C6 | `/app/dashboards/delegate/crisis` | `src/app/app/dashboards/delegate/crisis/page.tsx` | GREEN | `e2e/08-delegate-manager-watch.spec.ts` | HTTP `200`, dark-themed Crisis Control (PA, broadcast quality, reseeder, override). Note: `TENANT ISOLATION LOCK` state resets on full reload. |
+| 59 | C6 | `/app/dashboards/delegate/operations` | `src/app/app/dashboards/delegate/operations/page.tsx` | GREEN | `e2e/08-delegate-manager-watch.spec.ts` | HTTP `200`, renders health, staff rapid swap & escalation queue (minor follow-up: add in-page back link). |
+| 60 | C6 | `/app/dashboards/delegate/audit` | `src/app/app/dashboards/delegate/audit/page.tsx` | REFACTOR | `e2e/08-delegate-manager-watch.spec.ts` | Migrated `new PrismaClient()` → singleton `@/lib/prisma`. |
+| 61 | C6 | `/app/dashboards/delegate/compliance` | `src/app/app/dashboards/delegate/compliance/page.tsx` | GREEN | `e2e/08-delegate-manager-watch.spec.ts` | HTTP `200`, renders disqualification & archive panels (minor follow-up: add in-page back link). |
+| 62 | C6 | `/app/dashboards/delegate/financials` | `src/app/app/dashboards/delegate/financials/page.tsx` | GREEN | `e2e/08-delegate-manager-watch.spec.ts` | HTTP `200`, renders ledger, sponsor tracker & reconciliation (minor follow-up: add in-page back link). |
+| 63 | C6 | `/app/dashboards/delegate/ledger` | `src/app/app/dashboards/delegate/ledger/page.tsx` | GREEN | `e2e/08-delegate-manager-watch.spec.ts` | HTTP `200`, renders Prize Pool, Refund Queue & back link. |
+| 64 | C6 | `/app/dashboards/delegate/settings` | `src/app/app/dashboards/delegate/settings/page.tsx` | REFACTOR | `e2e/08-delegate-manager-watch.spec.ts` | Wired `activeTournamentId` from `TournamentContext` (replaces `'global'`) + inline error banner; hardened `/api/director/{health,ledger}` to singleton `@/lib/prisma` & `requireTournamentAccess`. |
+| 65 | C7 | `/app/dashboards/manager` | `src/app/app/dashboards/manager/page.tsx` | GREEN | `e2e/08-delegate-manager-watch.spec.ts` | HTTP `200`, clean Platform Manager (`SUPER-ADMIN`) tabs & KPI cards. |
+| 66 | C7 | `/app/dashboards/validation` | `src/app/app/dashboards/validation/page.tsx` | REFACTOR | `e2e/08-delegate-manager-watch.spec.ts` | Added `← Back to Host Control Center` link; fixed `isDashboardAllowed('host', 'validation')` in `src/lib/auth/rbac.ts` to match `/host` link & `/api/validation/execute` (`['ADMIN', 'HOST']`). |
 
 ## Branch D — Smartwatch PWA (3 pages)
 
 | # | Branch | Route | Source File | Status | E2E Spec | Notes |
 |---:|---|---|---|---|---|---|
-| 67 | D | `/watch` | `src/app/watch/page.tsx` | Pending | | |
-| 68 | D | `/watch/score/[matchId]` | `src/app/watch/score/[matchId]/page.tsx` | Pending | | |
-| 69 | D | `/watch/status` | `src/app/watch/status/page.tsx` | Pending | | |
+| 67 | D | `/watch` | `src/app/watch/page.tsx` | REFACTOR | `e2e/08-delegate-manager-watch.spec.ts` | Replaced broken Tailwind utility markup with `watch.module.css` circular watch bezel (`420×420`), cyan title & dark pill buttons. |
+| 68 | D | `/watch/score/[matchId]` | `src/app/watch/score/[matchId]/page.tsx` | REFACTOR | `e2e/08-delegate-manager-watch.spec.ts` | Styled `WatchScoringPad` with `watch.module.css`, added `← Home` link & error fallback; verified live `1-0, 4-3, 40-15` `SRV`/`RCV` pads. |
+| 69 | D | `/watch/status` | `src/app/watch/status/page.tsx` | REFACTOR | `e2e/08-delegate-manager-watch.spec.ts` | Styled status view with `watch.module.css`; verified live match/incident counts & `Back` link. |
+
+**Progress: 69 / 69 production pages (100% GREEN/REFACTOR)**

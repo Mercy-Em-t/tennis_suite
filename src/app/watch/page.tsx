@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
+import styles from "@/components/watch/watch.module.css";
 
 export const dynamic = "force-dynamic";
 
@@ -24,33 +25,25 @@ export default async function WatchHome(props: { searchParams: Promise<{ tournam
     }));
 
   return (
-    <div className="flex flex-col items-center justify-center space-y-4 w-full h-full text-center">
-      <h1 className="text-xl font-bold text-cyan-400">Tennis Suite</h1>
-      <p className="text-xs text-neutral-400 max-w-[200px]">
+    <div className={styles.homeWrap}>
+      <h1 className={styles.brand}>Tennis Suite</h1>
+      <p className={styles.subtitle}>
         Select an action on your wrist.
       </p>
-      
-      <div className="flex flex-col space-y-2 w-full max-w-[240px]">
+
+      <div className={styles.actionStack}>
         {match ? (
-          <Link
-            href={`/watch/score/${match.id}`}
-            className="w-full bg-neutral-800 hover:bg-neutral-700 active:bg-neutral-600 rounded-full py-3 px-4 text-sm font-semibold transition-colors flex items-center justify-center space-x-2"
-          >
+          <Link href={`/watch/score/${match.id}`} className={styles.pillLink}>
             <span>Score Match</span>
-            <span className="bg-cyan-500/20 text-cyan-400 text-[10px] px-2 py-0.5 rounded-full">
-              LIVE
-            </span>
+            <span className={styles.liveBadge}>LIVE</span>
           </Link>
         ) : (
-          <div className="w-full bg-neutral-800 rounded-full py-3 px-4 text-sm font-semibold text-neutral-500">
+          <div className={styles.disabledPill}>
             No Active Matches
           </div>
         )}
-        
-        <Link
-          href="/watch/status"
-          className="w-full bg-neutral-800 hover:bg-neutral-700 active:bg-neutral-600 rounded-full py-3 px-4 text-sm font-semibold transition-colors"
-        >
+
+        <Link href="/watch/status" className={styles.pillLink}>
           Tournament Status
         </Link>
       </div>

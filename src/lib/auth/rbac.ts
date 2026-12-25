@@ -20,7 +20,7 @@ export function isDashboardAllowed(
   if (!dash) return true;
   if (dash === 'tournaments') return ORGANIZER_ROLES.has(role);
   if (role === 'admin') return true;
-  if (role === 'host') return dash === 'host' || dash === 'player';
+  if (role === 'host') return dash === 'host' || dash === 'player' || dash === 'validation';
   if (role === 'player') return dash === 'player';
   if (role === 'referee' || role === 'umpire') {
     return dash === 'referee' || dash === 'player' || dash === 'umpire';
