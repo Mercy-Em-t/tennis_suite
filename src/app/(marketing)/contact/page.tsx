@@ -9,10 +9,12 @@ import styles from '../landing.module.css';
 export default function ContactPage() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState('Something went wrong. Please try again later.');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus('loading');
+    setErrorMessage('Something went wrong. Please try again later.');
     
     try {
       const res = await fetch('/api/contact', {
@@ -21,12 +23,24 @@ export default function ContactPage() {
         body: JSON.stringify(formData),
       });
       
-      if (!res.ok) throw new Error('Submission failed');
+      if (!res.ok) {
+        let serverError = 'Something went wrong. Please try again later.';
+        try {
+          const data = await res.json();
+          if (data?.error && typeof data.error === 'string') {
+            serverError = data.error;
+          }
+        } catch {
+          // keep generic fallback
+        }
+        setErrorMessage(serverError);
+        setStatus('error');
+        return;
+      }
       
       setStatus('success');
       setFormData({ name: '', email: '', message: '' });
-    } catch (err) {
-      console.error(err);
+    } catch {
       setStatus('error');
     }
   };
@@ -64,13 +78,14 @@ export default function ContactPage() {
 
             {status === 'error' && (
               <div style={{ padding: '16px', background: 'rgba(248, 81, 73, 0.1)', color: '#f85149', borderRadius: '8px', border: '1px solid rgba(248, 81, 73, 0.2)', textAlign: 'center', marginBottom: '16px' }}>
-                Something went wrong. Please try again later.
+                {errorMessage}
               </div>
             )}
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <label style={{ fontSize: '0.9rem', color: '#8b949e', fontWeight: 600 }}>Name</label>
+              <label htmlFor="contact-name" style={{ fontSize: '0.9rem', color: '#8b949e', fontWeight: 600 }}>Name</label>
               <input 
+                id="contact-name"
                 type="text" 
                 required 
                 value={formData.name}
@@ -82,8 +97,9 @@ export default function ContactPage() {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <label style={{ fontSize: '0.9rem', color: '#8b949e', fontWeight: 600 }}>Email Address</label>
+              <label htmlFor="contact-email" style={{ fontSize: '0.9rem', color: '#8b949e', fontWeight: 600 }}>Email Address</label>
               <input 
+                id="contact-email"
                 type="email" 
                 required 
                 value={formData.email}
@@ -95,8 +111,9 @@ export default function ContactPage() {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <label style={{ fontSize: '0.9rem', color: '#8b949e', fontWeight: 600 }}>Message</label>
+              <label htmlFor="contact-message" style={{ fontSize: '0.9rem', color: '#8b949e', fontWeight: 600 }}>Message</label>
               <textarea 
+                id="contact-message"
                 required 
                 rows={5}
                 value={formData.message}

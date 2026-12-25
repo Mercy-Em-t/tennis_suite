@@ -1,6 +1,7 @@
 import React from 'react';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { MarketingNavbar } from '@/components/marketing/MarketingNavbar';
+import { MarketingFooter } from '@/components/marketing/MarketingFooter';
 import { FadeInUp } from '@/components/marketing/AnimatedSections';
 import styles from '@/app/(marketing)/landing.module.css';
 
@@ -32,7 +33,7 @@ export default function FeaturesPage() {
     <div className={styles.page}>
       <MarketingNavbar />
 
-      <section style={{ padding: '120px 24px', maxWidth: '1200px', margin: '0 auto' }}>
+      <section style={{ flex: 1, padding: '120px 24px', maxWidth: '1200px', margin: '0 auto', width: '100%' }}>
         <FadeInUp style={{ textAlign: 'center', marginBottom: '64px' }}>
           <h1 style={{ fontSize: '3rem', fontWeight: 800, color: 'white', marginBottom: '16px' }}>
             Engineered for <span style={{ color: 'var(--accent)' }}>Scale.</span>
@@ -54,6 +55,7 @@ export default function FeaturesPage() {
           ))}
         </div>
       </section>
+      <MarketingFooter />
     </div>
   );
 }

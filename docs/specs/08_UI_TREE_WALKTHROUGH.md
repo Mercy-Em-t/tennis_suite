@@ -17,13 +17,13 @@
 | # | Branch | Route | Source File | Status | E2E Spec | Notes |
 |---:|---|---|---|---|---|---|
 | 1 | A | `/` | `src/app/(marketing)/page.tsx` | REFACTOR | `e2e/01-entry-landing.spec.ts` | RED → GREEN → REFACTOR (4/4 Playwright pass). Fixed `prisma/seed.ts` (`EARLY`, `Nairobi Club`, `$5,000`), added `View Details` fallback on closed cards in `page.tsx`, fixed navbar backdrop/gaps, `.stepsGrid` gap, `.statsGrid` equal-height row, `.footerBrand` gap, and mobile `.brand` nowrap in `landing.module.css`. Follow-up: add mobile hamburger drawer for hidden nav links at `<900px`. |
-| 2 | A | `/features` | `src/app/(marketing)/(public)/features/page.tsx` | Pending | | |
-| 3 | A | `/pricing` | `src/app/(marketing)/(public)/pricing/page.tsx` | Pending | | |
-| 4 | A | `/about` | `src/app/(marketing)/about/page.tsx` | Pending | | |
-| 5 | A | `/contact` | `src/app/(marketing)/contact/page.tsx` | Pending | | |
-| 6 | A | `/leaderboards` | `src/app/(marketing)/(public)/leaderboards/page.tsx` | Pending | | |
-| 7 | A | `/privacy` | `src/app/(marketing)/(public)/privacy/page.tsx` | Pending | | |
-| 8 | A | `/terms` | `src/app/(marketing)/(public)/terms/page.tsx` | Pending | | |
+| 2 | A | `/features` | `src/app/(marketing)/(public)/features/page.tsx` | REFACTOR | `e2e/02-public-info-pages.spec.ts` | Added `<MarketingFooter />` and full-width `flex: 1` section. |
+| 3 | A | `/pricing` | `src/app/(marketing)/(public)/pricing/page.tsx` | REFACTOR | `e2e/02-public-info-pages.spec.ts` | Added `<MarketingFooter />` and aligned Player/Organizer CTA buttons on the same baseline (`flex` column + `marginTop: auto`). |
+| 4 | A | `/about` | `src/app/(marketing)/about/page.tsx` | GREEN | `e2e/02-public-info-pages.spec.ts` | Verified HTTP `200`, zero errors, `Join the Revolution` → `/host-onboarding`, full navbar & footer (fixed via Node 1 `.footerBrand` + Node 2–8 `.navbar` `0.98` opacity). |
+| 5 | A | `/contact` | `src/app/(marketing)/contact/page.tsx` | REFACTOR | `e2e/02-public-info-pages.spec.ts` | RED → GREEN → REFACTOR: linked `<label htmlFor>` to inputs, displays server error banner cleanly without console spam, hardened `src/lib/rate-limit.ts` with `MemoryLimiter` fallback on Upstash `ENOTFOUND`. Env note: local `.env` `MAIL_CLIENT_ID` returns `403 Unknown client_id.` from `tms-mail.tmsavannah.com` (route stays fail-closed `502`). |
+| 6 | A | `/leaderboards` | `src/app/(marketing)/(public)/leaderboards/page.tsx` | REFACTOR | `e2e/02-public-info-pages.spec.ts` | RED → GREEN → REFACTOR: fixed dead-end route by adding `<MarketingNavbar />` (with `120px` top offset) + `<MarketingFooter />`, removed unused `Badge` import; verified 8 seeded players with XP/Level. |
+| 7 | A | `/privacy` | `src/app/(marketing)/(public)/privacy/page.tsx` | REFACTOR | `e2e/02-public-info-pages.spec.ts` | Replaced minimal 2-link navbar with `<MarketingNavbar />` + added `<MarketingFooter />`. |
+| 8 | A | `/terms` | `src/app/(marketing)/(public)/terms/page.tsx` | REFACTOR | `e2e/02-public-info-pages.spec.ts` | Replaced minimal 2-link navbar with `<MarketingNavbar />` + added `<MarketingFooter />`. |
 | 9 | A | `/tournaments` | `src/app/(marketing)/(public)/tournaments/page.tsx` | Pending | | |
 | 10 | A | `/tournaments/[id]/profile` | `src/app/(marketing)/(public)/tournaments/[id]/profile/page.tsx` | Pending | | |
 | 11 | A | `/tournaments/[id]/register` | `src/app/(marketing)/(public)/tournaments/[id]/register/page.tsx` | Pending | | |

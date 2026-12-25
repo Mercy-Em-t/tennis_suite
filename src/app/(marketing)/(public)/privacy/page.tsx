@@ -1,28 +1,14 @@
 import React from 'react';
-import Link from 'next/link';
 import styles from '@/app/(marketing)/landing.module.css';
-import { DynamicButton } from '@/components/ui/DynamicButton';
+import { MarketingNavbar } from '@/components/marketing/MarketingNavbar';
+import { MarketingFooter } from '@/components/marketing/MarketingFooter';
 
 export default function PrivacyPage() {
   return (
     <div className={styles.page}>
-      <nav className={styles.navbar}>
-        <Link href="/" style={{ textDecoration: 'none' }}>
-          <div className={styles.brand} style={{ cursor: 'pointer' }}>
-            <span className={styles.brandDot} />
-            Tennis <span className={styles.brandAccent}>Suite</span>
-          </div>
-        </Link>
-        <div className={styles.navActions}>
-          <Link href="/login">
-            <DynamicButton variant="secondary" style={{ height: '40px' }}>
-              Login
-            </DynamicButton>
-          </Link>
-        </div>
-      </nav>
+      <MarketingNavbar />
 
-      <div style={{ maxWidth: '800px', margin: '0 auto', padding: '120px 24px', color: 'var(--text-muted)', lineHeight: '1.8' }}>
+      <div style={{ flex: 1, maxWidth: '800px', width: '100%', margin: '0 auto', padding: '120px 24px', color: 'var(--text-muted)', lineHeight: '1.8' }}>
         <h1 style={{ fontSize: '2.5rem', color: 'white', marginBottom: '32px' }}>Privacy Policy</h1>
         
         <h2 style={{ fontSize: '1.5rem', color: 'white', marginTop: '32px', marginBottom: '16px' }}>1. Data Collection</h2>
@@ -36,6 +22,7 @@ export default function PrivacyPage() {
         
         <p style={{ marginTop: '64px', fontSize: '0.875rem' }}>Last Updated: July 2026</p>
       </div>
+      <MarketingFooter />
     </div>
   );
 }

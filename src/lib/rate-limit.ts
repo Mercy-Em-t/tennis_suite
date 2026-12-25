@@ -42,49 +42,61 @@ export class MemoryLimiter {
   }
 }
 
+type LimiterWindow = `${number} ${'s' | 'm' | 'h'}`;
+
+function createResilientLimiter(
+  maxRequests: number,
+  windowStr: LimiterWindow,
+  prefix: string
+) {
+  const fallback = new MemoryLimiter(maxRequests, windowStr);
+  if (!isRedisConfigured) return fallback;
+
+  const remote = new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(maxRequests, windowStr),
+    analytics: true,
+    prefix,
+  });
+
+  return {
+    async limit(identifier: string) {
+      try {
+        return await remote.limit(identifier);
+      } catch (err) {
+        console.warn(
+          `[rate-limit] Redis unavailable for ${prefix}; falling back to MemoryLimiter:`,
+          err instanceof Error ? err.message : err
+        );
+        return await fallback.limit(identifier);
+      }
+    },
+  };
+}
+
 /**
  * Checkout limiter — 10 requests per user/IP per 60-second sliding window.
  * Protects against billing abuse on the Stripe checkout initiation endpoint.
  */
-export const checkoutLimiter = isRedisConfigured ? new Ratelimit({
-  redis,
-  limiter: Ratelimit.slidingWindow(10, '60 s'),
-  analytics: true,
-  prefix: 'ratelimit:checkout',
-}) : new MemoryLimiter(10, '60 s');
+export const checkoutLimiter = createResilientLimiter(10, '60 s', 'ratelimit:checkout');
 
 /**
  * AI limiter — 20 requests per user/IP per 60-second sliding window.
  * Protects against runaway LLM token spend on AI generation endpoints.
  */
-export const aiLimiter = isRedisConfigured ? new Ratelimit({
-  redis,
-  limiter: Ratelimit.slidingWindow(20, '60 s'),
-  analytics: true,
-  prefix: 'ratelimit:ai',
-}) : new MemoryLimiter(20, '60 s');
+export const aiLimiter = createResilientLimiter(20, '60 s', 'ratelimit:ai');
 
 /**
  * General API limiter — 60 requests per user/IP per 60-second sliding window.
  * Broad protection for other sensitive endpoints.
  */
-export const apiLimiter = isRedisConfigured ? new Ratelimit({
-  redis,
-  limiter: Ratelimit.slidingWindow(60, '60 s'),
-  analytics: true,
-  prefix: 'ratelimit:api',
-}) : new MemoryLimiter(60, '60 s');
+export const apiLimiter = createResilientLimiter(60, '60 s', 'ratelimit:api');
 
 /**
  * Login limiter — 5 requests per user/IP per 5-minute sliding window.
  * Protects against brute-force credential stuffing on the auth endpoint.
  */
-export const loginLimiter = isRedisConfigured ? new Ratelimit({
-  redis,
-  limiter: Ratelimit.slidingWindow(5, '5 m'),
-  analytics: true,
-  prefix: 'ratelimit:login',
-}) : new MemoryLimiter(5, '5 m');
+export const loginLimiter = createResilientLimiter(5, '5 m', 'ratelimit:login');
 
 /**
  * Extracts the best available IP identifier from a Request.

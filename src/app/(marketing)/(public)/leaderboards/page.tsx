@@ -3,7 +3,8 @@
 import React from 'react';
 import useSWR from 'swr';
 import { Card } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
+import { MarketingNavbar } from '@/components/marketing/MarketingNavbar';
+import { MarketingFooter } from '@/components/marketing/MarketingFooter';
 import { motion } from 'framer-motion';
 
 const fetcher = (url: string) => fetch(url).then(r => r.json());
@@ -26,16 +27,29 @@ function getXpLevel(xp: number) {
 export default function LeaderboardsPage() {
   const { data, error, isLoading } = useSWR('/api/public/leaderboards', fetcher, { refreshInterval: 60000 });
 
-  if (isLoading) return <div style={{ padding: '48px', color: '#8b949e', textAlign: 'center', minHeight: '100vh', background: '#0d1117' }}>Loading Leaderboards...</div>;
-  if (error || !data?.success) return <div style={{ padding: '48px', color: '#f85149', textAlign: 'center', minHeight: '100vh', background: '#0d1117' }}>Failed to load leaderboards.</div>;
+  if (isLoading) return (
+    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', background: '#0d1117', color: '#8b949e' }}>
+      <MarketingNavbar />
+      <div style={{ flex: 1, padding: '140px 24px 48px', textAlign: 'center' }}>Loading Leaderboards...</div>
+      <MarketingFooter />
+    </div>
+  );
+  if (error || !data?.success) return (
+    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', background: '#0d1117', color: '#f85149' }}>
+      <MarketingNavbar />
+      <div style={{ flex: 1, padding: '140px 24px 48px', textAlign: 'center' }}>Failed to load leaderboards.</div>
+      <MarketingFooter />
+    </div>
+  );
 
   const { leaderboard } = data;
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0d1117', color: '#f0f6fc', fontFamily: 'Inter, sans-serif' }}>
-      
+    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', background: '#0d1117', color: '#f0f6fc', fontFamily: 'Inter, sans-serif' }}>
+      <MarketingNavbar />
+
       {/* Header */}
-      <div style={{ background: '#161b22', borderBottom: '1px solid rgba(255,255,255,0.1)', padding: '64px 24px', textAlign: 'center' }}>
+      <div style={{ background: '#161b22', borderBottom: '1px solid rgba(255,255,255,0.1)', padding: '120px 24px 64px', textAlign: 'center' }}>
         <h1 style={{ fontSize: '3rem', fontWeight: 900, margin: '0 0 16px', color: '#58a6ff' }}>Global Leaderboards</h1>
         <p style={{ color: '#8b949e', margin: 0, fontSize: '1.2rem', maxWidth: '600px', marginInline: 'auto' }}>
           The top ranked players across the entire Tennis Suite platform. Rise through the ranks by competing in tournaments and winning matches.
@@ -43,7 +57,7 @@ export default function LeaderboardsPage() {
       </div>
 
       {/* Content Area */}
-      <div style={{ padding: '48px 24px', maxWidth: '800px', margin: '0 auto' }}>
+      <div style={{ flex: 1, width: '100%', padding: '48px 24px', maxWidth: '800px', margin: '0 auto' }}>
         
         {leaderboard.length === 0 ? (
           <p style={{ color: '#8b949e', textAlign: 'center' }}>No players found.</p>
@@ -101,6 +115,7 @@ export default function LeaderboardsPage() {
           </div>
         )}
       </div>
+      <MarketingFooter />
     </div>
   );
 }
