@@ -108,7 +108,7 @@ Programmatically scanned inventory of all **161 API route handlers** in `src/app
 |---|---|---|---|---|
 | `/api/match/score` | POST | `verifyToken` | match | Duplicate / Legacy Candidate |
 | `/api/match/undo` | POST | `verifyToken` | match | Duplicate / Legacy Candidate |
-| `/api/matches/[matchId]/audit` | GET | `PUBLIC / NONE` | auditLog, match | Core Production |
+| `/api/matches/[matchId]/audit` | GET | `requireTournamentAccess(['REFEREE', 'DIRECTOR', 'ADMIN'])` | auditLog, match | Core Production |
 | `/api/matches/[matchId]/delegate` | POST | `PUBLIC / NONE` | match | Core — Audit Auth! |
 | `/api/matches/[matchId]/finalize` | POST | `PUBLIC / NONE` | court, match, pool, poolTeam | Core Production |
 | `/api/matches/[matchId]/score` | POST | `requireAuth(['REFEREE', 'ADMIN', 'PLAYER', 'HOST'])` | match, staff | Duplicate / Legacy Candidate |

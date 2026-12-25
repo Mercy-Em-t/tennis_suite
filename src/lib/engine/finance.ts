@@ -10,6 +10,10 @@ import { prisma } from '@/lib/prisma';
  * Automatically calculates and routes percentages of incoming revenue to Partners and "Rainmakers" (Sales reps).
  */
 export async function processRegistrationRevenue(registrationFee: number, rainmakerId: string | null, tournamentId: string) {
+  if (!Number.isFinite(registrationFee) || registrationFee < 0) {
+    throw new Error('Invalid registrationFee: must be a finite non-negative number');
+  }
+
   // Configurable platform take rate
   const platformFeePercentage = 0.10; // 10%
   const rainmakerPercentage = 0.05;   // 5%

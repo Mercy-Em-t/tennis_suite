@@ -2,14 +2,17 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { generateBlindDraw } from '../lfg_drafter';
 import { prisma } from '@/lib/prisma';
 
-vi.mock('@/lib/prisma', () => ({
-  prisma: {
-    freeAgent: {
-      findMany: vi.fn(),
-      updateMany: vi.fn().mockResolvedValue({ count: 2 }),
-    },
-  },
-}));
+vi.mock('@/lib/prisma', () => {
+  const freeAgent = {
+    findMany: vi.fn(),
+    updateMany: vi.fn().mockResolvedValue({ count: 2 }),
+  };
+  const mockPrisma = {
+    freeAgent,
+    $transaction: vi.fn(async (cb: any) => cb(mockPrisma)),
+  };
+  return { prisma: mockPrisma };
+});
 
 describe('LFG Drafter Engine (Pillar 30)', () => {
   beforeEach(() => {

@@ -21,6 +21,15 @@ export async function generateBlindDraw(tournamentId: string) {
     playerA: { skillLevel: number; createdAt?: Date | null },
     playerB: { skillLevel: number; createdAt?: Date | null }
   ): boolean {
+    if (
+      !Number.isFinite(playerA.skillLevel) ||
+      !Number.isFinite(playerB.skillLevel) ||
+      playerA.skillLevel <= 0 ||
+      playerB.skillLevel <= 0
+    ) {
+      return false;
+    }
+
     const diff = Math.abs(playerA.skillLevel - playerB.skillLevel);
 
     // Find who has been waiting longer (treat missing createdAt as joined now -> 0 wait)
@@ -38,8 +47,9 @@ export async function generateBlindDraw(tournamentId: string) {
     return diff <= threshold;
   }
 
-  const pairings = [];
-  const unmatched = [];
+  type FreeAgentRow = (typeof sorted)[number];
+  const pairings: Array<{ player1: FreeAgentRow; player2: FreeAgentRow }> = [];
+  const unmatched: FreeAgentRow[] = [];
   let left = 0;
   let right = sorted.length - 1;
 
@@ -53,11 +63,24 @@ export async function generateBlindDraw(tournamentId: string) {
     right--;
   }
 
-  // Update their status to DRAFTED
-  for (const pair of pairings) {
-    await prisma.freeAgent.updateMany({
-      where: { id: { in: [pair.player1.id, pair.player2.id] } },
-      data: { status: 'DRAFTED' }
+  // Preserve the middle player when pool size is odd
+  if (left === right) {
+    unmatched.push(sorted[left]);
+  }
+
+  // Update their status atomically to DRAFTED
+  if (pairings.length > 0) {
+    await prisma.$transaction(async (tx) => {
+      for (const pair of pairings) {
+        await tx.freeAgent.updateMany({
+          where: {
+            id: { in: [pair.player1.id, pair.player2.id] },
+            tournamentId,
+            status: 'AVAILABLE',
+          },
+          data: { status: 'DRAFTED' },
+        });
+      }
     });
   }
 

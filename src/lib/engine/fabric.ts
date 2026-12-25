@@ -5,6 +5,15 @@
  */
 
 export function calculateParametricYardage(heightCm: number, chestCm: number, isCape: boolean = false) {
+  if (
+    !Number.isFinite(heightCm) ||
+    heightCm <= 0 ||
+    !Number.isFinite(chestCm) ||
+    chestCm <= 0
+  ) {
+    throw new Error('Measurements must be finite positive numbers.');
+  }
+
   // A mock algorithm determining fabric yardage based on precise measurements
   
   const baseYardage = (heightCm * 0.02) + (chestCm * 0.015);

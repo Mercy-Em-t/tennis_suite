@@ -8,7 +8,13 @@ export function detectFrequencyOutlier(
   historicalMeanMs: number,           // mean gap between inputs in similar matches
   historicalStdDevMs: number          // std dev of that gap
 ): { isFlagged: boolean; zScore: number } {
-  if (inputTimestamps.length < 2) return { isFlagged: false, zScore: 0 };
+  if (
+    inputTimestamps.length < 2 ||
+    !Number.isFinite(historicalStdDevMs) ||
+    historicalStdDevMs <= 0
+  ) {
+    return { isFlagged: false, zScore: 0 };
+  }
 
   // Calculate mean gap between consecutive entries
   const gaps = inputTimestamps.slice(1).map((t, i) => t - inputTimestamps[i]);
@@ -27,7 +33,8 @@ export function detectSandbagging(
   recentScores: { scoreUs: number; scoreThem: number }[],
   tier: string
 ): { isFlagged: boolean; blowoutCount: number; recommendedAction?: string } {
-  if (recentScores.length < 3 || tier === 'ADVANCED') {
+  const normalizedTier = tier.trim().toUpperCase();
+  if (recentScores.length < 3 || normalizedTier === 'ADVANCED') {
     return { isFlagged: false, blowoutCount: 0 };
   }
 
@@ -38,7 +45,7 @@ export function detectSandbagging(
     }
   }
 
-  if (blowouts >= 3 && tier === 'NOVICE') {
+  if (blowouts >= 3 && normalizedTier === 'NOVICE') {
     return { isFlagged: true, blowoutCount: blowouts, recommendedAction: 'PROMOTE_TO_INTERMEDIATE' };
   }
 

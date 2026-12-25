@@ -23,7 +23,10 @@ export async function GET(
     let scoreObj = { setsA: 0, setsB: 0, gamesA: 0, gamesB: 0, pointsA: "0", pointsB: "0" };
     try {
       if (match.scoreState) {
-        scoreObj = JSON.parse(match.scoreState);
+        const parsed = JSON.parse(match.scoreState);
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          scoreObj = { ...scoreObj, ...parsed };
+        }
       }
     } catch (e) {
       console.error("Failed to parse scoreState for match", match.id);

@@ -1,15 +1,21 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { requireTournamentAccess } from '@/lib/auth/require-auth';
+import { parseJsonBody } from '@/lib/http/parse-json';
 import { matchEventEmitter } from '@/lib/eventEmitter';
 import { logger } from '@/lib/logger';
 
-// Helper to parse score strings safely
+// Helper to parse score strings safely with defaults
 const parseScore = (scoreStr: string) => {
+  const defaults = { setsA: 0, setsB: 0, gamesA: 0, gamesB: 0 };
   try {
-    return JSON.parse(scoreStr);
-  } catch (e) {
-    return { setsA: 0, setsB: 0, gamesA: 0, gamesB: 0 };
+    const parsed = JSON.parse(scoreStr);
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      return { ...defaults, ...parsed };
+    }
+    return defaults;
+  } catch {
+    return defaults;
   }
 };
 
@@ -20,11 +26,6 @@ export async function POST(
   try {
     const params = await props.params;
     const { matchId } = params;
-    const { winnerId } = await request.json();
-
-    if (!winnerId) {
-      return NextResponse.json({ error: 'winnerId is required to finalize.' }, { status: 400 });
-    }
 
     const matchMeta = await prisma.match.findUnique({
       where: { id: matchId },
@@ -33,8 +34,18 @@ export async function POST(
     if (!matchMeta) {
       return NextResponse.json({ error: 'Match not found' }, { status: 404 });
     }
+    // Authenticate & authorize BEFORE parsing/validating body
     const authResult = await requireTournamentAccess(matchMeta.tournamentId, ['REFEREE', 'ADMIN']);
     if (authResult instanceof NextResponse) return authResult;
+
+    const bodyResult = await parseJsonBody<Record<string, any>>(request);
+    if (!bodyResult.ok) return bodyResult.response;
+    const { winnerId } =
+      bodyResult.data && typeof bodyResult.data === 'object' ? bodyResult.data : {};
+
+    if (!winnerId) {
+      return NextResponse.json({ error: 'winnerId is required to finalize.' }, { status: 400 });
+    }
 
     const result = await prisma.$transaction(async (tx) => {
       // 1. Fetch target match
@@ -47,6 +58,9 @@ export async function POST(
       if (targetMatch.tournament?.lifecyclePhase === 'ARCHIVED') throw new Error('Tournament is archived and read-only');
       if (targetMatch.status === 'COMPLETED') throw new Error('Match is already completed');
       if (!targetMatch.poolId) throw new Error('Knockout finalization not yet implemented in this route.');
+      if (winnerId !== targetMatch.teamAId && winnerId !== targetMatch.teamBId) {
+        throw new Error('Invalid winnerId for this match');
+      }
 
       const poolId = targetMatch.poolId;
 
@@ -131,7 +145,7 @@ export async function POST(
       const totalPoolMatches = await tx.match.count({ where: { poolId } });
       const completedCount = poolMatches.length;
 
-      let knockoutProgression = [];
+      const knockoutProgression = [];
 
       // Are all matches completed?
       if (completedCount === totalPoolMatches && totalPoolMatches > 0) {
@@ -232,6 +246,7 @@ export async function POST(
 
   } catch (error: any) {
     logger.error('[matches/finalize/POST]', error.message);
-    return NextResponse.json({ error: error.message }, { status: 400 });
+    const status = error.message?.toLowerCase().includes('archived') ? 403 : 400;
+    return NextResponse.json({ error: error.message }, { status });
   }
 }

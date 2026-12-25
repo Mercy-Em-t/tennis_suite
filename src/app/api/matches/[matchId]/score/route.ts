@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 
 import { advanceScore, TennisScoreState, createInitialScoreState } from '@/lib/engine/scoring';
 import { requireAuth } from '@/lib/auth/require-auth';
+import { parseJsonBody } from '@/lib/http/parse-json';
 import { logger } from '@/lib/logger';
 
 export async function POST(
@@ -17,7 +18,10 @@ export async function POST(
     if (authResult instanceof NextResponse) return authResult;
     const user = authResult as { id: string, role: string };
 
-    const { scoringTeam } = await request.json();
+    const bodyResult = await parseJsonBody<Record<string, any>>(request);
+    if (!bodyResult.ok) return bodyResult.response;
+    const { scoringTeam } =
+      bodyResult.data && typeof bodyResult.data === 'object' ? bodyResult.data : {};
 
     if (scoringTeam !== 'A' && scoringTeam !== 'B') {
       return NextResponse.json({ error: 'Invalid scoringTeam' }, { status: 400 });
@@ -28,7 +32,7 @@ export async function POST(
       // 1. Fetch current match state
       const match = await tx.match.findUnique({
         where: { id: matchId },
-        include: { tournament: { select: { lifecyclePhase: true } } }
+        include: { tournament: { select: { lifecyclePhase: true, hostId: true } } }
       });
 
       if (!match || match.status !== 'IN_PROGRESS') {
@@ -39,8 +43,10 @@ export async function POST(
         throw new Error('UNAUTHORIZED_ARCHIVED');
       }
 
-      // RBAC Security Check
-      const isHost = user.role === 'HOST' || user.role === 'ADMIN';
+      // RBAC Security Check (tenant-scoped for HOST)
+      const isHost =
+        user.role === 'ADMIN' ||
+        (user.role === 'HOST' && match.tournament?.hostId === user.id);
       const tournamentStaff = await tx.staff.findFirst({
         where: {
           userId: user.id,

@@ -1,13 +1,20 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { requireTournamentAccess } from "@/lib/auth/require-auth";
+import { requireAuth, requireTournamentAccess } from "@/lib/auth/require-auth";
+import { parseJsonBody } from "@/lib/http/parse-json";
 
 const TENNIS_POINTS = ["0", "15", "30", "40", "AD"];
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
-    const { matchId, isBatch, events, action, forceOverride, score: overrideScore } = body;
+    // 1. Authenticate FIRST (prevents unauthenticated match existence oracle)
+    const baseAuth = await requireAuth(['REFEREE', 'UMPIRE', 'HOST', 'ADMIN']);
+    if (baseAuth instanceof NextResponse) return baseAuth;
+
+    const bodyResult = await parseJsonBody<Record<string, any>>(request);
+    if (!bodyResult.ok) return bodyResult.response;
+    const { matchId, isBatch, events, action, forceOverride, score: overrideScore } =
+      bodyResult.data && typeof bodyResult.data === 'object' ? bodyResult.data : {};
 
     if (!matchId) {
       return NextResponse.json({ error: "Missing matchId" }, { status: 400 });
@@ -50,7 +57,7 @@ export async function POST(request: NextRequest) {
     }
 
     // A very basic prototype scoring engine just for the watch demo
-    let currentServer = match.currentServer || match.teamAId;
+    const currentServer = match.currentServer || match.teamAId;
     let serverIsA = currentServer === match.teamAId;
 
     const processAction = (act: string, evtId?: string) => {
@@ -61,8 +68,8 @@ export async function POST(request: NextRequest) {
         const isServerPoint = act === "POINT_SRV";
         const winnerA = serverIsA ? isServerPoint : !isServerPoint;
 
-        let pAIdx = TENNIS_POINTS.indexOf(score.pointsA);
-        let pBIdx = TENNIS_POINTS.indexOf(score.pointsB);
+        const pAIdx = TENNIS_POINTS.indexOf(score.pointsA);
+        const pBIdx = TENNIS_POINTS.indexOf(score.pointsB);
 
         if (winnerA) {
           if (score.pointsA === "40" && score.pointsB === "40") {
@@ -98,7 +105,26 @@ export async function POST(request: NextRequest) {
         }
       } else if (act === "UNDO") {
          if (match.previousScoreState) {
-           score = JSON.parse(match.previousScoreState);
+           try {
+             const prev = JSON.parse(match.previousScoreState);
+             if (prev && typeof prev === "object" && !Array.isArray(prev)) {
+               score = {
+                 setsA: 0,
+                 setsB: 0,
+                 gamesA: 0,
+                 gamesB: 0,
+                 pointsA: "0",
+                 pointsB: "0",
+                 faults: 0,
+                 ...prev,
+                 processedEventIds: Array.isArray(prev.processedEventIds)
+                   ? prev.processedEventIds
+                   : score.processedEventIds,
+               };
+             }
+           } catch {
+             // corrupt previousScoreState — keep safe current defaults
+           }
          }
       }
 
