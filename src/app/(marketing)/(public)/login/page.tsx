@@ -35,9 +35,15 @@ export default function LoginPage() {
       setSuccess(true);
       setLoadingMessage('Routing you to your dashboard...');
 
-      // Defer to the Central Sorting Hat router engine
+      // Honor safe internal redirect or defer to the Central Sorting Hat router engine
+      const params = new URLSearchParams(window.location.search);
+      const rawRedirect = params.get('redirect');
+      const safeRedirect =
+        rawRedirect && rawRedirect.startsWith('/') && !rawRedirect.startsWith('//')
+          ? rawRedirect
+          : '/app';
       setTimeout(() => {
-        window.location.href = '/app';
+        window.location.href = safeRedirect;
       }, 1000);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Login failed');
@@ -110,7 +116,7 @@ export default function LoginPage() {
                       
                       <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                         <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', margin: 0 }}>
-                          Don't have an account? <a href="/register" style={{ color: 'var(--accent)', textDecoration: 'none' }}>Register as a Player</a>
+                          Don&apos;t have an account? <a href="/register" style={{ color: 'var(--accent)', textDecoration: 'none' }}>Register as a Player</a>
                         </p>
                         <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', margin: 0 }}>
                           Want to host a tournament? <a href="/host-onboarding" style={{ color: 'var(--success)', textDecoration: 'none' }}>Become an Organizer</a>

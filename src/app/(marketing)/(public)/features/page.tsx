@@ -1,5 +1,4 @@
 import React from 'react';
-import Link from 'next/link';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { MarketingNavbar } from '@/components/marketing/MarketingNavbar';
 import { FadeInUp } from '@/components/marketing/AnimatedSections';

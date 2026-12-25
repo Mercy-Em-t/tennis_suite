@@ -50,7 +50,7 @@ export default function HostOnboardingPage() {
       
       // Delay before routing to allow the user to see the success state
       setTimeout(() => {
-        window.location.href = '/admin';
+        window.location.href = '/app';
       }, 1500);
 
     } catch (err: any) {

@@ -7,7 +7,22 @@ import { motion } from 'framer-motion';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { DynamicButton } from '@/components/ui/DynamicButton';
 import { StatusBadge } from '@/components/ui/StatusBadge';
+import { safeParseScoreState } from '@/lib/schemas';
 import styles from '../../../landing.module.css';
+
+function parseTeamStats(raw: unknown): { wins?: number; losses?: number } {
+  if (!raw) return {};
+  if (typeof raw === 'object') return raw as { wins?: number; losses?: number };
+  if (typeof raw === 'string') {
+    try {
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch {
+      return {};
+    }
+  }
+  return {};
+}
 
 const fetcher = (url: string) => fetch(url).then(r => r.json());
 
@@ -155,7 +170,7 @@ export default function PublicLiveTournament({ params }: { params: Promise<{ id:
                           </div>
                           <div style={{ padding: '16px' }}>
                             {pool.poolTeams.map((pt: any, index: number) => {
-                              const stats = typeof pt.stats === 'string' ? JSON.parse(pt.stats) : pt.stats || {};
+                              const stats = parseTeamStats(pt.stats);
                               return (
                                 <div key={pt.id} style={{ display: 'flex', justifyContent: 'space-between', padding: '12px 0', borderBottom: index !== pool.poolTeams.length - 1 ? '1px solid var(--card-border)' : 'none' }}>
                                   <span style={{ fontWeight: 600, color: 'var(--text-main)' }}>{pt.team?.franchiseName || 'TBD'}</span>
@@ -205,18 +220,21 @@ export default function PublicLiveTournament({ params }: { params: Promise<{ id:
                         <div style={{ display: 'flex', gap: '80px', position: 'relative', zIndex: 10 }}>
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}>
                             <div style={{ color: 'var(--text-muted)', marginBottom: '16px', letterSpacing: '2px', textTransform: 'uppercase', fontSize: '0.85rem', fontWeight: 700 }}>Quarter-Finals</div>
-                            {knockoutMatches.slice(0, 4).map((m: any) => (
-                              <GlassCard key={m.id} style={{ width: '260px', padding: '16px' }}>
-                                 <div style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid var(--card-border)' }}>
-                                   <span style={{ color: 'var(--text-main)' }}>{m.teamA?.franchiseName || m.placeholderA || 'TBD'}</span>
-                                   <span style={{ fontWeight: 800, color: 'var(--text-main)' }}>{m.scoreState?.setsA}</span>
-                                 </div>
-                                 <div style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0' }}>
-                                   <span style={{ color: 'var(--text-main)' }}>{m.teamB?.franchiseName || m.placeholderB || 'TBD'}</span>
-                                   <span style={{ fontWeight: 800, color: 'var(--text-main)' }}>{m.scoreState?.setsB}</span>
-                                 </div>
-                              </GlassCard>
-                            ))}
+                            {knockoutMatches.slice(0, 4).map((m: any) => {
+                              const score = safeParseScoreState(m.scoreState);
+                              return (
+                                <GlassCard key={m.id} style={{ width: '260px', padding: '16px' }}>
+                                   <div style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid var(--card-border)' }}>
+                                     <span style={{ color: 'var(--text-main)' }}>{m.teamA?.franchiseName || m.placeholderA || 'TBD'}</span>
+                                     <span style={{ fontWeight: 800, color: 'var(--text-main)' }}>{score?.setsA}</span>
+                                   </div>
+                                   <div style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0' }}>
+                                     <span style={{ color: 'var(--text-main)' }}>{m.teamB?.franchiseName || m.placeholderB || 'TBD'}</span>
+                                     <span style={{ fontWeight: 800, color: 'var(--text-main)' }}>{score?.setsB}</span>
+                                   </div>
+                                </GlassCard>
+                              );
+                            })}
                           </div>
                           
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '150px', marginTop: '60px' }}>

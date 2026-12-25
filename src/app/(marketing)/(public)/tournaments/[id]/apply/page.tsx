@@ -1,11 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, Suspense } from 'react';
 import { useSearchParams, useParams, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 
-export default function ApplyPage() {
+function ApplyContent() {
   const params = useParams();
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -30,7 +30,7 @@ export default function ApplyPage() {
 
       if (!res.ok) {
         if (res.status === 401) {
-          router.push(`/login?redirect=/tournaments/${tournamentId}/apply?role=${role}`);
+          router.push(`/login?redirect=${encodeURIComponent(`/tournaments/${tournamentId}/apply?role=${role}`)}`);
           return;
         }
         throw new Error(data.error || 'Failed to submit application');
@@ -79,5 +79,13 @@ export default function ApplyPage() {
         )}
       </Card>
     </div>
+  );
+}
+
+export default function ApplyPage() {
+  return (
+    <Suspense fallback={<div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh', background: '#0d1117', color: '#8b949e' }}>Loading...</div>}>
+      <ApplyContent />
+    </Suspense>
   );
 }

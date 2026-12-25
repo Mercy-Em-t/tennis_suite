@@ -1,7 +1,7 @@
 # Tennis Suite — Project Tree
 
 > Regenerated on 2026-12-25 on branch `audit/leaf-nodes` (excludes `node_modules/`, `.next/`, `.git/`, and local `.env` files).
-> Total: **446 directories**, **806 files**.
+> Total: **446 directories**, **805 files**.
 
 ```text
 tennis-suite/
@@ -439,19 +439,18 @@ tennis-suite/
 │   │   │   │   │   └── page.tsx
 │   │   │   │   ├── terms/
 │   │   │   │   │   └── page.tsx
-│   │   │   │   ├── tournaments/
-│   │   │   │   │   ├── [id]/
-│   │   │   │   │   │   ├── apply/
-│   │   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   │   ├── profile/
-│   │   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   │   ├── register/
-│   │   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   │   └── staff/
-│   │   │   │   │   │       └── apply/
-│   │   │   │   │   │           └── page.tsx
-│   │   │   │   │   └── page.tsx
-│   │   │   │   └── page.module.css
+│   │   │   │   └── tournaments/
+│   │   │   │       ├── [id]/
+│   │   │   │       │   ├── apply/
+│   │   │   │       │   │   └── page.tsx
+│   │   │   │       │   ├── profile/
+│   │   │   │       │   │   └── page.tsx
+│   │   │   │       │   ├── register/
+│   │   │   │       │   │   └── page.tsx
+│   │   │   │       │   └── staff/
+│   │   │   │       │       └── apply/
+│   │   │   │       │           └── page.tsx
+│   │   │   │       └── page.tsx
 │   │   │   ├── about/
 │   │   │   │   └── page.tsx
 │   │   │   ├── contact/

@@ -22,8 +22,8 @@ export function MarketingNavbar() {
         <Link href="/pricing" className={styles.navLink}>
           Pricing
         </Link>
-        <Link href="/roles" className={styles.navLink}>
-          Platform Roles
+        <Link href="/leaderboards" className={styles.navLink}>
+          Leaderboards
         </Link>
         <Link href="/tournaments" className={styles.navLink}>
           Watch Live

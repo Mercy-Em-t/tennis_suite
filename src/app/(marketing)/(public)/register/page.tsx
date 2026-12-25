@@ -36,6 +36,10 @@ function OnboardingWizard() {
         setError('Please fill in all required identity fields.');
         return;
       }
+      if (password.length < 8) {
+        setError('Password must be at least 8 characters long.');
+        return;
+      }
     }
     setStep(s => s + 1);
   };
@@ -188,10 +192,10 @@ function OnboardingWizard() {
                 <label style={{ display: 'block', fontSize: '0.875rem', color: '#8b949e', marginBottom: '0.5rem' }}>Category *</label>
                 <select value={category} onChange={e => setCategory(e.target.value)} style={{ width: '100%', padding: '0.75rem', background: '#0d1117', border: '1px solid #30363d', borderRadius: '6px', color: '#f0f6fc', outline: 'none', appearance: 'none' }}>
                   <option value="">Select Category</option>
-                  <option value="Mens Singles">Men's Singles</option>
-                  <option value="Womens Singles">Women's Singles</option>
-                  <option value="Mens Doubles">Men's Doubles</option>
-                  <option value="Womens Doubles">Women's Doubles</option>
+                  <option value="Mens Singles">Men&apos;s Singles</option>
+                  <option value="Womens Singles">Women&apos;s Singles</option>
+                  <option value="Mens Doubles">Men&apos;s Doubles</option>
+                  <option value="Womens Doubles">Women&apos;s Doubles</option>
                   <option value="Mixed Doubles">Mixed Doubles</option>
                 </select>
               </div>

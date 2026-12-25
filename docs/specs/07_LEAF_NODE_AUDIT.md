@@ -368,7 +368,7 @@
 | 27 | `src/components/manager/ManagerDashboardClient.tsx` | 198 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 28 | `src/components/marketing/AnimatedSections.tsx` | 54 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 29 | `src/components/marketing/MarketingFooter.tsx` | 21 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 30 | `src/components/marketing/MarketingNavbar.tsx` | 48 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 30 | `src/components/marketing/MarketingNavbar.tsx` | 48 | COMPONENT | [x] REFACTOR | Done (Domain 7): replaced broken root-domain `/roles` link with `/leaderboards`. |
 | 31 | `src/components/player/hub/DiscoverTournamentsSection.tsx` | 205 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 32 | `src/components/player/hub/GamificationCard.tsx` | 148 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 33 | `src/components/player/hub/MyTournamentsSection.tsx` | 263 | COMPONENT | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
@@ -433,26 +433,26 @@
 
 | # | File | Lines | Kind | Status | Notes |
 |---:|---|---:|---|---|---|
-| 1 | `src/app/(marketing)/(public)/checkout/page.tsx` | 193 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 2 | `src/app/(marketing)/(public)/features/page.tsx` | 56 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 3 | `src/app/(marketing)/(public)/host-onboarding/page.tsx` | 169 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 1 | `src/app/(marketing)/(public)/checkout/page.tsx` | 193 | PAGE | [x] REFACTOR | Done (Domain 7): fixed post-payment `/tournaments/[id]/profile` redirect, replaced effect `setState` with `useMemo`, escaped entity. |
+| 2 | `src/app/(marketing)/(public)/features/page.tsx` | 56 | PAGE | [x] REFACTOR | Done (Domain 7): removed unused `Link` import. |
+| 3 | `src/app/(marketing)/(public)/host-onboarding/page.tsx` | 169 | PAGE | [x] REFACTOR | Done (Domain 7): fixed live post-signup 404 `/admin` → `/app`. |
 | 4 | `src/app/(marketing)/(public)/leaderboards/page.tsx` | 95 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 5 | `src/app/(marketing)/(public)/live/[id]/page.tsx` | 271 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 5 | `src/app/(marketing)/(public)/live/[id]/page.tsx` | 271 | PAGE | [x] REFACTOR | Done (Domain 7): guarded `JSON.parse(pt.stats)` + parsed knockout `scoreState` via `safeParseScoreState`. |
 | 6 | `src/app/(marketing)/(public)/login/login.module.css` | 119 | STYLE | [x] DELETE | Done (Domains 6-10): unimported stylesheet. |
-| 7 | `src/app/(marketing)/(public)/login/page.tsx` | 137 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 7 | `src/app/(marketing)/(public)/login/page.tsx` | 137 | PAGE | [x] REFACTOR | Done (Domain 7): honored safe relative `?redirect=` + escaped entity. |
 | 8 | `src/app/(marketing)/(public)/page.backup.tsx` | 67 | COMPONENT | [x] DELETE | Done (Domains 6-10): backup copy of home page, 0 refs. |
-| 9 | `src/app/(marketing)/(public)/page.module.css` | 123 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 9 | `src/app/(marketing)/(public)/page.module.css` | 123 | STYLE | [x] DELETE | Done (Domain 7): 142L dead stylesheet, 0 imports. |
 | 10 | `src/app/(marketing)/(public)/pricing/page.tsx` | 65 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 11 | `src/app/(marketing)/(public)/privacy/page.tsx` | 37 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 12 | `src/app/(marketing)/(public)/register/page.tsx` | 224 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 12 | `src/app/(marketing)/(public)/register/page.tsx` | 224 | PAGE | [x] REFACTOR | Done (Domain 7): added 8-char password validation at Step 1 + escaped 4 entities. |
 | 13 | `src/app/(marketing)/(public)/terms/page.tsx` | 37 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 14 | `src/app/(marketing)/(public)/tournaments/[id]/apply/page.tsx` | 73 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 15 | `src/app/(marketing)/(public)/tournaments/[id]/profile/page.tsx` | 149 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 14 | `src/app/(marketing)/(public)/tournaments/[id]/apply/page.tsx` | 73 | PAGE | [x] REFACTOR | Done (Domain 7): URL-encoded `?redirect=` + wrapped `useSearchParams` in `<Suspense>`. |
+| 15 | `src/app/(marketing)/(public)/tournaments/[id]/profile/page.tsx` | 149 | PAGE | [x] REFACTOR | Done (Domain 7): removed unused `prisma` import. |
 | 16 | `src/app/(marketing)/(public)/tournaments/[id]/register/page.tsx` | 266 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 17 | `src/app/(marketing)/(public)/tournaments/[id]/staff/apply/page.tsx` | 162 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 18 | `src/app/(marketing)/(public)/tournaments/page.tsx` | 100 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 19 | `src/app/(marketing)/about/page.tsx` | 70 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
-| 20 | `src/app/(marketing)/contact/page.tsx` | 131 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
+| 19 | `src/app/(marketing)/about/page.tsx` | 70 | PAGE | [x] REFACTOR | Done (Domain 7): replaced broken inline navbar with `MarketingNavbar`, escaped entity, removed unused imports. |
+| 20 | `src/app/(marketing)/contact/page.tsx` | 131 | PAGE | [x] REFACTOR | Done (Domain 7): replaced broken inline navbar with `MarketingNavbar`, removed unused `useRouter`. |
 | 21 | `src/app/(marketing)/gateway.module.css` | 686 | STYLE | [x] DELETE | Done (Domains 6-10): unimported stylesheet. |
 | 22 | `src/app/(marketing)/landing.module.css` | 787 | STYLE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |
 | 23 | `src/app/(marketing)/page.tsx` | 213 | PAGE | [x] KEEP | Audited (Domains 6-10): referenced, no dead API calls or unsafe HTML. |

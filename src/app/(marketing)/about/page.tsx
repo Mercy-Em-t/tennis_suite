@@ -3,7 +3,7 @@
 import React from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { FadeInUp, AnimatedCounter } from '@/components/marketing/AnimatedSections';
+import { MarketingNavbar } from '@/components/marketing/MarketingNavbar';
 import { MarketingFooter } from '@/components/marketing/MarketingFooter';
 import styles from '../landing.module.css';
 
@@ -13,24 +13,7 @@ export default function AboutPage() {
   return (
     <div className={styles.page}>
       {/* ── Sticky Navbar ── */}
-      <nav className={styles.navbar}>
-        <div className={styles.brand} onClick={() => router.push('/')} style={{ cursor: 'pointer' }}>
-          <span className={styles.brandDot} />
-          Tennis <span className={styles.brandAccent}>Suite</span>
-        </div>
-
-        <div className={styles.navLinks}>
-          <button className={styles.navLink} onClick={() => router.push('/roles')}>Platform Roles</button>
-          <button className={styles.navLink} onClick={() => router.push('/broadcast')}>Watch Live</button>
-          <button className={styles.navLink} onClick={() => router.push('/about')}>About Us</button>
-          <button className={styles.navLink} onClick={() => router.push('/contact')}>Contact</button>
-        </div>
-
-        <div className={styles.navActions}>
-          <button className={styles.navLoginBtn} onClick={() => router.push('/login')}>Login</button>
-          <button className={styles.navRegisterBtn} onClick={() => router.push('/host-onboarding')}>Host a Tournament</button>
-        </div>
-      </nav>
+      <MarketingNavbar />
 
       <main style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '120px 24px', position: 'relative' }}>
         <div className={styles.heroBg} />
@@ -52,7 +35,7 @@ export default function AboutPage() {
           </h1>
 
           <p className={styles.subhead} style={{ textAlign: 'left', marginBottom: '32px' }}>
-            Running a professional-grade tournament shouldn't require an army of staff or complex, fragmented legacy software. 
+            Running a professional-grade tournament shouldn&apos;t require an army of staff or complex, fragmented legacy software. 
           </p>
 
           <p className={styles.subhead} style={{ textAlign: 'left', marginBottom: '32px' }}>

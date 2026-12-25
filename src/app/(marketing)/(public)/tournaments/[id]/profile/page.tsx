@@ -1,5 +1,4 @@
 import React from 'react';
-import { prisma } from '@/lib/prisma';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { DynamicButton } from '@/components/ui/DynamicButton';

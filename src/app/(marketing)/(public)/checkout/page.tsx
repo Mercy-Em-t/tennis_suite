@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, Suspense } from 'react';
+import React, { useState, useEffect, useMemo, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { GlassCard } from '@/components/ui/GlassCard';
@@ -16,7 +16,15 @@ function CheckoutContent() {
   const categoriesParam = searchParams.get('c');
   const emailParam = searchParams.get('e');
   
-  const [categories, setCategories] = useState<string[]>([]);
+  const categories = useMemo<string[]>(() => {
+    if (!categoriesParam) return [];
+    try {
+      const parsed = JSON.parse(categoriesParam);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }, [categoriesParam]);
   const [phoneNumber, setPhoneNumber] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -27,14 +35,7 @@ function CheckoutContent() {
     if (!tournamentId || !franchiseName) {
       router.push('/');
     }
-    if (categoriesParam) {
-      try {
-        setCategories(JSON.parse(categoriesParam));
-      } catch (e) {
-        console.error("Failed to parse categories");
-      }
-    }
-  }, [tournamentId, franchiseName, categoriesParam, router]);
+  }, [tournamentId, franchiseName, router]);
 
   // Polling logic when checkoutRequestId is present
   useEffect(() => {
@@ -49,7 +50,7 @@ function CheckoutContent() {
             setCheckoutRequestId(null);
             clearInterval(interval);
             setTimeout(() => {
-              router.push(`/tournaments/${tournamentId}`);
+              router.push(`/tournaments/${tournamentId}/profile`);
             }, 3000);
           } else if (data.status === 'FAILED') {
             setError('Payment failed or was cancelled.');
@@ -151,7 +152,7 @@ function CheckoutContent() {
               <div style={{ textAlign: 'center', padding: '20px 0' }}>
                 <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1, ease: 'linear' }} style={{ display: 'inline-block', fontSize: '2rem', marginBottom: '16px' }}>⏳</motion.div>
                 <h3 style={{ color: 'var(--text-main)', marginBottom: '8px' }}>Check your phone</h3>
-                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>We've sent an M-Pesa prompt to <strong>{phoneNumber}</strong>.<br/>Please enter your PIN to complete the payment.</p>
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>We&apos;ve sent an M-Pesa prompt to <strong>{phoneNumber}</strong>.<br/>Please enter your PIN to complete the payment.</p>
               </div>
             ) : (
               <>
