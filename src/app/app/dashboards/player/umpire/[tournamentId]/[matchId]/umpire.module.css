@@ -219,6 +219,72 @@
   border: 1px solid rgba(227, 179, 65, 0.3);
 }
 
+/* Giant Scoring Tap Pads */
+.tapGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.tapButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 140px;
+  padding: 24px 16px;
+  border-radius: 16px;
+  border: 2px solid rgba(255,255,255,0.12);
+  background: #161b22;
+  color: #f0f6fc;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+}
+.tapButtonA {
+  background: rgba(88, 166, 255, 0.1);
+  border-color: rgba(88, 166, 255, 0.35);
+}
+.tapButtonA:hover {
+  background: rgba(88, 166, 255, 0.18);
+  border-color: rgba(88, 166, 255, 0.65);
+}
+.tapButtonB {
+  background: rgba(227, 179, 65, 0.1);
+  border-color: rgba(227, 179, 65, 0.35);
+}
+.tapButtonB:hover {
+  background: rgba(227, 179, 65, 0.18);
+  border-color: rgba(227, 179, 65, 0.65);
+}
+.tapButtonDisabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.tapIcon {
+  font-size: 1.75rem;
+}
+.tapTeamName {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #fff;
+  text-align: center;
+}
+.tapHint {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #8b949e;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.footerBtn {
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.footerBtn:hover {
+  background: rgba(255,255,255,0.06);
+}
+
 /* Control Pad */
 .controlPad {
   display: flex;

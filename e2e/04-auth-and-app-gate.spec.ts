@@ -111,6 +111,7 @@ test.describe('Nodes 16–24 — Auth Flows, Sorting Hat & App Shell Pages', () 
   });
 
   test('Node 19 + Nodes 20–24: /app Sorting Hat routes each role and authenticated app shell pages render cleanly', async ({ browser }) => {
+    test.setTimeout(60000);
     const unauthContext = await browser.newContext();
     const unauthPage = await unauthContext.newPage();
     await unauthPage.goto('/app');

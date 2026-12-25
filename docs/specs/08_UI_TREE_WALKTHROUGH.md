@@ -50,12 +50,12 @@
 
 | # | Branch | Route | Source File | Status | E2E Spec | Notes |
 |---:|---|---|---|---|---|---|
-| 25 | C1 | `/app/dashboards/player` | `src/app/app/dashboards/player/page.tsx` | Pending | | |
-| 26 | C1 | `/app/dashboards/player/profile` | `src/app/app/dashboards/player/profile/page.tsx` | Pending | | |
-| 27 | C1 | `/app/dashboards/player/tournaments/[id]` | `src/app/app/dashboards/player/tournaments/[id]/page.tsx` | Pending | | |
-| 28 | C1 | `/app/dashboards/player/tournaments/history` | `src/app/app/dashboards/player/tournaments/history/page.tsx` | Pending | | |
-| 29 | C1 | `/app/dashboards/player/umpire` | `src/app/app/dashboards/player/umpire/page.tsx` | Pending | | |
-| 30 | C1 | `/app/dashboards/player/umpire/[tournamentId]/[matchId]` | `src/app/app/dashboards/player/umpire/[tournamentId]/[matchId]/page.tsx` | Pending | | |
+| 25 | C1 | `/app/dashboards/player` | `src/app/app/dashboards/player/page.tsx` | REFACTOR | `e2e/05-player-umpire.spec.ts` | Fixed global `--primary`/`--background-base` tokens (`globals.css`), dashboard shell sidebar clearance (`dashboards.module.css`), `UmpireClaimCard` right-edge `Claim` overflow + inline error + `/app/dashboards/player/umpire` redirect & link. |
+| 26 | C1 | `/app/dashboards/player/profile` | `src/app/app/dashboards/player/profile/page.tsx` | REFACTOR | `e2e/05-player-umpire.spec.ts` | Aligned level calculation to `getXpLevel` (matches Player Hub), wired `Log Out` button (`POST /api/auth/signout`), wired `Link New Device` inline notice, fixed top-bar overlap via shared dashboard layout. |
+| 27 | C1 | `/app/dashboards/player/tournaments/[id]` | `src/app/app/dashboards/player/tournaments/[id]/page.tsx` | GREEN | `e2e/05-player-umpire.spec.ts` | HTTP `200`, `Draws & Pools` tabs, `The Match Hub`, stats & `← Back to Global Hub` clean with zero overlap. |
+| 28 | C1 | `/app/dashboards/player/tournaments/history` | `src/app/app/dashboards/player/tournaments/history/page.tsx` | REFACTOR | `e2e/05-player-umpire.spec.ts` | Fixed occluded `← Back to Global Hub` link via dashboard shell layout, fixed active filter pill contrast (`--primary`), fixed `StatusBadge` status logic, removed unused imports. |
+| 29 | C1 | `/app/dashboards/player/umpire` | `src/app/app/dashboards/player/umpire/page.tsx` | REFACTOR | `e2e/05-player-umpire.spec.ts` | Rewrote unstyled Tailwind utility markup into dark-theme inline UI + added `← Back to Global Hub` link + trimmed inputs. |
+| 30 | C1 | `/app/dashboards/player/umpire/[tournamentId]/[matchId]` | `src/app/app/dashboards/player/umpire/[tournamentId]/[matchId]/page.tsx` | REFACTOR | `e2e/05-player-umpire.spec.ts` | Added missing `GET /api/tournaments/[id]/matches/[matchId]` route (eliminates 404 stuck `Loading Arena...`), added `finally { setIsUpdating(false) }` deadlock fix on `handleScore`, added error & `PENDING`/`REQUIRES_INTERVENTION` screens, removed unused `Badge` import. |
 | 31 | C2 | `/app/dashboards/host` | `src/app/app/dashboards/host/page.tsx` | Pending | | |
 | 32 | C2 | `/app/dashboards/host/profile` | `src/app/app/dashboards/host/profile/page.tsx` | Pending | | |
 | 33 | C2 | `/app/dashboards/host/lifecycle` | `src/app/app/dashboards/host/lifecycle/page.tsx` | Pending | | |

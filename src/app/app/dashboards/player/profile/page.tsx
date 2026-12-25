@@ -7,6 +7,7 @@ import { Trophy, Medal, Star, Shield, Smartphone, Settings, LogOut, CheckCircle2
 import { DynamicButton } from '@/components/ui/DynamicButton';
 import { Card } from '@/components/ui/Card';
 import Link from 'next/link';
+import { getXpLevel } from '@/lib/player/hubHelpers';
 
 const fetcher = (url: string) => fetch(url).then(r => r.json());
 
@@ -14,6 +15,8 @@ export default function PlayerProfileSettings() {
   const { data, error, isLoading } = useSWR('/api/player/dashboard', fetcher);
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
   const [isSandbox, setIsSandbox] = useState(false);
+  const [deviceNotice, setDeviceNotice] = useState('');
+  const [loggingOut, setLoggingOut] = useState(false);
 
   useEffect(() => {
     setIsSandbox(localStorage.getItem('ENABLE_SANDBOX') === 'true');
@@ -44,7 +47,7 @@ export default function PlayerProfileSettings() {
             <h1 style={{ fontSize: '2.5rem', margin: '0 0 8px 0', color: '#fff' }}>{user.name}</h1>
             <div style={{ display: 'flex', gap: '16px', color: 'var(--text-muted)' }}>
               <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><Star size={16} color="gold" /> Trust Score: {user.trustScore || 100}</span>
-              <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><Shield size={16} color="var(--primary)" /> Lvl {Math.floor((user.globalXp || 0) / 100) + 1}</span>
+              <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><Shield size={16} color="var(--primary)" /> Lvl {getXpLevel(user.globalXp || 0).level}</span>
             </div>
           </div>
         </div>
@@ -102,7 +105,20 @@ export default function PlayerProfileSettings() {
                 </div>
                 <CheckCircle2 color="#3fb950" />
               </div>
-              <DynamicButton variant="secondary" style={{ width: '100%' }}>Link New Device</DynamicButton>
+              <DynamicButton
+                variant="secondary"
+                style={{ width: '100%' }}
+                onClick={() =>
+                  setDeviceNotice('Device linking via QR code is available in the Tennis Suite mobile app.')
+                }
+              >
+                Link New Device
+              </DynamicButton>
+              {deviceNotice && (
+                <p style={{ marginTop: '12px', marginBottom: 0, fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+                  {deviceNotice}
+                </p>
+              )}
             </Card>
           </section>
 
@@ -169,9 +185,21 @@ export default function PlayerProfileSettings() {
           </section>
 
           <section>
-            <DynamicButton variant="secondary" style={{ width: '100%', color: '#f85149', borderColor: 'rgba(248,81,73,0.3)' }}>
+            <DynamicButton
+              variant="secondary"
+              disabled={loggingOut}
+              onClick={async () => {
+                setLoggingOut(true);
+                try {
+                  await fetch('/api/auth/signout', { method: 'POST' });
+                } finally {
+                  window.location.href = '/login';
+                }
+              }}
+              style={{ width: '100%', color: '#f85149', borderColor: 'rgba(248,81,73,0.3)' }}
+            >
               <LogOut size={18} style={{ marginRight: '8px' }} />
-              Log Out
+              {loggingOut ? 'Logging Out...' : 'Log Out'}
             </DynamicButton>
           </section>
 

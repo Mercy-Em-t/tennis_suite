@@ -135,7 +135,7 @@ export default function TeamDashboard() {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-          <UmpireClaimCard />
+          <UmpireClaimCard defaultTournamentId={myTournaments?.[0]?.tournamentId} />
           <GamificationCard
             globalXp={globalXp}
             level={level}

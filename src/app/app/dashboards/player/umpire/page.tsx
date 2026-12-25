@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { Card } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
+import { DynamicButton } from '@/components/ui/DynamicButton';
 
 export default function UmpireClaimPage() {
   const router = useRouter();
@@ -15,11 +15,14 @@ export default function UmpireClaimPage() {
 
   const handleClaim = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (pin.length !== 6) {
+    const cleanedPin = pin.trim().toUpperCase();
+    const cleanedTournamentId = tournamentId.trim();
+
+    if (cleanedPin.length !== 6) {
       setError('PIN must be exactly 6 characters.');
       return;
     }
-    if (!tournamentId) {
+    if (!cleanedTournamentId) {
       setError('Tournament ID is required.');
       return;
     }
@@ -31,93 +34,216 @@ export default function UmpireClaimPage() {
       const res = await fetch('/api/player/umpire/claim', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ pin, tournamentId })
+        body: JSON.stringify({ pin: cleanedPin, tournamentId: cleanedTournamentId }),
       });
       const data = await res.json();
 
       if (res.ok && data.success) {
-        // Redirect to the active scoring arena
         router.push(`/app/dashboards/player/umpire/${data.tournamentId}/${data.matchId}`);
       } else {
         setError(data.error || 'Failed to claim match. Invalid PIN or Tournament ID.');
       }
-    } catch (err) {
+    } catch {
       setError('A network error occurred.');
     } finally {
       setLoading(false);
     }
   };
 
+  const canSubmit = !loading && pin.trim().length === 6 && tournamentId.trim().length > 0;
+
   return (
-    <div className="min-h-screen bg-[#0d1117] flex items-center justify-center p-6 font-sans">
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-md"
-      >
-        <Card className="bg-[#161b22] border-white/10 p-8 shadow-2xl rounded-2xl relative overflow-hidden">
-          {/* Subtle gradient background element */}
-          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-purple-500" />
-          
-          <div className="text-center mb-8">
-            <div className="w-16 h-16 bg-blue-500/10 rounded-full flex items-center justify-center mx-auto mb-4 border border-blue-500/20">
-              <span className="text-2xl">🎾</span>
+    <div
+      style={{
+        minHeight: '100vh',
+        background: '#0d1117',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '32px 24px',
+        fontFamily: 'var(--font-inter)',
+      }}
+    >
+      <div style={{ width: '100%', maxWidth: '460px' }}>
+        <div style={{ marginBottom: '20px' }}>
+          <Link
+            href="/app/dashboards/player"
+            style={{
+              color: '#58a6ff',
+              textDecoration: 'none',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              fontSize: '0.9rem',
+              fontWeight: 600,
+            }}
+          >
+            ← Back to Global Hub
+          </Link>
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          style={{
+            background: '#161b22',
+            border: '1px solid rgba(255,255,255,0.1)',
+            borderRadius: '16px',
+            padding: '32px',
+            boxShadow: '0 24px 48px rgba(0,0,0,0.45)',
+            position: 'relative',
+            overflow: 'hidden',
+          }}
+        >
+          <div
+            style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              height: '4px',
+              background: 'linear-gradient(90deg, #58a6ff, #d2a8ff)',
+            }}
+          />
+
+          <div style={{ textAlign: 'center', marginBottom: '28px' }}>
+            <div
+              style={{
+                width: '64px',
+                height: '64px',
+                borderRadius: '50%',
+                background: 'rgba(88,166,255,0.12)',
+                border: '1px solid rgba(88,166,255,0.28)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                margin: '0 auto 16px',
+                fontSize: '1.75rem',
+              }}
+            >
+              🎾
             </div>
-            <h1 className="text-2xl font-bold text-white mb-2">Claim Umpire Terminal</h1>
-            <p className="text-slate-400 text-sm">Enter the Tournament ID and the 6-digit match PIN provided by your Referee.</p>
+            <h1 style={{ fontSize: '1.6rem', fontWeight: 800, color: '#fff', margin: '0 0 8px' }}>
+              Claim Umpire Terminal
+            </h1>
+            <p style={{ color: '#8b949e', fontSize: '0.9rem', lineHeight: 1.5, margin: 0 }}>
+              Enter the Tournament ID and the 6-digit match PIN provided by your Referee.
+            </p>
           </div>
 
-          <form onSubmit={handleClaim} className="flex flex-col gap-5">
+          <form onSubmit={handleClaim} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             <div>
-              <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
+              <label
+                htmlFor="umpire-tournament-id"
+                style={{
+                  display: 'block',
+                  fontSize: '0.75rem',
+                  fontWeight: 700,
+                  color: '#8b949e',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.08em',
+                  marginBottom: '8px',
+                }}
+              >
                 Tournament ID
               </label>
               <input
+                id="umpire-tournament-id"
                 type="text"
                 value={tournamentId}
                 onChange={(e) => setTournamentId(e.target.value)}
                 placeholder="e.g. cm2h8x..."
-                className="w-full bg-[#0d1117] border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all font-mono"
                 required
+                style={{
+                  width: '100%',
+                  background: '#0d1117',
+                  border: '1px solid rgba(255,255,255,0.12)',
+                  borderRadius: '8px',
+                  padding: '12px 14px',
+                  color: '#f0f6fc',
+                  fontSize: '0.95rem',
+                  fontFamily: 'monospace',
+                  outline: 'none',
+                }}
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
+              <label
+                htmlFor="umpire-match-pin"
+                style={{
+                  display: 'block',
+                  fontSize: '0.75rem',
+                  fontWeight: 700,
+                  color: '#8b949e',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.08em',
+                  marginBottom: '8px',
+                }}
+              >
                 Match PIN
               </label>
               <input
+                id="umpire-match-pin"
                 type="text"
                 value={pin}
                 onChange={(e) => setPin(e.target.value.toUpperCase())}
                 placeholder="6-DIGIT PIN"
                 maxLength={6}
-                className="w-full bg-[#0d1117] border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all text-center text-xl font-bold tracking-[0.2em] font-mono uppercase"
                 required
+                style={{
+                  width: '100%',
+                  background: '#0d1117',
+                  border: '1px solid rgba(255,255,255,0.12)',
+                  borderRadius: '8px',
+                  padding: '14px',
+                  color: '#f0f6fc',
+                  fontSize: '1.25rem',
+                  fontWeight: 700,
+                  letterSpacing: '0.2em',
+                  textAlign: 'center',
+                  fontFamily: 'monospace',
+                  textTransform: 'uppercase',
+                  outline: 'none',
+                }}
               />
             </div>
 
             {error && (
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
-                className="bg-red-500/10 border border-red-500/20 text-red-400 p-3 rounded-lg text-sm text-center"
+                style={{
+                  background: 'rgba(248,81,73,0.1)',
+                  border: '1px solid rgba(248,81,73,0.3)',
+                  color: '#f85149',
+                  padding: '12px',
+                  borderRadius: '8px',
+                  fontSize: '0.875rem',
+                  textAlign: 'center',
+                }}
               >
                 {error}
               </motion.div>
             )}
 
-            <Button 
-              type="submit" 
-              variant="primary" 
-              disabled={loading || pin.length !== 6 || !tournamentId}
-              className="w-full py-3 mt-2 font-bold text-lg"
+            <DynamicButton
+              type="submit"
+              variant="primary"
+              disabled={!canSubmit}
+              style={{
+                width: '100%',
+                justifyContent: 'center',
+                marginTop: '4px',
+                opacity: canSubmit ? 1 : 0.6,
+              }}
             >
               {loading ? 'Authenticating...' : 'Access Terminal →'}
-            </Button>
+            </DynamicButton>
           </form>
-        </Card>
-      </motion.div>
+        </motion.div>
+      </div>
     </div>
   );
 }

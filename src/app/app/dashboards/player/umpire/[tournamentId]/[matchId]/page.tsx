@@ -7,7 +7,7 @@ import { TennisScoreState, createInitialScoreState } from '@/lib/engine/scoring'
 import { useOfflineQueue } from '@/hooks/useOfflineQueue';
 import useSWR from 'swr';
 import { useParams, useRouter } from 'next/navigation';
-import { Badge } from '@/components/ui/Badge';
+import Link from 'next/link';
 
 type MatchStatus = 'SCHEDULED' | 'IN_PROGRESS' | 'COMPLETED' | 'REQUIRES_INTERVENTION' | 'PENDING';
 
@@ -20,9 +20,11 @@ export default function PlayerUmpireArena() {
   const tournamentId = params.tournamentId as string;
 
   // Poll for the match every 5 seconds to get real data while online
-  const { data, mutate } = useSWR(`/api/tournaments/${tournamentId}/matches/${matchId}`, fetcher, {
-    refreshInterval: 5000,
-  });
+  const { data, error: loadError, mutate } = useSWR(
+    `/api/tournaments/${tournamentId}/matches/${matchId}`,
+    fetcher,
+    { refreshInterval: 5000 }
+  );
 
   const matchData = data?.match;
 
@@ -92,6 +94,8 @@ export default function PlayerUmpireArena() {
       }
     } catch (err) {
       // Network error — fallback to offline queue
+    } finally {
+      setIsUpdating(false);
     }
   }, [matchStatus, isUpdating, isOnline, enqueue, matchId, mutate]);
 
@@ -146,6 +150,43 @@ export default function PlayerUmpireArena() {
     } catch (e) {}
     setIsUpdating(false);
   };
+
+  if (loadError || (data && !data.success)) {
+    return (
+      <div
+        style={{
+          padding: '48px 24px',
+          color: '#f85149',
+          background: '#0d1117',
+          minHeight: '100vh',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: '16px',
+          textAlign: 'center',
+        }}
+      >
+        <h2 style={{ margin: 0, color: '#fff' }}>Unable to Load Match Arena</h2>
+        <p style={{ margin: 0, color: '#8b949e', maxWidth: '420px' }}>
+          {data?.error || 'This match could not be found or you do not have access.'}
+        </p>
+        <Link
+          href="/app/dashboards/player"
+          style={{
+            color: '#58a6ff',
+            textDecoration: 'none',
+            border: '1px solid rgba(88,166,255,0.4)',
+            padding: '10px 18px',
+            borderRadius: '8px',
+            fontWeight: 600,
+          }}
+        >
+          ← Back to Global Hub
+        </Link>
+      </div>
+    );
+  }
 
   if (!matchData) return <div style={{ padding: '24px', color: '#8b949e', background: '#0d1117', minHeight: '100vh' }}>Loading Arena...</div>;
 
@@ -300,6 +341,23 @@ export default function PlayerUmpireArena() {
               ⚠️ Call Ref
             </button>
           </div>
+        </div>
+      )}
+
+      {/* ---- State: PENDING / REQUIRES_INTERVENTION ---- */}
+      {(matchStatus === 'PENDING' || matchStatus === 'REQUIRES_INTERVENTION') && (
+        <div className={styles.stateFlow}>
+          <h2 style={{ color: '#fff' }}>
+            {matchStatus === 'REQUIRES_INTERVENTION' ? 'Referee Intervention Requested' : 'Match Pending Assignment'}
+          </h2>
+          <p className={styles.stateDescription}>
+            {matchStatus === 'REQUIRES_INTERVENTION'
+              ? 'This match is paused while the tournament referee reviews the court call.'
+              : 'Waiting for the match to be scheduled and assigned to a court.'}
+          </p>
+          <button className={styles.transitionButton} onClick={() => router.push('/app/dashboards/player')}>
+            ← Back to Global Hub
+          </button>
         </div>
       )}
 

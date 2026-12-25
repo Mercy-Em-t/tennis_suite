@@ -251,9 +251,6 @@ export function Sidebar({ role, navItems, user }: SidebarProps) {
       </aside>
 
       <DeleteAccountModal isOpen={deleteModalOpen} onClose={() => setDeleteModalOpen(false)} />
-
-      {/* Spacer for mobile layout so content isn't hidden under fixed header */}
-      {isMobile && <div style={{ height: '60px' }} />}
     </>
   );
 }

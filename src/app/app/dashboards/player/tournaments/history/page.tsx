@@ -3,10 +3,9 @@
 import React, { useState } from 'react';
 import useSWR from 'swr';
 import { motion } from 'framer-motion';
-import { Swords, MapPin } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import Link from 'next/link';
-import { DynamicButton } from '@/components/ui/DynamicButton';
 
 const fetcher = (url: string) => fetch(url).then(r => r.json());
 
@@ -82,7 +81,7 @@ export default function TournamentHistoryPage() {
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px' }}>
                   <h3 style={{ margin: 0, color: '#fff', fontSize: '1.25rem', fontWeight: 700 }}>{t.tournamentName}</h3>
-                  <StatusBadge status={t.status === 'ACTIVE' ? 'success' : t.category === 'info' ? 'info' : 'success'} >{t.status}</StatusBadge>
+                  <StatusBadge status={t.status === 'ACTIVE' ? 'success' : t.category === 'UPCOMING' ? 'info' : 'warning'}>{t.status}</StatusBadge>
                 </div>
                 
                 <div style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '20px', display: 'flex', flexDirection: 'column', gap: '4px' }}>

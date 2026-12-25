@@ -3,6 +3,7 @@ import { cookies } from 'next/headers';
 import { verifyToken } from '@/lib/auth';
 import { GlobalSuspensionOverlay } from '@/components/ui/GlobalSuspensionOverlay';
 import { Sidebar } from '@/components/ui/Sidebar';
+import styles from './dashboards.module.css';
 
 export default async function DashboardsLayout({ children }: { children: React.ReactNode }) {
   const cookieStore = await cookies();
@@ -78,13 +79,13 @@ export default async function DashboardsLayout({ children }: { children: React.R
   }
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', background: 'var(--background-base)' }}>
+    <div className={styles.shell}>
       <GlobalSuspensionOverlay />
       
       <Sidebar role={upperRole} navItems={navItems} user={user} />
 
       {/* Main Content Area */}
-      <main style={{ flex: 1, position: 'relative', overflowY: 'auto' }}>
+      <main className={styles.main}>
         {children}
       </main>
     </div>
