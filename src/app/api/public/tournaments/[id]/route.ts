@@ -1,6 +1,22 @@
 import { prisma } from '@/lib/prisma';
 import { NextResponse } from 'next/server';
 
+const PUBLIC_TEAM_SELECT = {
+  id: true,
+  franchiseName: true,
+  logoUrl: true,
+  categories: true,
+  status: true,
+};
+
+function sanitizePublicTeam(team: any) {
+  if (!team || typeof team !== 'object') return team;
+  const { stripeSessionId: _stripe, paymentStatus: _pay, ...safe } = team;
+  void _stripe;
+  void _pay;
+  return safe;
+}
+
 export async function GET(request: Request, props: { params: Promise<{ id: string }> }) {
   try {
     const params = await props.params;
@@ -16,15 +32,20 @@ export async function GET(request: Request, props: { params: Promise<{ id: strin
       include: {
         matches: {
           include: {
-            teamA: true,
-            teamB: true,
+            teamA: { select: PUBLIC_TEAM_SELECT },
+            teamB: { select: PUBLIC_TEAM_SELECT },
             court: true,
           }
         },
-        teams: true,
+        teams: { select: PUBLIC_TEAM_SELECT },
         pools: {
-          include: { poolTeams: { include: { team: true } } }
-        }
+          where: { isPublished: true },
+          include: {
+            poolTeams: {
+              include: { team: { select: PUBLIC_TEAM_SELECT } },
+            },
+          },
+        },
       }
     });
 
@@ -32,7 +53,26 @@ export async function GET(request: Request, props: { params: Promise<{ id: strin
       return NextResponse.json({ error: 'Tournament not found' }, { status: 404 });
     }
 
-    return NextResponse.json({ success: true, tournament });
+    const safeTournament = {
+      ...tournament,
+      teams: (tournament.teams || []).map(sanitizePublicTeam),
+      matches: (tournament.matches || []).map((m: any) => ({
+        ...m,
+        teamA: sanitizePublicTeam(m.teamA),
+        teamB: sanitizePublicTeam(m.teamB),
+      })),
+      pools: (tournament.pools || [])
+        .filter((p: any) => p.isPublished === true)
+        .map((p: any) => ({
+          ...p,
+          poolTeams: (p.poolTeams || []).map((pt: any) => ({
+            ...pt,
+            team: sanitizePublicTeam(pt.team),
+          })),
+        })),
+    };
+
+    return NextResponse.json({ success: true, tournament: safeTournament });
   } catch (error) {
     console.error('[public/tournaments/GET]', error);
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });

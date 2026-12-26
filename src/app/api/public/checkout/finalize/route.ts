@@ -1,24 +1,25 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { verifyToken } from '@/lib/auth';
-import { cookies } from 'next/headers';
+import { requireAuth } from '@/lib/auth/require-auth';
+import { parseJsonBody } from '@/lib/http/parse-json';
 
 export async function POST(request: Request) {
   try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get('auth_token')?.value;
-    let userId = null;
+    const authResult = await requireAuth();
+    if (authResult instanceof NextResponse) return authResult;
+    const { id: userId } = authResult;
 
-    if (token) {
-      const payload = await verifyToken(token);
-      if (payload) {
-        userId = payload.sub;
-      }
-    }
+    const parsed = await parseJsonBody<{
+      tournamentId?: string;
+      name?: string;
+      categories?: string[] | string;
+      sourceReference?: string;
+    }>(request);
+    if (!parsed.ok) return parsed.response;
 
-    const { tournamentId, name, categories } = await request.json();
+    const { tournamentId, name, categories, sourceReference } = parsed.data || {};
 
-    if (!tournamentId || !name) {
+    if (!tournamentId || typeof name !== 'string' || !name.trim()) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
@@ -30,24 +31,40 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Tournament not found' }, { status: 404 });
     }
 
-    // Atomic transaction to create the Team and assign to categories
+    if (tournament.registrationPhase === 'CLOSED') {
+      return NextResponse.json({ error: 'Registration is closed for this tournament.' }, { status: 403 });
+    }
+
+    if ((tournament.registrationFee ?? 0) > 0) {
+      if (!sourceReference || typeof sourceReference !== 'string') {
+        return NextResponse.json({ error: 'Payment verification reference is required.' }, { status: 402 });
+      }
+      const paidTx = await prisma.transaction.findFirst({
+        where: { sourceReference, status: 'COMPLETED' },
+        select: { id: true },
+      });
+      if (!paidTx) {
+        return NextResponse.json({ error: 'Completed payment not found.' }, { status: 402 });
+      }
+    }
+
+    const normalizedCategories = Array.isArray(categories)
+      ? categories.map((c) => String(c).trim()).filter(Boolean)
+      : typeof categories === 'string' && categories.trim()
+        ? [categories.trim()]
+        : [];
+
+    // Atomic transaction to create the Team with validated categories
     const newTeam = await prisma.$transaction(async (tx) => {
-      // 1. Create the team
-      const team = await tx.team.create({
+      return tx.team.create({
         data: {
-          franchiseName: name,
+          franchiseName: name.trim(),
           tournamentId,
           status: 'ACTIVE',
-          players: userId ? {
-            connect: { id: userId }
-          } : undefined
+          categories: JSON.stringify(normalizedCategories),
+          players: { connect: { id: userId } },
         }
       });
-
-      // 3. Optional: Link to categories if implemented in the schema
-      // This is a placeholder for wherever categories are tracked for the team
-
-      return team;
     });
 
     return NextResponse.json({ success: true, team: newTeam });

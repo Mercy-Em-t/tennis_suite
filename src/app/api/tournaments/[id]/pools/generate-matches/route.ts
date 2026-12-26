@@ -1,15 +1,19 @@
 import { prisma } from '@/lib/prisma';
 import { NextResponse } from 'next/server';
-import { requireAuth } from '@/lib/auth/require-auth';
+import { requireTournamentAccess } from '@/lib/auth/require-auth';
+import { parseJsonBody } from '@/lib/http/parse-json';
 import { logger } from '@/lib/logger';
 
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
-  const authResult = await requireAuth(['HOST', 'ADMIN', 'REFEREE']);
+  const { id } = await params;
+  const authResult = await requireTournamentAccess(id, ['REFEREE', 'ADMIN']);
   if (authResult instanceof NextResponse) return authResult;
 
   try {
-    const { id } = await params;
-    const { category, versionId } = await request.json();
+    const parsed = await parseJsonBody<{ category?: string; versionId?: string }>(request);
+    if (!parsed.ok) return parsed.response;
+
+    const { category, versionId } = parsed.data || {};
 
     if (!category || !versionId) {
       return NextResponse.json({ error: 'Missing category or versionId' }, { status: 400 });
@@ -28,15 +32,35 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       return NextResponse.json({ error: 'No pools found' }, { status: 404 });
     }
 
-    if (!pools[0].isPublished) {
+    if (!pools.every((p) => p.isPublished)) {
       return NextResponse.json({ error: 'Cannot generate matches for an unpublished pool snapshot.' }, { status: 400 });
+    }
+
+    if (pools.some((p) => p.status === 'LOCKED')) {
+      return NextResponse.json({ error: 'Cannot regenerate matches for a LOCKED pool snapshot.' }, { status: 409 });
+    }
+
+    const poolIds = pools.map((p) => p.id);
+    const activeMatchCount = await prisma.match.count({
+      where: {
+        tournamentId: id,
+        poolId: { in: poolIds },
+        stage: 'POOL',
+        status: { in: ['IN_PROGRESS', 'COMPLETED'] },
+      },
+    });
+    if (activeMatchCount > 0) {
+      return NextResponse.json(
+        { error: 'Cannot regenerate pool matches after play has started or completed.' },
+        { status: 409 }
+      );
     }
 
     await prisma.$transaction(async (tx) => {
       for (const pool of pools) {
-        // Clear existing POOL matches for this pool to allow regeneration if needed
+        // Clear existing unstarted POOL matches for this pool within this tournament
         await tx.match.deleteMany({
-          where: { poolId: pool.id, stage: 'POOL' }
+          where: { tournamentId: id, poolId: pool.id, stage: 'POOL' }
         });
 
         const teams = pool.poolTeams.map(pt => pt.teamId);

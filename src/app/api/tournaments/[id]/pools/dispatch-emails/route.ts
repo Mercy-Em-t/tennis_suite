@@ -1,6 +1,7 @@
 import { prisma } from '@/lib/prisma';
 import { NextResponse } from 'next/server';
 import { requireTournamentAccess } from '@/lib/auth/require-auth';
+import { escapeHtml } from '@/lib/schemas';
 import { logger } from '@/lib/logger';
 import { sendRawEmail } from '@/lib/mail/dispatch';
 
@@ -51,18 +52,18 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     let wholeDrawHtml = '';
     categoriesMap.forEach((poolsInCat, catName) => {
       wholeDrawHtml += `<div style="margin-bottom: 24px; border: 1px solid #eaeaea; padding: 16px; border-radius: 8px;">`;
-      wholeDrawHtml += `<h2 style="color: #22d3ee; margin-top: 0; border-bottom: 1px solid #eaeaea; padding-bottom: 8px;">Category: ${catName}</h2>`;
+      wholeDrawHtml += `<h2 style="color: #22d3ee; margin-top: 0; border-bottom: 1px solid #eaeaea; padding-bottom: 8px;">Category: ${escapeHtml(String(catName))}</h2>`;
       
       poolsInCat.forEach(pool => {
         const teamsHtml = pool.poolTeams.map((pt: any) => `
           <li style="padding: 4px 0; border-bottom: 1px solid #f5f5f5;">
-            <strong style="color: #666;">Seed ${pt.seed}</strong>: ${pt.team.franchiseName}
+            <strong style="color: #666;">Seed ${pt.seed}</strong>: ${escapeHtml(String(pt.team.franchiseName))}
           </li>
         `).join('');
         
         wholeDrawHtml += `
           <div style="margin-top: 16px;">
-            <h3 style="margin-bottom: 8px; font-size: 1.1rem; color: #333;">${pool.name}</h3>
+            <h3 style="margin-bottom: 8px; font-size: 1.1rem; color: #333;">${escapeHtml(String(pool.name))}</h3>
             <ul style="list-style-type: none; padding-left: 0; margin: 0; border: 1px solid #f5f5f5; border-radius: 4px; padding: 8px;">
               ${teamsHtml}
             </ul>
@@ -73,7 +74,9 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       wholeDrawHtml += `</div>`;
     });
 
-    const publicUrl = `${process.env.NEXT_PUBLIC_APP_URL || 'https://sports.tmsavannah.com'}/tournaments/${tournament.slug || id}`;
+    const publicUrl = escapeHtml(
+      `${process.env.NEXT_PUBLIC_APP_URL || 'https://sports.tmsavannah.com'}/tournaments/${encodeURIComponent(tournament.slug || id)}`
+    );
 
     const recipientSet = new Set<string>();
     allCommittedPools.forEach((pool) => {
@@ -104,10 +107,11 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
         </div>
       `;
 
+    const safeSubjectName = String(tournament.name || '').replace(/[\r\n]+/g, ' ');
     for (const recipient of recipientSet) {
       sendRawEmail({
         to: recipient,
-        subject: `Official Draw Published: ${tournament.name}`,
+        subject: `Official Draw Published: ${safeSubjectName}`,
         html,
       }).catch((e) => logger.error('[pools/dispatch-emails] Recipient send failed', { recipient }, e));
     }

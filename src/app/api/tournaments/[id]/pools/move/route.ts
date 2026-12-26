@@ -63,10 +63,13 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
         if (targetPoolTeamIds && Array.isArray(targetPoolTeamIds)) {
           const updatedIds = targetPoolTeamIds.map((tid: string) => (tid === teamId ? newPt.id : tid));
           for (let i = 0; i < updatedIds.length; i++) {
-            await tx.poolTeam.update({
-              where: { id: updatedIds[i] },
+            const res = await tx.poolTeam.updateMany({
+              where: { id: updatedIds[i], poolId: targetPoolId },
               data: { seed: i + 1 },
             });
+            if (res.count !== 1) {
+              throw new ForbiddenTenantError('Pool team does not belong to target pool.');
+            }
           }
         }
 
@@ -146,10 +149,13 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
 
         if (targetPoolTeamIds && Array.isArray(targetPoolTeamIds)) {
           for (let i = 0; i < targetPoolTeamIds.length; i++) {
-            await tx.poolTeam.update({
-              where: { id: targetPoolTeamIds[i] },
+            const res = await tx.poolTeam.updateMany({
+              where: { id: targetPoolTeamIds[i], poolId: targetPoolId },
               data: { seed: i + 1 },
             });
+            if (res.count !== 1) {
+              throw new ForbiddenTenantError('Pool team does not belong to target pool.');
+            }
           }
         }
 

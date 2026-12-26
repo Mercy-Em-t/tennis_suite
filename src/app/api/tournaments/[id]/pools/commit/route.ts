@@ -1,15 +1,19 @@
 import { prisma } from '@/lib/prisma';
 import { NextResponse } from 'next/server';
-import { requireAuth } from '@/lib/auth/require-auth';
+import { requireTournamentAccess } from '@/lib/auth/require-auth';
+import { parseJsonBody } from '@/lib/http/parse-json';
 import { logger } from '@/lib/logger';
 
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
-  const authResult = await requireAuth(['HOST', 'ADMIN']);
+  const { id } = await params;
+  const authResult = await requireTournamentAccess(id, ['ADMIN']);
   if (authResult instanceof NextResponse) return authResult;
 
   try {
-    const { id } = await params;
-    const { category, versionId } = await request.json();
+    const parsed = await parseJsonBody<{ category?: string; versionId?: string }>(request);
+    if (!parsed.ok) return parsed.response;
+
+    const { category, versionId } = parsed.data || {};
 
     if (!category || !versionId) {
       return NextResponse.json({ error: 'Missing category or versionId' }, { status: 400 });
@@ -23,12 +27,22 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       return NextResponse.json({ error: 'Tournament not found' }, { status: 404 });
     }
 
-    await prisma.$transaction(async (tx) => {
-      await tx.pool.updateMany({
-        where: { tournamentId: id, category, versionId },
+    const count = await prisma.$transaction(async (tx) => {
+      const result = await tx.pool.updateMany({
+        where: {
+          tournamentId: id,
+          category,
+          versionId,
+          status: { in: ['ACTIVE', 'PUBLISHED'] },
+        },
         data: { status: 'COMMITTED' }
       });
+      return result.count;
     });
+
+    if (count === 0) {
+      return NextResponse.json({ error: 'No committable (ACTIVE/PUBLISHED) pools found.' }, { status: 409 });
+    }
 
     logger.info('Pool snapshot committed (No emails dispatched)', { tournamentId: id, category, versionId });
     return NextResponse.json({ success: true, message: 'Committed successfully. (Emails must be dispatched separately)' });

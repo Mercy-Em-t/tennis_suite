@@ -2,7 +2,10 @@ import { prisma } from '@/lib/prisma';
 import { NextResponse } from 'next/server';
 
 import { requireTournamentAccess } from '@/lib/auth/require-auth';
+import { parseJsonBody } from '@/lib/http/parse-json';
 import { logger } from '@/lib/logger';
+
+class GenerationLimitError extends Error {}
 
 
 
@@ -57,9 +60,21 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       return NextResponse.json({ error: 'Auto-generation limit reached (Max 5).' }, { status: 400 });
     }
 
-    const { category, numPools } = await request.json();
-    if (!category || !numPools || numPools < 1) {
-      return NextResponse.json({ error: 'Invalid parameters' }, { status: 400 });
+    const parsed = await parseJsonBody<{ category?: string; numPools?: unknown }>(request);
+    if (!parsed.ok) return parsed.response;
+
+    const { category, numPools } = parsed.data || {};
+    if (
+      !category ||
+      typeof numPools !== 'number' ||
+      !Number.isInteger(numPools) ||
+      numPools < 1 ||
+      numPools > 26
+    ) {
+      return NextResponse.json(
+        { error: 'Invalid parameters (numPools must be an integer between 1 and 26)' },
+        { status: 400 }
+      );
     }
 
     // Filter teams that belong to this category
@@ -119,11 +134,19 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     const isReferee = authResult.role === 'REFEREE' || authResult.staffRole === 'REFEREE';
     const initialStatus = isReferee ? 'REFEREE_DRAFT' : 'ACTIVE';
 
-    // Persist to DB atomically
+    // Persist to DB atomically with conditional generation limit guard
     await prisma.$transaction(async (tx) => {
+      const inc = await tx.tournament.updateMany({
+        where: { id, poolGenerationCount: { lt: 5 } },
+        data: { poolGenerationCount: { increment: 1 } }
+      });
+      if (inc.count !== 1) {
+        throw new GenerationLimitError('Auto-generation limit reached (Max 5).');
+      }
+
       // Create new pools
       for (let i = 0; i < numPools; i++) {
-        const poolName = `Pool ${String.fromCharCode(65 + i)}`; // Pool A, Pool B...
+        const poolName = `Pool ${String.fromCharCode(65 + i)}`; // Pool A..Z
         const createdPool = await tx.pool.create({
           data: {
             name: poolName,
@@ -146,17 +169,14 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
           await tx.poolTeam.createMany({ data: teamsToInsert });
         }
       }
-
-      // Increment generation count
-      await tx.tournament.update({
-        where: { id },
-        data: { poolGenerationCount: tournament.poolGenerationCount + 1 }
-      });
     });
 
     logger.info('Pools generated', { tournamentId: id, category, count: tournament.poolGenerationCount + 1, status: initialStatus });
     return NextResponse.json({ success: true, message: 'Pools generated successfully' });
   } catch (error: any) {
+    if (error instanceof GenerationLimitError) {
+      return NextResponse.json({ error: error.message }, { status: 400 });
+    }
     logger.error('[pools/POST] Failed', {}, error);
     return NextResponse.json({ error: error.message || 'Generation failed' }, { status: 500 });
   }

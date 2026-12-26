@@ -15,7 +15,13 @@ export async function DELETE(request: Request, props: { params: Promise<{ id: st
       include: { poolTeams: true }
     });
 
-    if (!pool) return NextResponse.json({ error: 'Pool not found' }, { status: 404 });
+    if (!pool || pool.tournamentId !== params.id) {
+      return NextResponse.json({ error: 'Pool not found' }, { status: 404 });
+    }
+
+    if (pool.status === 'LOCKED' || pool.isPublished) {
+      return NextResponse.json({ error: 'Cannot delete a locked or published pool.' }, { status: 409 });
+    }
 
     if (pool.poolTeams.length > 0) {
       return NextResponse.json({ error: 'Cannot delete a pool that has players inside. Move them out first.' }, { status: 400 });

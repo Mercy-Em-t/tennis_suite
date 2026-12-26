@@ -18,6 +18,9 @@ export async function POST(request: Request, props: { params: Promise<{ id: stri
     });
 
     const numPools = existingPools.length;
+    if (numPools >= 26) {
+      return NextResponse.json({ error: 'Maximum number of pools (26, Pool A–Z) reached for this version.' }, { status: 400 });
+    }
     // Next letter calculation
     const poolName = `Pool ${String.fromCharCode(65 + numPools)}`;
 

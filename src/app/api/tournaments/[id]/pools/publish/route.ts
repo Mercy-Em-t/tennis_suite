@@ -1,15 +1,19 @@
 import { prisma } from '@/lib/prisma';
 import { NextResponse } from 'next/server';
-import { requireAuth } from '@/lib/auth/require-auth';
+import { requireTournamentAccess } from '@/lib/auth/require-auth';
+import { parseJsonBody } from '@/lib/http/parse-json';
 import { logger } from '@/lib/logger';
 
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
-  const authResult = await requireAuth(['HOST', 'ADMIN']);
+  const { id } = await params;
+  const authResult = await requireTournamentAccess(id, ['ADMIN']);
   if (authResult instanceof NextResponse) return authResult;
 
   try {
-    const { id } = await params;
-    const { category, versionId } = await request.json();
+    const parsed = await parseJsonBody<{ category?: string; versionId?: string }>(request);
+    if (!parsed.ok) return parsed.response;
+
+    const { category, versionId } = parsed.data || {};
 
     if (!category || !versionId) {
       return NextResponse.json({ error: 'Missing category or versionId' }, { status: 400 });
@@ -23,12 +27,18 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       return NextResponse.json({ error: 'No pools found to publish' }, { status: 404 });
     }
 
-    // Unpublish other versions for this category?
-    // We could leave them, but maybe only one active published version per category is safe.
+    const lockedPool = await prisma.pool.findFirst({
+      where: { tournamentId: id, category, status: 'LOCKED' },
+      select: { id: true },
+    });
+    if (lockedPool || poolsToPublish.some((p) => p.status === 'LOCKED')) {
+      return NextResponse.json({ error: 'Cannot publish over a LOCKED pool snapshot.' }, { status: 409 });
+    }
+
     await prisma.$transaction(async (tx) => {
-      // First, unlock all pools for this category
+      // First, unlock all non-LOCKED pools for this category
       await tx.pool.updateMany({
-        where: { tournamentId: id, category },
+        where: { tournamentId: id, category, status: { not: 'LOCKED' } },
         data: { isPublished: false, status: 'ACTIVE' }
       });
 

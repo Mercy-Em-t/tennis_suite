@@ -1,16 +1,20 @@
 import { prisma } from '@/lib/prisma';
 import { NextResponse } from 'next/server';
-import { requireAuth } from '@/lib/auth/require-auth';
+import { requireTournamentAccess } from '@/lib/auth/require-auth';
+import { parseJsonBody } from '@/lib/http/parse-json';
 import { logger } from '@/lib/logger';
 
 export async function POST(request: Request, props: { params: Promise<{ id: string }> }) {
   try {
     const params = await props.params;
-    // Only HOST or ADMIN can reject
-    const authResult = await requireAuth(['HOST', 'ADMIN']);
+    // Only owning HOST or ADMIN can reject
+    const authResult = await requireTournamentAccess(params.id, ['ADMIN']);
     if (authResult instanceof NextResponse) return authResult;
 
-    const { category, versionId } = await request.json();
+    const parsed = await parseJsonBody<{ category?: string; versionId?: string }>(request);
+    if (!parsed.ok) return parsed.response;
+
+    const { category, versionId } = parsed.data || {};
     if (!category || !versionId) {
       return NextResponse.json({ error: 'Missing category or versionId' }, { status: 400 });
     }
